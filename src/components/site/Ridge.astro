@@ -26,18 +26,18 @@ const fadeX = `rx${seed}`
       <stop offset="1" class="fade-solid" />
     </linearGradient>
     <linearGradient id={fadeX} x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" class="fade-solid" />
+      <stop offset="0" class="fade-side" />
       <stop offset=".18" class="fade-clear" />
       <stop offset=".82" class="fade-clear" />
-      <stop offset="1" class="fade-solid" />
+      <stop offset="1" class="fade-side" />
     </linearGradient>
   </defs>
   {
-    lines.map((line, i) => (
+    lines.map((line) => (
       <>
         <path d={line.fill} class="r-fill" />
-        {line.hot && <path d={line.d} class="r-glow" />}
-        <path d={line.d} class:list={["r-line", { "r-hot": line.hot, "r-dim": !line.hot && i % 3 === 0 }]} pathLength={line.hot ? 1 : undefined} />
+        {line.hot && <path d={line.d} class:list={["r-glow", `r-s${line.series}`]} />}
+        <path d={line.d} class:list={["r-line", `r-s${line.series}`, { "r-hot": line.hot, "r-first": line.first }]} pathLength={line.first ? 1 : undefined} />
       </>
     ))
   }

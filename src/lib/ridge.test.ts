@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { pathFrom, random, ridgeLines, seriesPath, seriesValues } from "./ridge"
+import { hotRows, pathFrom, random, ridgeLines, seriesPath, seriesValues } from "./ridge"
 
 describe("random", () => {
   test("repeats for the same seed and differs between seeds", () => {
@@ -30,10 +30,17 @@ describe("pathFrom", () => {
 describe("ridgeLines", () => {
   const options = { seed: 3, width: 1000, height: 400, rows: 10, hot: 6, hotX: 0.5 }
 
-  test("draws one line per row and lights exactly the hot row", () => {
+  test("draws one line per row and lights the hot row and two others", () => {
     const lines = ridgeLines(options)
     expect(lines).toHaveLength(10)
-    expect(lines.filter((line) => line.hot).map((line) => lines.indexOf(line))).toEqual([6])
+    expect(lines.flatMap((line, i) => (line.hot ? [i] : []))).toEqual([3, 6, 9])
+    expect(lines.flatMap((line, i) => (line.first ? [i] : []))).toEqual([6])
+  })
+
+  test("colours rows through all eight series", () => {
+    const lines = ridgeLines({ ...options, rows: 16, hot: 2 })
+    expect(new Set(lines.map((line) => line.series))).toEqual(new Set([1, 2, 3, 4, 5, 6, 7, 8]))
+    expect(lines[0].series).toBe(4)
   })
 
   test("closes each fill down to the bottom edge", () => {
@@ -56,6 +63,12 @@ describe("ridgeLines", () => {
 
   test("rejects a hot row outside the rows", () => {
     expect(() => ridgeLines({ ...options, hot: 10 })).toThrow("ridge: hot row 10 outside 0..9")
+  })
+})
+
+describe("hotRows", () => {
+  test("keeps the main row at full height when rows wrap onto it", () => {
+    expect(hotRows(7, 0, 0.5).get(0)).toEqual({ x: 0.5, scale: 1 })
   })
 })
 

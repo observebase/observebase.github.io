@@ -9,8 +9,6 @@ export type RidgeOptions = {
   points?: number
 }
 
-export type RidgeLine = { d: string; fill: string; hot: boolean }
-
 export function random(seed: number): () => number {
   let state = seed >>> 0 || 1
   return () => {
@@ -31,30 +29,45 @@ export function pathFrom(points: [number, number][]): string {
   return points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${round(x)} ${round(y)}`).join(" ")
 }
 
+export const SERIES_COUNT = 8
+
+export type RidgeLine = { d: string; fill: string; hot: boolean; first: boolean; series: number }
+
+export function hotRows(rows: number, hot: number, hotX: number): Map<number, { x: number; scale: number }> {
+  const lit = new Map<number, { x: number; scale: number }>()
+  lit.set((hot + 13) % rows, { x: (hotX + 0.23) % 1, scale: 0.55 })
+  lit.set((hot + 7) % rows, { x: (hotX + 0.47) % 1, scale: 0.55 })
+  lit.set(hot, { x: hotX, scale: 1 })
+  return lit
+}
+
 export function ridgeLines({ seed, width, height, rows, hot, hotX, amp = 1, points = 120 }: RidgeOptions): RidgeLine[] {
   if (hot < 0 || hot >= rows) throw new Error(`ridge: hot row ${hot} outside 0..${rows - 1}`)
   const rnd = random(seed)
   const gap = height / (rows + 4)
+  const lit = hotRows(rows, hot, hotX)
   const lines: RidgeLine[] = []
   for (let r = 0; r < rows; r++) {
     const base = gap * (r + 3)
     const phase = rnd() * 6
     const bumpAt = 0.3 + 0.4 * rnd()
     const bumpSize = rnd() * 10
+    const peak = lit.get(r)
     const pts: [number, number][] = []
     for (let i = 0; i <= points; i++) {
       const t = i / points
       let y = Math.sin(t * 9 + phase) * 3 + Math.sin(t * 23 + phase * 2) * 2 + (rnd() - 0.5) * 4
       y -= Math.exp(-((t - bumpAt) ** 2) / 0.004) * bumpSize
-      if (r === hot) {
-        const d = t - hotX
-        y -= Math.exp(-(d ** 2) / 0.0009) * 70 * amp
-        if (d > 0) y -= Math.exp(-((d - 0.05) ** 2) / 0.004) * 22 * amp
+      if (peak) {
+        const d = t - peak.x
+        const k = amp * peak.scale
+        y -= Math.exp(-(d ** 2) / 0.0009) * 70 * k
+        if (d > 0) y -= Math.exp(-((d - 0.05) ** 2) / 0.004) * 22 * k
       }
       pts.push([width * t, base + y])
     }
     const d = pathFrom(pts)
-    lines.push({ d, fill: `${d} L${width} ${height} L0 ${height} Z`, hot: r === hot })
+    lines.push({ d, fill: `${d} L${width} ${height} L0 ${height} Z`, hot: peak !== undefined, first: r === hot, series: ((r + seed) % SERIES_COUNT) + 1 })
   }
   return lines
 }
