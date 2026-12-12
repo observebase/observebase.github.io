@@ -1,0 +1,13 @@
+---
+interface Props {
+  caption: string
+  note?: string
+}
+
+const { caption, note } = Astro.props
+---
+
+<div class="tile">
+  <div class="art"><slot /></div>
+  <div class="cap"><b>{caption}</b>{note && <span>{note}</span>}</div>
+</div>

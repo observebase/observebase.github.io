@@ -28,7 +28,7 @@ const threshold = 130 - (0.66 / 1.2) * 130
       <span class="lbl">AGENTS</span>
       <span class="it"><Mark kind="observer" size={20} />Observer</span>
       <span class="it"><Mark kind="agent" size={20} />Checkout watcher</span>
-      <span class="it"><Mark kind="agent" text="CC" size={20} />Claude Code</span>
+      <span class="it"><Mark kind="logo" logo="claude-code" size={20} />Claude Code</span>
     </div>
     <div class="chat">
       <div class="msg">
@@ -43,7 +43,7 @@ const threshold = 130 - (0.66 / 1.2) * 130
           <div class="ev">
             <div class="ev-h"><span class="cite" style="margin: 0">1</span>checkout p99 and p50, last 30 min<span class="sp mono m3" style="font-size: 11px">prometheus · prod</span></div>
             <div style="padding: 8px 14px 10px">
-              <Chart label="checkout p99 rising to 2.4 s during the deploy, then back under 800 ms" height={130} threshold={threshold} band={[0.28, 0.55]} lines={[{ d: p50, tone: "dim" }, { d: p99, tone: "accent" }]} />
+              <Chart label="checkout p99 rising to 2.4 s during the deploy, then back under 800 ms" height={130} threshold={threshold} band={[0.28, 0.55]} lines={[{ d: p50, tone: "s7" }, { d: p99, tone: "s1" }]} />
               <div class="axis"><span>13:25</span><span>13:35</span><span>13:45</span><span>13:55</span></div>
             </div>
           </div>
