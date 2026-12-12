@@ -1,18 +1,27 @@
 ---
+import { agentLogoSvg, type AgentLogoId } from "../../lib/logos"
 import Glyph from "./Glyph.astro"
 
 interface Props {
-  kind: "observer" | "agent" | "p1" | "p2" | "p3" | "p4"
+  kind: "observer" | "agent" | "logo" | "p1" | "p2" | "p3" | "p4"
   text?: string
-  size?: 20 | 22 | 28
+  logo?: AgentLogoId
+  size?: 20 | 22 | 28 | 32 | 48
 }
 
-const { kind, text = "", size = 28 } = Astro.props
-const cls = { observer: "ob", agent: "ag", p1: "p1", p2: "p2", p3: "p3", p4: "p4" }[kind]
+const { kind, text = "", logo, size = 28 } = Astro.props
+const cls = { observer: "ob", agent: "ag", logo: "lg", p1: "p1", p2: "p2", p3: "p3", p4: "p4" }[kind]
 const sizeClass = size === 28 ? "" : `s${size}`
 const label = kind === "observer" ? "/" : text
+const glyphSize = size >= 48 ? 24 : size === 28 ? 14 : 12
 ---
 
-<span class:list={["mk", cls, sizeClass]} aria-hidden="true">
-  {kind === "agent" && text === "" ? <Glyph name="bot" size={size === 28 ? 14 : 12} stroke={2} /> : label}
-</span>
+{
+  kind === "logo" && logo ? (
+    <span class:list={["mk", cls, sizeClass]} aria-hidden="true" set:html={agentLogoSvg(logo)} />
+  ) : (
+    <span class:list={["mk", cls, sizeClass]} aria-hidden="true">
+      {kind === "agent" && text === "" ? <Glyph name="bot" size={glyphSize} stroke={2} /> : label}
+    </span>
+  )
+}
