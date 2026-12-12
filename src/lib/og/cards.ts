@@ -2,9 +2,10 @@ export type SocialCard = { id: string; path: string; section: string; title: str
 
 export const SOCIAL_CARDS: readonly SocialCard[] = [
   { id: "home", path: "/", section: "Open source · self-hosted", title: "The observability workspace for humans and agents." },
+  { id: "agents", path: "/agents/", section: "Agents", title: "Agents you can inspect and control." },
   { id: "migrate", path: "/migrate/", section: "Migrate", title: "Coming from Grafana, Kibana or OpenSearch Dashboards?" },
-  { id: "vision", path: "/vision/", section: "Vision", title: "Observability is a team sport. Now the team includes agents." },
-  { id: "docs", path: "/docs/", section: "Docs", title: "Run it, connect it, ask it." },
+  { id: "vision", path: "/vision/", section: "Vision", title: "Incidents are handled by teams. Agents are now part of the team." },
+  { id: "docs", path: "/docs/", section: "Docs", title: "Quick start, connections and reference." },
 ]
 
 export const CARD_WIDTH = 1200

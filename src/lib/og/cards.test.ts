@@ -9,11 +9,12 @@ describe("cardFor", () => {
     ["/migrate", "migrate"],
     ["/vision/", "vision"],
     ["/docs/", "docs"],
+    ["/agents/", "agents"],
   ])("finds the card for %s", (pathname, id) => {
     expect(cardFor(pathname)?.id).toBe(id)
   })
 
-  test.each(["/build/", "/features/", "/agents/", "/observations/", "/404.html", "/docs/self-hosting/", "/migrate/extra/"])("returns null for %s", (pathname) => {
+  test.each(["/build/", "/features/", "/observations/", "/404.html", "/docs/self-hosting/", "/migrate/extra/"])("returns null for %s", (pathname) => {
     expect(cardFor(pathname)).toBeNull()
   })
 })
