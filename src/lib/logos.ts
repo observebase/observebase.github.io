@@ -70,9 +70,20 @@ export function listedName(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`
 }
 
+export function uniqueIds(svg: string, suffix: string): string {
+  const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])
+  return ids.reduce(
+    (out, id) => out.split(`"${id}"`).join(`"${id}-${suffix}"`).split(`#${id})`).join(`#${id}-${suffix})`).split(`"#${id}"`).join(`"#${id}-${suffix}"`),
+    svg,
+  )
+}
+
+let logoCount = 0
+
 export function agentLogoSvg(id: AgentLogoId): string {
   const path = join(process.cwd(), "node_modules/@lobehub/icons-static-svg/icons", `${AGENT_LOGOS[id].file}.svg`)
-  return cleanSvg(readFileSync(path, "utf8"))
+  logoCount += 1
+  return uniqueIds(cleanSvg(readFileSync(path, "utf8")), `u${logoCount}`)
 }
 
 export function storeLogoSvg(slug: string): string {
