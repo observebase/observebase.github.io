@@ -1,6 +1,6 @@
 ---
-import ImportCoverageTable from "../components/migrate/ImportCoverageTable.astro"
-import Glyph from "../components/site/Glyph.astro"
+import CoverageGroups from "../components/migrate/CoverageGroups.astro"
+import MigrationSteps from "../components/migrate/MigrationSteps.astro"
 import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
@@ -15,22 +15,21 @@ const totals = panelTotals(corpus)
 const panelTypes = mappedPanelTypeCount(readImportCoverage())
 const stats = [
   ...(panelPercent !== null ? [{ value: String(panelPercent), unit: "%", label: `of ${totals.panels.toLocaleString("en")} panels in ${totals.dashboards} public dashboards import` }] : []),
-  ...(cleanPercent !== null ? [{ value: String(cleanPercent), unit: "%", label: "of those dashboards convert with no placeholder at all" }] : []),
-  ...(panelTypes > 0 ? [{ value: String(panelTypes), unit: "", label: "Grafana panel types with importable options, legacy ones included" }] : []),
+  ...(cleanPercent !== null ? [{ value: String(cleanPercent), unit: "%", label: "of those dashboards convert with no placeholder" }] : []),
+  ...(panelTypes > 0 ? [{ value: String(panelTypes), unit: "", label: "Grafana panel types with importable options" }] : []),
 ]
 ---
 
 <MarketingLayout
-  title="Migrate to SlashObserve"
-  description="Coming from Grafana, Kibana or OpenSearch Dashboards? Grafana dashboards import with their folders, variables and links. Elasticsearch and OpenSearch connect as they are, and the KQL you typed in Discover runs there. Saved objects are not imported."
+  title="Migrate to /observe"
+  description="Coming from Grafana, Kibana or OpenSearch Dashboards? Import Grafana dashboards and query Elasticsearch and OpenSearch indices in place. Kibana saved objects are not imported. Nothing is written back."
 >
   <section class="page-hero">
     <div class="ridge"><Ridge seed={44} height={360} rows={16} hot={11} hotX={0.82} amp={0.7} /></div>
     <div class="wrap">
       <div class="page-t">
-        <span class="eyebrow">Migrate</span>
-        <h1 class="h1 h1-vis">Coming from Grafana, Kibana or OpenSearch Dashboards?</h1>
-        <p class="lead">Keep your stores and your habits. Dashboards come across with every query checked, indices connect as they are, and nothing is written back.</p>
+        <h1 class="h1 h1-page">Coming from Grafana, Kibana or OpenSearch Dashboards?</h1>
+        <p class="lead">Import your dashboards and query your indices in place. Nothing is written back.</p>
         <div class="cta" style="justify-content: flex-start">
           {links.importGuide && <a class="btn pri" href={links.importGuide}>Read the import guide</a>}
           {links.elasticsearch && <a class="btn" href={links.elasticsearch}>Connect Elasticsearch</a>}
@@ -48,43 +47,22 @@ const stats = [
 
   <section class="sec">
     <div class="wrap">
-      <div class="col" style="gap: 20px; max-width: 760px">
-        <span class="num">01<i></i></span>
-        <h2 class="h2">Three moves. <em>Nothing to re-ingest.</em></h2>
-      </div>
-      <div class="steps" data-rise>
-        <div>
-          <h3 class="h3">Connect a Grafana</h3>
-          <p class="body">Point it at a Grafana you can read. Dashboards come across with their folders, variables and links, and every old link keeps resolving.</p>
-        </div>
-        <div>
-          <h3 class="h3">Connect your indices</h3>
-          <p class="body">Elasticsearch and OpenSearch connect as they are. The KQL you typed in Discover runs here. Kibana saved objects are not imported.</p>
-        </div>
-        <div>
-          <h3 class="h3">Clear the repair queue</h3>
-          <p class="body">Panels the importer cannot match stay as placeholders. Panels whose queries fail wait in the repair queue, where the agent rewrites them when you ask.</p>
-        </div>
-      </div>
+      <div class="sec-h"><h2 class="h2">How migration works. <em>No data is moved.</em></h2></div>
+      <MigrationSteps />
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="col" style="gap: 20px; max-width: 760px; margin-bottom: 40px">
-        <span class="num">02<i></i></span>
-        <h2 class="h2">What maps, <em>what changes, what waits.</em></h2>
-        <p class="body">How each Grafana feature comes across. The numbers above are generated from the importer at every release.</p>
-      </div>
-      <ImportCoverageTable />
-      <div class="note"><Glyph name="shield" size={18} /><span>Nothing is written back to Grafana, Elasticsearch or OpenSearch. You can run both side by side for as long as you like.</span></div>
+      <div class="sec-h"><h2 class="h2">What maps, <em>what changes, what waits.</em></h2></div>
+      <CoverageGroups />
     </div>
   </section>
 
   <section class="end">
     <div class="ridge"><Ridge seed={45} height={420} rows={18} hot={14} hotX={0.3} amp={0.8} /></div>
     <div class="wrap end-in">
-      <h2 class="h1 h1-end">Bring the dashboards<br />this afternoon.</h2>
+      <h2 class="h1 h1-end">Bring your dashboards<br />now.</h2>
       <div class="cta">
         {links.importGuide && <a class="btn pri" href={links.importGuide}>Import guide</a>}
         {links.switchFromGrafana && <a class="btn" href={links.switchFromGrafana}>Switching from Grafana</a>}
