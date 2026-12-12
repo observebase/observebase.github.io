@@ -261,13 +261,14 @@
 .sx .covg .cl{display:flex;flex-wrap:wrap;gap:8px}
 .sx .covg .chip{height:32px;font-size:13.5px;color:var(--fg)}
 .sx .mq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);padding:8px 0}
-.sx .mq-t{display:flex;width:max-content;animation:sx-mq 48s linear infinite}
+.sx .mq-t{display:flex;width:max-content;animation:sx-mq 48s linear infinite;will-change:transform;backface-visibility:hidden}
 .sx .mq-dup{display:flex}
-.sx .mq-i{display:inline-flex;align-items:center;gap:12px;padding:0 28px;height:64px;font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--fg);white-space:nowrap}
+.sx .mq-i{display:inline-flex;flex:none;align-items:center;gap:12px;padding:0 28px;height:64px;font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--fg);white-space:nowrap}
+.sx .mq-i .mk{overflow:hidden;contain:paint}
 .sx .mq-i b{font-weight:600}
 .sx .mk.s32{width:32px;height:32px}
 .sx .mq-cap{margin-top:18px;font-size:14px;color:var(--mfg);text-align:center}
-@keyframes sx-mq{to{transform:translateX(-50%)}}
+@keyframes sx-mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.sx .mq-t{animation:none}}
 .sx .mq.rev .mq-t{animation-direction:reverse}
 .sx .st-g{background:var(--muted);color:var(--sfg);border-radius:9px}

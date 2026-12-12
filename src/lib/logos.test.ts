@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { AGENT_LOGOS, MARQUEE_AGENTS, STORE_LOGOS, agentLogoSvg, cleanSvg, listedName, storeLogoSvg } from "./logos"
+import { AGENT_LOGOS, MARQUEE_AGENTS, STORE_LOGOS, agentLogoSvg, cleanSvg, listedName, storeLogoSvg, uniqueIds } from "./logos"
 
 describe("cleanSvg", () => {
   test("drops the title, metadata, size and style, and hides it from assistive tech", () => {
@@ -32,5 +32,20 @@ describe("logo files", () => {
     for (const store of STORE_LOGOS) {
       if ("slug" in store.icon) expect(storeLogoSvg(store.icon.slug)).toContain("currentColor")
     }
+  })
+})
+
+describe("uniqueIds", () => {
+  test("suffixes every id and its references", () => {
+    const svg = '<svg><mask id="m"/><g mask="url(#m)" filter="url(#f)"><use href="#m"/></g><filter id="f"/></svg>'
+    expect(uniqueIds(svg, "u1")).toBe('<svg><mask id="m-u1"/><g mask="url(#m-u1)" filter="url(#f-u1)"><use href="#m-u1"/></g><filter id="f-u1"/></svg>')
+  })
+
+  test("gives two copies of the same logo different ids", () => {
+    const ids = (svg: string) => [...svg.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])
+    const first = ids(agentLogoSvg("antigravity"))
+    const second = ids(agentLogoSvg("antigravity"))
+    expect(first.length).toBeGreaterThan(0)
+    expect(first.filter((id) => second.includes(id))).toEqual([])
   })
 })
