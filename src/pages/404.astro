@@ -7,15 +7,14 @@ import { getDocLinks } from "../lib/get-doc-links"
 const links = await getDocLinks()
 ---
 
-<MarketingLayout title="Page not found | SlashObserve" description="This page does not exist." canonical={false}>
+<MarketingLayout title="Page not found | /observe" description="This page does not exist." canonical={false}>
   <meta slot="head" name="robots" content="noindex" />
   <section class="page-hero nf">
     <div class="ridge"><Ridge seed={404} height={360} rows={16} hot={8} hotX={0.5} amp={-0.6} /></div>
     <div class="wrap">
       <div class="page-t">
-        <span class="eyebrow">404</span>
-        <h1 class="h1 h1-vis">No data for this page.</h1>
-        <p class="lead">The address may be old, or the page moved when the docs were reorganised. Search the docs, or start from one of these.</p>
+        <h1 class="h1 h1-page">No data for this page.</h1>
+        <p class="lead">The link may be out of date, or the page may have moved. Search the docs or go to one of these pages.</p>
         <DocsSearch placeholder="Search docs" fromPath />
         <div class="cta" style="justify-content: flex-start">
           <a class="btn pri" href="/">Home</a>
