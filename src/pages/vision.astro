@@ -1,0 +1,147 @@
+---
+import Glyph from "../components/site/Glyph.astro"
+import Ridge from "../components/site/Ridge.astro"
+import MarketingLayout from "../layouts/MarketingLayout.astro"
+import { getDocLinks } from "../lib/get-doc-links"
+import { getStartedHref, GITHUB_URL } from "../lib/site-nav"
+
+const getStarted = getStartedHref(await getDocLinks())
+
+const beliefs: [string, string][] = [
+  ["Show the query behind every answer.", "An answer without its query cannot be checked. Every claim links to the data it came from."],
+  ["Say what you didn't check.", "The most useful sentence in an incident is often \"I haven't looked at the traces yet.\" Our agents say it every time."],
+  ["Treat agents like team members.", "Agents have names, owners, budgets and a history. You can review their work and turn them off."],
+  ["Your data stays yours.", "It runs in your network, reads the stores you already have, and talks to the model you choose. We also plan to offer a managed cloud service for teams that prefer not to run it themselves."],
+  ["Keep what was learned.", "Findings should be available at the next incident, so they are saved to pages that outlast the chat."],
+]
+---
+
+<MarketingLayout
+  title="Vision | /observe"
+  description="Incidents are handled by teams, and agents are now part of those teams. Why /observe keeps questions, queries, people and agents in one shared record."
+>
+  <section class="hero vis-hero">
+    <div class="ridge vis-ridge"><Ridge seed={33} height={200} rows={10} hot={6} hotX={0.84} amp={0.5} /></div>
+    <div class="narrow vis-top vis-head">
+      <h1 class="h1 h1-page">Incidents are handled by teams. <span class="m3">Agents are now part of those teams.</span></h1>
+    </div>
+  </section>
+  <section class="vis vis-sec">
+    <div class="narrow vis-body">
+      <p class="vis-lead">Every team that runs software has the same night. Something is wrong in production, and five people open five tools.</p>
+      <p>One person reads dashboards someone built two years ago. Another greps logs. Someone pastes a trace link into a chat that scrolls away by morning. An agent, if there is one, answers in a private window nobody else can see, and its queries vanish with the session.</p>
+      <p>Most observability tools are built for one person at one screen. Each person investigates alone, then summarises the result for everyone else.</p>
+      <h2 class="h3">Agents change how this works.</h2>
+      <p>Agents can now read metrics, logs and traces faster than any of us. They can be wrong, and they can be confidently wrong. That is fine for a draft and dangerous for production, unless their work is out in the open: what they queried, what they checked, what they skipped, and who asked.</p>
+      <p>So we are building a shared workspace rather than a chat tool or a dashboard tool. A question, the queries behind its answer, the discussion and the agents' work are kept in one record.</p>
+      <h2 class="h3">What we believe.</h2>
+      <ul class="beliefs">
+        {beliefs.map(([title, body]) => <li><b>{title}</b><p>{body}</p></li>)}
+      </ul>
+      <h2 class="h3">Where we are.</h2>
+      <p>/observe is open source and pre-1.0. It reads Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, imports Grafana dashboards, and ships with Observer, an agent that links every claim to the query behind it. We release often and write down every change.</p>
+      <p>Try it, and tell us what breaks or what is missing. The issue tracker is open.</p>
+      <div class="row vis-cta">
+        {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
+        <a class="btn" href={GITHUB_URL}><Glyph name="gh" />Star on GitHub</a>
+      </div>
+      <p class="m3 vis-sign">The /observe team</p>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .vis-hero {
+    padding-bottom: 40px;
+  }
+
+  .vis-ridge {
+    top: 60px;
+    height: 200px;
+    opacity: 0.75;
+  }
+
+  .vis-head {
+    position: relative;
+    z-index: 2;
+    padding-top: 120px;
+  }
+
+  .vis-sec {
+    position: relative;
+    z-index: 3;
+  }
+
+  .vis-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--sfg);
+    padding-top: 40px;
+    padding-bottom: 140px;
+  }
+
+  .vis-body .h3 {
+    margin-top: 32px;
+    color: var(--fg);
+  }
+
+  .vis-lead {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .beliefs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .beliefs li {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .beliefs b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    margin-bottom: 6px;
+  }
+
+  .vis-cta {
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .vis-sign {
+    font-size: 15px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .vis-head {
+      padding-top: 200px;
+    }
+
+    .vis-lead {
+      font-size: 24px;
+    }
+
+    .vis-body {
+      font-size: 18px;
+      padding-bottom: 96px;
+    }
+  }
+</style>

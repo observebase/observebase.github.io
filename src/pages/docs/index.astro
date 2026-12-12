@@ -1,110 +1,73 @@
 ---
-import LinkGroup from "@/components/docs-landing/LinkGroup.astro"
-import QuickStart from "@/components/docs-landing/QuickStart.astro"
-import CliReference from "@/components/product/CliReference.astro"
-import McpConfig from "@/components/product/McpConfig.astro"
+import CopyCommand from "@/components/site/CopyCommand.astro"
 import DocsSearch from "@/components/site/DocsSearch.astro"
-import PageOpening from "@/components/site/PageOpening.astro"
+import Glyph from "@/components/site/Glyph.astro"
+import Ridge from "@/components/site/Ridge.astro"
 import MarketingLayout from "@/layouts/MarketingLayout.astro"
-import { REFERENCE_GROUP, TOPIC_GROUPS, resolveGroups } from "@/lib/docs-landing"
+import { ALSO_GROUP, DOCS_CARDS, resolveCards, resolveGroups } from "@/lib/docs-landing"
+import type { GlyphName } from "@/lib/glyphs"
 import { getDocIds } from "@/lib/get-doc-links"
 
 const ids = await getDocIds()
-const topics = resolveGroups(TOPIC_GROUPS, ids)
-const [reference] = resolveGroups([REFERENCE_GROUP], ids)
+const cards = resolveCards(DOCS_CARDS, ids)
+const [also] = resolveGroups([ALSO_GROUP], ids)
+const icons: Record<string, GlyphName> = { "Quick start": "play", "Connect your stores": "server", Reference: "doc" }
 ---
 
-<MarketingLayout
-  title="Docs | SlashObserve"
-  description="Start with the demo stack, then connect your own stores. One page per topic, built from the repository at every release."
->
-  <PageOpening eyebrow="Guides and reference" title="Docs">
-    <p class="lead">
-      Start with the demo stack, then connect your own stores. One page per topic, built from the repository at every
-      release.
-    </p>
-    <DocsSearch placeholder="Search the docs" shortcut />
-  </PageOpening>
-
-  <section class="wrap landing-top">
-    <div class="cols2 top-grid">
-      <QuickStart />
-      <div class="lined topics">
-        {topics.map((group) => <LinkGroup group={group} />)}
+<MarketingLayout title="Docs | /observe" description="Run the demo, connect your stores and look up the CLI, HTTP API, MCP tools, ObserveSpec and settings.">
+  <section class="page-hero">
+    <div class="ridge" style="height: 170px; opacity: 0.8"><Ridge seed={52} height={170} rows={9} hot={6} hotX={0.86} amp={0.35} /></div>
+    <div class="wrap">
+      <div class="page-t" style="padding-bottom: 150px">
+        <h1 class="h1 h1-page">Docs</h1>
+        <DocsSearch placeholder="Search the docs" shortcut />
       </div>
     </div>
   </section>
 
-  <section class="sunk">
-    <div class="wrap landing-ref">
-      <div class="split ref-split" data-in-view="rise">
-        <CliReference />
-        <div class="ref-side">
-          <McpConfig />
-          {reference && <LinkGroup group={reference} />}
-        </div>
+  <section class="docs-cards">
+    <div class="wrap">
+      <div class="dgrid">
+        {
+          cards.map((card) => (
+            <div class="dcard">
+              <span class="dc-i"><Glyph name={icons[card.title] ?? "doc"} size={20} /></span>
+              <h2 class="h3"><a href={card.href}>{card.title}</a></h2>
+              <p class="body">{card.body}</p>
+              {card.more ? (
+                <a class="dc-more" href={card.href}>{card.more} <Glyph name="arrow" size={14} /></a>
+              ) : (
+                <div style="margin-top: auto"><CopyCommand command="make demo" /></div>
+              )}
+            </div>
+          ))
+        }
       </div>
+      {
+        also && (
+          <nav class="dmore" aria-label="More topics">
+            <span class="m3">Also:</span>
+            {also.links.map((link) => <a href={link.href}>{link.label}</a>)}
+          </nav>
+        )
+      }
     </div>
   </section>
 </MarketingLayout>
 
 <style>
-  .landing-top {
-    padding-bottom: 64px;
+  .docs-cards {
+    padding: 24px 0 140px;
   }
 
-  .top-grid {
-    align-items: start;
-    gap: 40px;
-  }
-
-  .topics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .landing-ref {
-    padding-top: 56px;
-    padding-bottom: 80px;
-  }
-
-  .ref-split {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: start;
-    gap: 40px;
-  }
-
-  .ref-side {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    min-width: 0;
+  .dmore a:hover,
+  .dcard h2 a:hover {
+    color: var(--fg);
   }
 
   @media (max-width: 900px) {
-    .landing-top {
-      padding-bottom: 40px;
-    }
-
-    .ref-split {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-    }
-
-    .landing-ref {
-      padding-top: 40px;
-      padding-bottom: 56px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .topics {
-      grid-template-columns: minmax(0, 1fr);
+    .docs-cards {
+      padding-bottom: 96px;
     }
   }
 </style>
-
-<script>
-  import { watchInView } from "../../lib/client/in-view"
-
-  watchInView()
-</script>

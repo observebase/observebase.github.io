@@ -1,0 +1,24 @@
+---
+import Glyph from "../site/Glyph.astro"
+
+const rows: [string, string][] = [
+  ["Checkout overview", "14 panels"],
+  ["Payments", "22 panels"],
+  ["Node exporter", "31 panels"],
+  ["Kafka lag", "9 panels"],
+]
+---
+
+<div class="card imp">
+  <div class="card-h"><Glyph name="import" size={15} /><b style="font-weight: 500">Import from Grafana</b><span class="sp tag acc">4 of 4</span></div>
+  {
+    rows.map(([name, panels]) => (
+      <div class="ln">
+        <span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span>
+        <span>{name}</span>
+        <span class="sp mono m3" style="font-size: 11.5px">{panels}</span>
+      </div>
+    ))
+  }
+  <div class="ln" style="background: var(--canvas)"><span class="m3" style="font-size: 12.5px">Old dashboard URLs redirect here</span></div>
+</div>

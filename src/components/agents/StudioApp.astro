@@ -1,0 +1,70 @@
+---
+import Glyph from "../site/Glyph.astro"
+import Mark from "../site/Mark.astro"
+import type { AgentLogoId } from "../../lib/logos"
+
+type Row = { mark: { kind: "observer" | "agent" | "logo"; text?: string; logo?: AgentLogoId }; name: string; kind: string; owner: string; on: boolean; last: string; spend: number }
+
+const rows: Row[] = [
+  { mark: { kind: "observer" }, name: "Observer", kind: "Built in", owner: "Workspace", on: true, last: "2 min ago", spend: 62 },
+  { mark: { kind: "agent" }, name: "Checkout watcher", kind: "Saved", owner: "Priya", on: true, last: "14:21", spend: 38 },
+  { mark: { kind: "agent" }, name: "Weekly capacity report", kind: "Saved", owner: "Arjun", on: true, last: "Mon 09:00", spend: 12 },
+  { mark: { kind: "logo", logo: "claude-code" }, name: "Claude Code", kind: "MCP", owner: "Mei", on: true, last: "13:58", spend: 0 },
+  { mark: { kind: "agent", text: "CI" }, name: "Deploy bot", kind: "Service account", owner: "Platform team", on: true, last: "13:40", spend: 0 },
+  { mark: { kind: "agent", text: "A2" }, name: "Payments SRE agent", kind: "A2A", owner: "payments team", on: false, last: "yesterday", spend: 0 },
+]
+---
+
+<div class="app">
+  <div class="app-top">
+    <b>Agent Studio</b>
+    <span class="sp row" style="gap: 10px"><span class="chip"><Glyph name="link" size={13} />Connect an agent</span><span class="chip fill"><Glyph name="plus" size={13} />New agent</span></span>
+  </div>
+  <div class="app-body" style="grid-template-columns: 220px minmax(0, 1fr); min-height: 470px">
+    <div class="side">
+      <span class="it"><Glyph name="home" />Home</span>
+      <span class="it"><Glyph name="chat" />Chats</span>
+      <span class="it"><Glyph name="doc" />Observations</span>
+      <span class="it"><Glyph name="grid" />Dashboards</span>
+      <span class="it"><Glyph name="logs" />Logs</span>
+      <span class="it"><Glyph name="trace" />Traces</span>
+      <span class="it on"><Glyph name="bot" />Agent Studio</span>
+      <span class="lbl">AGENTS</span>
+      <span class="it"><Mark kind="observer" size={20} />Observer</span>
+      <span class="it"><Mark kind="agent" size={20} />Checkout watcher</span>
+      <span class="it"><Mark kind="logo" logo="claude-code" size={20} />Claude Code</span>
+    </div>
+    <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+      <div class="row" style="gap: 8px">
+        <span class="chip">Kind<Glyph name="down" size={12} /></span>
+        <span class="chip">Owner<Glyph name="down" size={12} /></span>
+        <span class="chip">State<Glyph name="down" size={12} /></span>
+        <span class="sp"></span>
+        <span class="chip"><Glyph name="pause" size={13} />Pause all</span>
+      </div>
+      <div class="card">
+        <div class="tr2 h"><span>Agent</span><span>State</span><span>Owner</span><span>Last run</span><span>Spend this month</span><span></span></div>
+        {
+          rows.map((row) => (
+            <div class="tr2">
+              <span class="row" style="gap: 10px">
+                <Mark kind={row.mark.kind} text={row.mark.text} logo={row.mark.logo} size={22} />
+                <b class="ell">{row.name}</b>
+                <span class="tag">{row.kind}</span>
+              </span>
+              <span>{row.on ? <span class="tag acc">on</span> : <span class="tag">paused</span>}</span>
+              <span class="ell">{row.owner}</span>
+              <span class="mono m3" style="font-size: 12px">{row.last}</span>
+              {row.spend > 0 ? (
+                <span class="row" style="gap: 8px"><span class="meter"><i style={`width: ${row.spend}%`}></i></span><span class="mono m3" style="font-size: 11px">{row.spend}%</span></span>
+              ) : (
+                <span class="m3">-</span>
+              )}
+              <span class="m3"><Glyph name="play" size={14} /></span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

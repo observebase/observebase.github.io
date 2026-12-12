@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string
+  flip?: boolean
+}
+
+const { id, flip = false } = Astro.props
+---
+
+<section class="sec" id={id}>
+  <div class="wrap">
+    <div class:list={["chap", { flip }]}>
+      <div class="chap-t">
+        <h2 class="h2"><slot name="title" /></h2>
+        <p class="body"><slot name="body" /></p>
+      </div>
+      <div data-rise><div class="shot"><div class="shot-in"><slot /></div></div></div>
+    </div>
+  </div>
+</section>

@@ -1,72 +1,83 @@
 ---
-import AuthorSection from "../components/agents/AuthorSection.astro"
-import ConnectSection from "../components/agents/ConnectSection.astro"
-import ObserveAgentSection from "../components/agents/ObserveAgentSection.astro"
-import ProposeSection from "../components/agents/ProposeSection.astro"
-import TerminalSection from "../components/agents/TerminalSection.astro"
-import AgentsScreen from "../components/product/AgentsScreen.astro"
-import PageOpening from "../components/site/PageOpening.astro"
-import RunsOnBand from "../components/site/RunsOnBand.astro"
-import Stage from "../components/site/Stage.astro"
+import ConnectVisual from "../components/agents/ConnectVisual.astro"
+import ControlVisual from "../components/agents/ControlVisual.astro"
+import NewAgentVisual from "../components/agents/NewAgentVisual.astro"
+import ObserverVisual from "../components/agents/ObserverVisual.astro"
+import StudioApp from "../components/agents/StudioApp.astro"
+import Chapter from "../components/home/Chapter.astro"
+import WatcherVisual from "../components/home/WatcherVisual.astro"
+import CopyCommand from "../components/site/CopyCommand.astro"
+import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
+import { INSTALL_COMMAND } from "../lib/site-facts"
+import { getStartedHref } from "../lib/site-nav"
 
 const links = await getDocLinks()
+const getStarted = getStartedHref(links)
+const agentDocs = links.agents
 ---
 
 <MarketingLayout
-  title="Agents | SlashObserve"
-  description="Observe Agent, the MCP clients you connect and the service accounts that take runs, on one page. Each connected agent writes directly or proposes, and every write names its author."
+  title="Agents | /observe"
+  description="Observer is built in. Create saved agents by describing them, connect MCP clients and A2A agents, and see each run, query and cost."
 >
-  <PageOpening eyebrow="Agents" title="Agents are members of the workspace.">
-    <p class="lead">
-      Observe Agent is built in. Claude Code and other MCP clients connect as agents you approve, and service accounts can take
-      runs. The Agents page lists all three, and a comment that mentions one hands it work.
-    </p>
-    {
-      (links.connectAgent || links.agents) && (
-        <div class="open-actions">
-          {links.connectAgent && (
-            <a class="btn btn-primary" href={links.connectAgent}>
-              Connect an agent
-            </a>
-          )}
-          {links.agents && (
-            <a class="arrow" href={links.agents}>
-              How agents work →
-            </a>
-          )}
-        </div>
-      )
-    }
-  </PageOpening>
-  <section class="wrap screen">
-    <div data-in-view="rise">
-      <Stage><AgentsScreen /></Stage>
+  <section class="hero">
+    <div class="ridge"><Ridge seed={61} height={620} rows={30} hot={17} hotX={0.12} /></div>
+    <div class="wrap hero-t">
+      <h1 class="h1">Agents you can<br /><em>inspect and control.</em></h1>
+      <div class="cta">
+        {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
+        {agentDocs && <a class="btn" href={agentDocs}>Read the agent docs</a>}
+      </div>
+    </div>
+    <div class="wrap"><div class="hero-shot"><StudioApp /></div></div>
+  </section>
+
+  <Chapter id="observer">
+    <Fragment slot="title">Observer.<br /><em>The built-in agent.</em></Fragment>
+    <Fragment slot="body">Shared by the whole workspace. Pick the model and effort per question.</Fragment>
+    <ObserverVisual />
+  </Chapter>
+
+  <section class="sec" style="padding-top: 160px">
+    <div class="wrap">
+      <div class="studio-h"><h2 class="h1" style="font-size: 64px">Agent Studio. <em>Manage every agent in one place.</em></h2></div>
     </div>
   </section>
-  <ObserveAgentSection />
-  <ConnectSection />
-  <ProposeSection proposals={links.proposals} inbox={links.inbox} />
-  <AuthorSection />
-  <TerminalSection cliObservations={links.cliObservations} />
-  <RunsOnBand quickStart={links.quickStart} />
+
+  <Chapter id="create" flip>
+    <Fragment slot="title">Create an agent <em>by describing it.</em></Fragment>
+    <Fragment slot="body">Observer drafts the triggers, access and limits, then tests the triggers on past data.</Fragment>
+    <NewAgentVisual />
+  </Chapter>
+
+  <Chapter id="runs">
+    <Fragment slot="title">Every run is <em>recorded.</em></Fragment>
+    <Fragment slot="body">Each agent has a chat the team can read and reply in.</Fragment>
+    <WatcherVisual />
+  </Chapter>
+
+  <Chapter id="connect" flip>
+    <Fragment slot="title">Connect <em>external agents.</em></Fragment>
+    <Fragment slot="body">MCP clients and A2A agents work with their own identity.</Fragment>
+    <ConnectVisual />
+  </Chapter>
+
+  <Chapter id="control">
+    <Fragment slot="title">Limits <em>and controls.</em></Fragment>
+    <Fragment slot="body">Spend limits, pause, and a version for every change.</Fragment>
+    <ControlVisual />
+  </Chapter>
+
+  <section class="end">
+    <div class="ridge"><Ridge seed={62} height={420} rows={18} hot={14} hotX={0.7} amp={0.9} /></div>
+    <div class="wrap end-in">
+      <h2 class="h1 h1-end">Give production<br />a team.</h2>
+      <div class="cta">
+        <CopyCommand command={INSTALL_COMMAND} />
+        {agentDocs && <a class="btn" href={agentDocs}>Agent docs</a>}
+      </div>
+    </div>
+  </section>
 </MarketingLayout>
-
-<style>
-  .screen {
-    padding-bottom: 84px;
-  }
-
-  @media (max-width: 900px) {
-    .screen {
-      padding-bottom: 56px;
-    }
-  }
-</style>
-
-<script>
-  import { watchInView } from "../lib/client/in-view"
-
-  watchInView()
-</script>

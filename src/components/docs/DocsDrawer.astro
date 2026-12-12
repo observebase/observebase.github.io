@@ -1,16 +1,19 @@
 ---
 import GitHubIcon from "@/components/site/GitHubIcon.astro"
 import Wordmark from "@/components/site/Wordmark.astro"
-import { GITHUB_URL, isCurrentPage, PRODUCT_LINKS } from "@/lib/site-nav"
+import { getDocLinks } from "@/lib/get-doc-links"
+import { GITHUB_URL, headerNav, isCurrentPage } from "@/lib/site-nav"
 
-const siteNav = PRODUCT_LINKS
+const links = await getDocLinks()
+
+const siteNav = headerNav(links).filter((item) => item.label !== "Docs")
 const currentFor = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "page" : undefined)
 ---
 
 <dialog id="docs-drawer" data-mobile-sidebar data-state="closed" class="drawer" aria-label="Site navigation">
   <div class="panel">
     <div class="top">
-      <a class="home" href="/" aria-label="SlashObserve home">
+      <a class="home" href="/" aria-label="/observe home">
         <Wordmark size={20} />
       </a>
       <button type="button" class="docs-icon-btn" data-close-sidebar aria-label="Close navigation">

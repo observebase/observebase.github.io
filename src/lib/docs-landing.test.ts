@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { REFERENCE_GROUP, TOPIC_GROUPS, resolveGroups } from "./docs-landing"
+import { ALSO_GROUP, DOCS_CARDS, resolveCards, resolveGroups } from "./docs-landing"
 
 const pinnedDocs = new Set(
   [
@@ -86,67 +86,26 @@ describe("resolveGroups", () => {
   })
 })
 
-describe("the landing groups at the pinned docs", () => {
-  const topics = resolveGroups(TOPIC_GROUPS, pinnedDocs)
-  const linksOf = (title: string) => topics.find((found) => found.title === title)?.links
-
-  test("Migrate is left out until its pages exist", () => {
-    expect(linksOf("Migrate")).toBeUndefined()
-  })
-
-  test("Signals holds only the stores that have a page", () => {
-    expect(linksOf("Signals")).toEqual([
-      { label: "Prometheus", href: "/docs/connect/prometheus/" },
-      { label: "ClickHouse", href: "/docs/connect/clickhouse/" },
+describe("the docs landing at the pinned docs", () => {
+  test("shows the three cards, each on its first page that exists", () => {
+    expect(resolveCards(DOCS_CARDS, pinnedDocs).map((card) => [card.title, card.href])).toEqual([
+      ["Quick start", "/docs/get-started/quick-start/"],
+      ["Connect your stores", "/docs/connect/prometheus/"],
+      ["Reference", "/docs/reference/api/"],
     ])
   })
 
-  test("keeps the topic groups that resolve in canvas order", () => {
-    expect(topics.map((found) => found.title)).toEqual(["Build", "Signals", "Operate"])
+  test("drops a card with no page", () => {
+    expect(resolveCards(DOCS_CARDS, new Set(["docs/get-started/install"])).map((card) => card.title)).toEqual(["Quick start"])
   })
 
-  test("the reference group keeps every link the pinned docs have", () => {
-    const [reference] = resolveGroups([REFERENCE_GROUP], pinnedDocs)
-    expect(reference.links.map((link) => link.href)).toEqual([
-      "/docs/reference/observespec/",
-      "/docs/reference/api/",
-      "/docs/use/mcp/",
-      "/docs/reference/configuration/",
-      "https://github.com/slashobserve/slashobserve/releases",
-      "https://github.com/slashobserve/slashobserve/blob/main/CONTRIBUTING.md",
-      "/docs/get-started/known-limitations/",
+  test("the also line keeps only topics that have a page", () => {
+    const [also] = resolveGroups([ALSO_GROUP], pinnedDocs)
+    expect(also.links).toEqual([
+      { label: "Chats and threads", href: "/docs/use/chat/" },
+      { label: "Dashboards", href: "/docs/get-started/first-dashboard/" },
+      { label: "Migrate from Grafana", href: "/docs/use/import-grafana/" },
+      { label: "Run in production", href: "/docs/operate/production/" },
     ])
-  })
-})
-
-describe("the landing groups once the switch guide exists", () => {
-  const docs = new Set([
-    ...pinnedDocs,
-    "docs/use/switch-from-grafana",
-    "docs/operate/provisioning",
-    "docs/connect/elasticsearch",
-    "docs/connect/opensearch",
-  ])
-  const topics = resolveGroups(TOPIC_GROUPS, docs)
-
-  test("Migrate links the switch guide and its import section, never the file import guide", () => {
-    expect(topics.find((found) => found.title === "Migrate")?.links).toEqual([
-      { label: "Connect a Grafana", href: "/docs/use/switch-from-grafana/" },
-      { label: "Import and re-import", href: "/docs/use/switch-from-grafana/#import" },
-      { label: "Provisioning from files", href: "/docs/operate/provisioning/" },
-      { label: "Connect Elasticsearch", href: "/docs/connect/elasticsearch/" },
-      { label: "Connect OpenSearch", href: "/docs/connect/opensearch/" },
-    ])
-  })
-
-  test("Signals links Elasticsearch and OpenSearch to the Elasticsearch page", () => {
-    expect(topics.find((found) => found.title === "Signals")?.links).toContainEqual({
-      label: "Elasticsearch and OpenSearch",
-      href: "/docs/connect/elasticsearch/",
-    })
-  })
-
-  test("keeps all four topic groups in canvas order", () => {
-    expect(topics.map((found) => found.title)).toEqual(["Build", "Migrate", "Signals", "Operate"])
   })
 })

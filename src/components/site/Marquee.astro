@@ -1,0 +1,43 @@
+---
+import { AGENT_LOGOS, MARQUEE_AGENTS, STORE_LOGOS, listedName, storeLogoSvg } from "../../lib/logos"
+import Glyph from "./Glyph.astro"
+import Mark from "./Mark.astro"
+
+interface Props {
+  kind: "agents" | "stores"
+}
+
+const { kind } = Astro.props
+const names = kind === "agents" ? MARQUEE_AGENTS.map((id) => AGENT_LOGOS[id].name) : STORE_LOGOS.map((store) => store.name)
+const copies = kind === "stores" ? [0, 1] : [0]
+---
+
+<div class:list={["mq", { rev: kind === "stores" }]} role="img" aria-label={`Works with ${listedName(names)}`}>
+  <div class="mq-t">
+    {
+      ["a", "b"].map((copy) => (
+        <span class="mq-dup" aria-hidden="true" data-copy={copy}>
+          {copies.map(() =>
+            kind === "agents"
+              ? MARQUEE_AGENTS.map((id) => (
+                  <span class="mq-i">
+                    <Mark kind="logo" logo={id} size={32} />
+                    <b>{AGENT_LOGOS[id].name}</b>
+                  </span>
+                ))
+              : STORE_LOGOS.map((store) => (
+                  <span class="mq-i">
+                    {"slug" in store.icon ? (
+                      <span class:list={["mk", "lg", "s32", `logo-${store.icon.slug}`]} set:html={storeLogoSvg(store.icon.slug)} />
+                    ) : (
+                      <span class="mk s32 st-g"><Glyph name={store.icon.glyph} size={18} stroke={2} /></span>
+                    )}
+                    <b>{store.name}</b>
+                  </span>
+                )),
+          )}
+        </span>
+      ))
+    }
+  </div>
+</div>

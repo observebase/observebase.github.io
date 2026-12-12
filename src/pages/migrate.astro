@@ -1,94 +1,72 @@
 ---
-import ImportCoverageTable from "../components/migrate/ImportCoverageTable.astro"
-import ImportStats from "../components/migrate/ImportStats.astro"
-import MoveTour from "../components/migrate/MoveTour.astro"
-import Band from "../components/site/Band.astro"
-import PageOpening from "../components/site/PageOpening.astro"
+import CoverageGroups from "../components/migrate/CoverageGroups.astro"
+import MigrationSteps from "../components/migrate/MigrationSteps.astro"
+import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
-import { cleanImportPercent, readImportCorpus } from "../lib/import-corpus"
+import { cleanImportPercent, panelImportPercent, panelTotals, readImportCorpus } from "../lib/import-corpus"
 import { mappedPanelTypeCount, readImportCoverage } from "../lib/import-coverage"
 
 const links = await getDocLinks()
-const mapped = mappedPanelTypeCount(readImportCoverage())
-const clean = cleanImportPercent(readImportCorpus())
+const corpus = readImportCorpus()
+const panelPercent = panelImportPercent(corpus)
+const cleanPercent = cleanImportPercent(corpus)
+const totals = panelTotals(corpus)
+const panelTypes = mappedPanelTypeCount(readImportCoverage())
 const stats = [
-  ...(mapped > 0 ? [{ value: String(mapped), label: "Grafana panel types with importable options, legacy ones included" }] : []),
-  ...(clean !== null ? [{ value: `${clean}%`, label: "of the public test corpus converts with no placeholder and nothing left behind" }] : []),
+  ...(panelPercent !== null ? [{ value: String(panelPercent), unit: "%", label: `of ${totals.panels.toLocaleString("en")} panels in ${totals.dashboards} public dashboards import` }] : []),
+  ...(cleanPercent !== null ? [{ value: String(cleanPercent), unit: "%", label: "of those dashboards convert with no placeholder" }] : []),
+  ...(panelTypes > 0 ? [{ value: String(panelTypes), unit: "", label: "Grafana panel types with importable options" }] : []),
 ]
 ---
 
 <MarketingLayout
-  title="Migrate to SlashObserve"
-  description="Coming from Grafana, Kibana or OpenSearch Dashboards? Grafana dashboards import with their folders, variables and links. Elasticsearch and OpenSearch connect as they are, and the KQL you typed in Discover runs there. Saved objects are not imported."
+  title="Migrate to /observe"
+  description="Coming from Grafana, Kibana or OpenSearch Dashboards? Import Grafana dashboards and query Elasticsearch and OpenSearch indices in place. Kibana saved objects are not imported. Nothing is written back."
 >
-  <PageOpening eyebrow="Migrate" title="Coming from Grafana, Kibana or OpenSearch Dashboards?">
-    <p class="lead">
-      Connect the stores you already have and keep the habits you already have. A Grafana comes across one dashboard at a
-      time with every query checked. An Elasticsearch or OpenSearch index connects as it is, and the KQL you typed in
-      Discover runs here. Nothing is written back to any of them.
-    </p>
-    {
-      (links.importGuide || links.elasticsearch) && (
-        <div class="open-actions">
-          {links.importGuide && (
-            <a class="btn btn-primary" href={links.importGuide}>
-              Read the import guide
-            </a>
-          )}
-          {links.elasticsearch && (
-            <a class="btn" href={links.elasticsearch}>
-              Connect Elasticsearch
-            </a>
-          )}
+  <section class="page-hero">
+    <div class="ridge"><Ridge seed={44} height={360} rows={16} hot={11} hotX={0.82} amp={0.7} /></div>
+    <div class="wrap">
+      <div class="page-t">
+        <h1 class="h1 h1-page">Coming from Grafana, Kibana or OpenSearch Dashboards?</h1>
+        <p class="lead">Import your dashboards and query your indices in place. Nothing is written back.</p>
+        <div class="cta" style="justify-content: flex-start">
+          {links.importGuide && <a class="btn pri" href={links.importGuide}>Read the import guide</a>}
+          {links.elasticsearch && <a class="btn" href={links.elasticsearch}>Connect Elasticsearch</a>}
         </div>
-      )
-    }
-  </PageOpening>
-  <ImportStats stats={stats} />
-  <MoveTour links={links} />
-  <ImportCoverageTable />
-  <Band class="closing">
-    <h2 class="h2">Bring the dashboards this afternoon. Keep the queries you know.</h2>
-    <div class="closing-side">
-      <p class="p">Point it at a Grafana you can read, or at the index pattern your Discover tab uses. Nothing is written back.</p>
+      </div>
       {
-        links.importGuide && (
-          <a class="btn btn-band" href={links.importGuide}>
-            Import guide
-          </a>
+        stats.length > 0 && (
+          <div class="stats">
+            {stats.map((stat) => <div><b>{stat.value}<i>{stat.unit}</i></b><span>{stat.label}</span></div>)}
+          </div>
         )
       }
     </div>
-  </Band>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="h2">How migration works. <em>No data is moved.</em></h2></div>
+      <MigrationSteps />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="h2">What maps, <em>what changes, what waits.</em></h2></div>
+      <CoverageGroups />
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="ridge"><Ridge seed={45} height={420} rows={18} hot={14} hotX={0.3} amp={0.8} /></div>
+    <div class="wrap end-in">
+      <h2 class="h1 h1-end">Bring your dashboards<br />now.</h2>
+      <div class="cta">
+        {links.importGuide && <a class="btn pri" href={links.importGuide}>Import guide</a>}
+        {links.switchFromGrafana && <a class="btn" href={links.switchFromGrafana}>Switching from Grafana</a>}
+      </div>
+    </div>
+  </section>
 </MarketingLayout>
-
-<script>
-  import { watchInView } from "../lib/client/in-view"
-
-  watchInView()
-</script>
-
-<style>
-  :global(.band-inner.closing) {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 64px;
-    align-items: center;
-  }
-
-  .closing-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    min-width: 0;
-  }
-
-  @media (max-width: 900px) {
-    :global(.band-inner.closing) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-    }
-  }
-</style>

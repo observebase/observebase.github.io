@@ -1,0 +1,63 @@
+---
+import Glyph from "../site/Glyph.astro"
+import Mark from "../site/Mark.astro"
+import { readSiteFacts, starLabel } from "../../lib/site-facts"
+import { GITHUB_URL } from "../../lib/site-nav"
+import Tile from "./Tile.astro"
+
+const stars = starLabel(readSiteFacts())
+const providers: [string, boolean][] = [
+  ["anthropic", true],
+  ["openai", false],
+  ["ollama", false],
+]
+const versions: [string, "p1" | "p2" | "p3", string, string, string][] = [
+  ["v8", "p1", "PR", "Priya through Observer", "now"],
+  ["v7", "p3", "AR", "Arjun", "Tue"],
+  ["v6", "p2", "MC", "Mei", "Mon"],
+]
+const repo = GITHUB_URL.replace("https://", "")
+---
+
+<div class="bento" data-rise>
+  <Tile caption="One container" note="+ Postgres">
+    <div class="term"><i>$</i> <b>docker compose</b> up -d<br /><span class="ok">✓</span> postgres <i>started</i><br /><span class="ok">✓</span> server <i>listening</i></div>
+  </Tile>
+  <Tile caption="Your model" note="or a local one">
+    <div class="row" style="flex-wrap: wrap; gap: 8px">
+      {
+        providers.map(([name, on]) => (
+          <span class:list={["chip", { acc: on }]} style="height: 32px; font-size: 13px">
+            <Glyph name={on ? "check" : "cpu"} size={13} stroke={on ? 2.4 : 1.8} />
+            {name}
+          </span>
+        ))
+      }
+    </div>
+    <span class="mono m3" style="font-size: 11.5px">model: claude-sonnet-5-5 · effort: medium</span>
+  </Tile>
+  <Tile caption="Queries are run first">
+    <div class="code" style="font-size: 11.5px; padding: 12px 14px; white-space: pre-wrap">sum by (route) (rate(<b>http_requests_total</b>[5m]))</div>
+    <span class="row" style="gap: 8px; font-size: 12.5px"><span class="tag acc"><Glyph name="check" size={12} stroke={2.4} />&nbsp;ran</span><span class="mono m3">prometheus · 214 series · 0.3 s</span></span>
+  </Tile>
+  <Tile caption="Every change versioned">
+    {
+      versions.map(([v, tint, initials, who, when], i) => (
+        <div class="row" style="gap: 10px; font-size: 13px">
+          <span class:list={["tag", { acc: i === 0 }]}>{v}</span>
+          <Mark kind={tint} text={initials} size={20} />
+          <span class="ell m2">{who}</span>
+          <span class="sp mono m3" style="font-size: 11px">{when}</span>
+        </div>
+      ))
+    }
+  </Tile>
+  <Tile caption="SSO and API keys" note="OIDC">
+    <span class="btn s" style="justify-content: center; width: 100%"><Glyph name="key" size={15} />Continue with SSO</span>
+    <span class="field"><Glyph name="key" size={13} />ci-bot · sok_7f3a…<span class="sp tag">Editor</span></span>
+  </Tile>
+  <Tile caption="Open source">
+    <span class="ghs" style="align-self: flex-start"><Glyph name="gh" size={16} /><span>GitHub</span>{stars && <span class="stars"><Glyph name="star" size={13} />{stars}</span>}</span>
+    <div class="term"><i>$</i> <b>git clone</b> {repo}</div>
+  </Tile>
+</div>

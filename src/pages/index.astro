@@ -1,26 +1,129 @@
 ---
-import BringWhatYouBuilt from "../components/home/BringWhatYouBuilt.astro"
-import HomeHero from "../components/home/HomeHero.astro"
-import SameRules from "../components/home/SameRules.astro"
-import StoresStrip from "../components/home/StoresStrip.astro"
-import HomeTour from "../components/home/HomeTour.astro"
-import RunsOnBand from "../components/site/RunsOnBand.astro"
-import SurfacesSection from "../components/site/SurfacesSection.astro"
+import AnswerVisual from "../components/home/AnswerVisual.astro"
+import Chapter from "../components/home/Chapter.astro"
+import DashboardVisual from "../components/home/DashboardVisual.astro"
+import HeroApp from "../components/home/HeroApp.astro"
+import ImportCard from "../components/home/ImportCard.astro"
+import ObservationVisual from "../components/home/ObservationVisual.astro"
+import SelfHostTiles from "../components/home/SelfHostTiles.astro"
+import ThreadVisual from "../components/home/ThreadVisual.astro"
+import WatcherVisual from "../components/home/WatcherVisual.astro"
+import CopyCommand from "../components/site/CopyCommand.astro"
+import Glyph from "../components/site/Glyph.astro"
+import Marquee from "../components/site/Marquee.astro"
+import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
+import { panelImportPercent, panelTotals, readImportCorpus } from "../lib/import-corpus"
+import { INSTALL_COMMAND, RELEASE_NOTES_URL, readSiteFacts, releaseLabel } from "../lib/site-facts"
+import { getStartedHref, MIGRATE_PATH } from "../lib/site-nav"
 
 const links = await getDocLinks()
+const getStarted = getStartedHref(links)
+const release = releaseLabel(readSiteFacts())
+const corpus = readImportCorpus()
+const panelPercent = panelImportPercent(corpus)
+const totals = panelTotals(corpus)
 ---
 
 <MarketingLayout
-  title="SlashObserve: observability workspace for humans and agents"
-  description="Metrics, logs and traces across Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, with dashboards, a logs page, a trace view and an agent that queries all of them. Ask for a dashboard in a sentence and get one that works. Open source and self-hosted."
+  title="/observe: the observability workspace for humans and agents"
+  description="Ask questions about production. Observer reads your metrics, logs and traces and links each claim to the query behind it. Open source and self-hosted."
 >
-  <HomeHero quickStart={links.quickStart} />
-  <StoresStrip />
-  <SameRules />
-  <HomeTour askAndComment={links.askAndComment} />
-  <BringWhatYouBuilt />
-  <SurfacesSection lead="The web app, the observe CLI, and MCP for Claude Code and other MCP clients. Same save checks everywhere." />
-  <RunsOnBand quickStart={links.quickStart} />
+  <section class="hero">
+    <div class="ridge"><Ridge seed={7} height={620} rows={30} hot={19} hotX={0.9} /></div>
+    <div class="wrap hero-t">
+      {
+        release && (
+          <a class="pill" href={RELEASE_NOTES_URL}>
+            <span class="tg">{release}</span>Observer, threads and agents that wake on their own<Glyph name="chev" size={14} />
+          </a>
+        )
+      }
+      <h1 class="h1">The observability workspace<br class="br-d" /> for humans and agents.</h1>
+      <div class="cta" style="margin-top: 14px">
+        {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
+        <CopyCommand command={INSTALL_COMMAND} />
+      </div>
+    </div>
+    <div class="wrap"><div class="hero-shot"><HeroApp /></div></div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <p class="strip-cap">Queries your existing stores in place.</p>
+      <Marquee kind="stores" />
+    </div>
+  </section>
+
+  <section class="agents-s" id="agents">
+    <div class="wrap">
+      <p class="strip-cap">Works with the agents you already use.</p>
+      <Marquee kind="agents" />
+      <p class="mq-cap">and any MCP client or A2A agent</p>
+    </div>
+  </section>
+
+  <Chapter id="ask">
+    <Fragment slot="title">Ask a question. <em>See the queries behind the answer.</em></Fragment>
+    <Fragment slot="body">Each claim links to the query that produced it.</Fragment>
+    <AnswerVisual />
+  </Chapter>
+
+  <Chapter id="threads" flip>
+    <Fragment slot="title">Investigations run <em>in a thread.</em></Fragment>
+    <Fragment slot="body">Every step is recorded. The finding links to its evidence.</Fragment>
+    <ThreadVisual />
+  </Chapter>
+
+  <Chapter id="keep">
+    <Fragment slot="title">Save findings <em>as observations.</em></Fragment>
+    <Fragment slot="body">One shared page per problem, added to by people and agents.</Fragment>
+    <ObservationVisual />
+  </Chapter>
+
+  <Chapter id="dashboards" flip>
+    <Fragment slot="title">Change dashboards <em>by asking.</em></Fragment>
+    <Fragment slot="body">Observer proposes a diff. Nothing changes until you apply it.</Fragment>
+    <DashboardVisual />
+  </Chapter>
+
+  <Chapter id="watch">
+    <Fragment slot="title">Saved agents <em>run on triggers.</em></Fragment>
+    <Fragment slot="body">A deploy, an alert rule or a schedule wakes them.</Fragment>
+    <WatcherVisual />
+  </Chapter>
+
+  <section class="sec" id="self-host">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="h2">Self-hosted. <em>Your data stays in your network.</em></h2></div>
+      <SelfHostTiles />
+      <div class="mig2" data-rise>
+        <div class="col" style="gap: 24px">
+          <h3 class="h2" style="font-size: 40px">Import your Grafana dashboards.</h3>
+          {
+            panelPercent !== null && totals.dashboards > 0 && (
+              <div class="bars">
+                <div class="bar"><span>Panels imported</span><span class="tr"><i style={`width: ${panelPercent}%`}></i></span><span class="v">{panelPercent}%</span></div>
+                <span class="m3 mono" style="font-size: 12px">{totals.panels.toLocaleString("en")} panels in {totals.dashboards} public dashboards</span>
+              </div>
+            )
+          }
+          <div class="row"><a class="btn s" href={MIGRATE_PATH}>Migration guide <Glyph name="arrow" size={15} /></a></div>
+        </div>
+        <div><ImportCard /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="ridge"><Ridge seed={21} height={420} rows={18} hot={14} hotX={0.78} amp={0.9} /></div>
+    <div class="wrap end-in">
+      <h2 class="h1 h1-end">Run it<br />anywhere.</h2>
+      <div class="cta">
+        <CopyCommand command={INSTALL_COMMAND} />
+        {getStarted && <a class="btn" href={getStarted}>Read the quick start</a>}
+      </div>
+    </div>
+  </section>
 </MarketingLayout>

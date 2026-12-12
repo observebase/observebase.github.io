@@ -1,0 +1,36 @@
+---
+import Glyph from "../site/Glyph.astro"
+import type { GlyphName } from "../../lib/glyphs"
+
+const groups: { title: string; cls: string; icon: GlyphName; items: string[] }[] = [
+  {
+    title: "Maps",
+    cls: "maps",
+    icon: "check",
+    items: ["Time series", "Stat", "Gauge", "Bar gauge", "Table", "Text", "Logs", "Traces", "Variables", "Transforms", "Rows", "Units and thresholds", "Overrides", "Legends"],
+  },
+  { title: "Changes", cls: "chg", icon: "branch", items: ["Elasticsearch panels", "OpenSearch panels", "Nested folders", "Tags", "Plugin panels"] },
+  { title: "Waits", cls: "", icon: "clock", items: ["Annotations", "Alert rules", "Other datasources"] },
+]
+---
+
+<div class="covg" data-rise>
+  {
+    groups.map((group) => (
+      <div>
+        <span class:list={["st", group.cls]}><Glyph name={group.icon} size={12} stroke={2.2} />{group.title}</span>
+        <ul class="cl" aria-label={group.title}>
+          {group.items.map((item) => <li class="chip">{item}</li>)}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>
