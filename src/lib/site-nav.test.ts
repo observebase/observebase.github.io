@@ -5,15 +5,8 @@ import { docsHomeHref, footerColumns, getStartedHref, headerNav, isCurrentPage, 
 const withDocs = new Set(["docs/get-started/quick-start", "docs/get-started/install"])
 
 describe("headerNav", () => {
-  test("lists Product, Agents, Migrate, Vision, Docs and Changelog", () => {
-    expect(headerNav(resolveDocLinks(withDocs)).map((item) => item.label)).toEqual([
-      "Product",
-      "Agents",
-      "Migrate",
-      "Vision",
-      "Docs",
-      "Changelog",
-    ])
+  test("lists Product, Agents, Migrate, Vision and Docs, with no Changelog", () => {
+    expect(headerNav(resolveDocLinks(withDocs)).map((item) => item.label)).toEqual(["Product", "Agents", "Migrate", "Vision", "Docs"])
   })
 
   test("drops Docs when no docs exist", () => {
@@ -23,7 +16,7 @@ describe("headerNav", () => {
 
 describe("PRODUCT_LINKS", () => {
   test("are the product pages that have their own social card", () => {
-    expect(PRODUCT_LINKS.map((item) => item.href)).toEqual(["/migrate/", "/vision/"])
+    expect(PRODUCT_LINKS.map((item) => item.href)).toEqual(["/agents/", "/migrate/", "/vision/"])
   })
 })
 
@@ -51,6 +44,6 @@ describe("footerColumns", () => {
   test("has Product, Learn and Project, and skips missing docs", () => {
     const columns = footerColumns(resolveDocLinks(new Set()))
     expect(columns.map((column) => column.title)).toEqual(["Product", "Learn", "Project"])
-    expect(columns[1].items.map((item) => item.label)).toEqual(["Vision", "llms.txt"])
+    expect(columns[1].items.map((item) => item.label)).toEqual(["Vision", "Changelog", "llms.txt"])
   })
 })

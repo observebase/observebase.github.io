@@ -37,5 +37,6 @@ jobs:
       - run: bun run build
         env:
           SLASHOBSERVE_CORE_DIR: .core
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: bun run check
       - run: bun run check:links

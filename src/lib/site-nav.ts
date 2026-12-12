@@ -6,6 +6,7 @@ export const GITHUB_URL = "https://github.com/slashobserve/slashobserve"
 export const RELEASES_URL = `${GITHUB_URL}/releases`
 export const MIGRATE_PATH = "/migrate/"
 export const VISION_PATH = "/vision/"
+export const AGENTS_PATH = "/agents/"
 export const DOCS_HOME_PATH = "/docs/"
 export const LLMS_TXT_PATH = "/llms.txt"
 
@@ -13,10 +14,10 @@ export const HOME_SECTIONS: NavItem[] = [
   { label: "Chat and threads", href: "/#ask" },
   { label: "Observations", href: "/#keep" },
   { label: "Dashboards", href: "/#dashboards" },
-  { label: "Agents", href: "/#agents" },
 ]
 
 export const PRODUCT_LINKS: NavItem[] = [
+  { label: "Agents", href: AGENTS_PATH },
   { label: "Migrate", href: MIGRATE_PATH },
   { label: "Vision", href: VISION_PATH },
 ]
@@ -40,16 +41,14 @@ export function isCurrentPage(href: string, pathname: string): boolean {
 export function headerNav(links: DocLinks): NavItem[] {
   return [
     { label: "Product", href: "/#ask" },
-    { label: "Agents", href: "/#agents" },
     ...PRODUCT_LINKS,
     ...navItems([["Docs", docsHomeHref(links)]]),
-    { label: "Changelog", href: RELEASES_URL },
   ]
 }
 
 export function footerColumns(links: DocLinks): { title: string; items: NavItem[] }[] {
   return [
-    { title: "Product", items: [...HOME_SECTIONS, { label: "Migrate", href: MIGRATE_PATH }] },
+    { title: "Product", items: [...HOME_SECTIONS, { label: "Agents", href: AGENTS_PATH }, { label: "Migrate", href: MIGRATE_PATH }] },
     {
       title: "Learn",
       items: navItems([
@@ -57,6 +56,7 @@ export function footerColumns(links: DocLinks): { title: string; items: NavItem[
         ["Quick start", links.quickStart],
         ["Self-host", links.selfHost],
         ["Vision", VISION_PATH],
+        ["Changelog", RELEASES_URL],
         ["llms.txt", LLMS_TXT_PATH],
       ]),
     },
@@ -64,8 +64,9 @@ export function footerColumns(links: DocLinks): { title: string; items: NavItem[
       title: "Project",
       items: [
         { label: "GitHub", href: GITHUB_URL },
-        { label: "Changelog", href: RELEASES_URL },
+        { label: "Releases", href: RELEASES_URL },
         { label: "License", href: `${GITHUB_URL}/blob/main/LICENSE` },
+        { label: "Security", href: `${GITHUB_URL}/blob/main/SECURITY.md` },
       ],
     },
   ]

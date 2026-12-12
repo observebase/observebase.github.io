@@ -30,6 +30,7 @@ import {
   outputPathFor,
 } from "./sync/paths"
 import { siteVersion, type SiteVersion } from "./sync/site-version"
+import { readStars } from "./sync/stars"
 import { docDates } from "./sync/updated"
 
 const SCHEMA_ID = "https://slashobserve.com/schemas/observespec.v0.json"
@@ -250,6 +251,7 @@ async function prebuild(): Promise<string> {
   const installScript = await readInstallScript(core)
   const version = readSiteVersion()
   const release = chartAppVersion(await readFile(path.join(core, CHART_SOURCE), "utf8"))
+  const stars = await readStars()
 
   await rm(DOCS_OUT, { recursive: true, force: true })
   await rm(path.dirname(SCHEMA_OUT), { recursive: true, force: true })
@@ -277,12 +279,12 @@ async function prebuild(): Promise<string> {
   await writeFile(COVERAGE_OUT, JSON.stringify({ core: commit, ...conformance }, null, 2) + "\n")
 
   await mkdir(path.dirname(SITE_FACTS_PATH), { recursive: true })
-  await writeFile(SITE_FACTS_PATH, JSON.stringify({ version, release }, null, 2) + "\n")
+  await writeFile(SITE_FACTS_PATH, JSON.stringify({ version, release, stars }, null, 2) + "\n")
 
   await mkdir(path.dirname(INSTALL_SCRIPT_OUT), { recursive: true })
   await writeFile(INSTALL_SCRIPT_OUT, installScript.text)
 
-  return `Prebuild: ${plural(pages.length, "page")} (${plural(dated, "dated page")}), ${plural(assets.length, "asset")}, ${plural(reference.length, "ObserveSpec reference page")}, ${plural(api.length, "HTTP API reference page")}, the ObserveSpec schema, ${plural(corpus.length, "corpus file")} and ${plural(conformance.areas.length, "conformance area")} from ${core} (${commit}), install.sh from ${installScript.source}, site commit ${version ? version.sha : "unknown"}`
+  return `Prebuild: ${plural(pages.length, "page")} (${plural(dated, "dated page")}), ${plural(assets.length, "asset")}, ${plural(reference.length, "ObserveSpec reference page")}, ${plural(api.length, "HTTP API reference page")}, the ObserveSpec schema, ${plural(corpus.length, "corpus file")} and ${plural(conformance.areas.length, "conformance area")} from ${core} (${commit}), install.sh from ${installScript.source}, site commit ${version ? version.sha : "unknown"}, ${stars === null ? "no star count" : `${stars} stars`}`
 }
 
 try {

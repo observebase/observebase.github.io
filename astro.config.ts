@@ -16,7 +16,6 @@ export default defineConfig({
     "/grafana": "/migrate/",
     "/observations": "/",
     "/dashboards": "/",
-    "/agents": "/",
     "/signals": "/",
   },
   output: "static",

@@ -1,6 +1,7 @@
 ---
 import type { DocLinks } from "../../lib/doc-links"
 import { getStartedHref, GITHUB_URL, headerNav, isCurrentPage } from "../../lib/site-nav"
+import { readSiteFacts, starLabel } from "../../lib/site-facts"
 import Glyph from "./Glyph.astro"
 import Wordmark from "./Wordmark.astro"
 
@@ -11,17 +12,18 @@ interface Props {
 const { links } = Astro.props
 const getStarted = getStartedHref(links)
 const items = headerNav(links)
+const stars = starLabel(readSiteFacts())
 const current = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "page" : undefined)
 ---
 
 <header class="nav">
   <div class="wrap">
-    <a class="home" href="/" aria-label="SlashObserve home"><Wordmark size={21} /></a>
+    <a class="home" href="/" aria-label="/observe home"><Wordmark size={21} /></a>
     <nav class="links" aria-label="Main">
       {items.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
     </nav>
     <div class="nav-r">
-      <a class="gh row" href={GITHUB_URL}><Glyph name="gh" size={17} />GitHub</a>
+      <a class="gh ghs" href={GITHUB_URL} aria-label={stars ? `GitHub, ${stars} stars` : "GitHub"}><Glyph name="gh" size={16} /><span>GitHub</span>{stars && <span class="stars"><Glyph name="star" size={13} />{stars}</span>}</a>
       {getStarted && <a class="btn s pri" href={getStarted}>Get started</a>}
       <details class="menu-d">
         <summary class="menu" aria-label="Menu"><Glyph name="menu" size={22} /></summary>

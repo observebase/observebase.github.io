@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import type { SiteVersion } from "../../scripts/sync/site-version"
+import { formatStars } from "../../scripts/sync/stars"
 
-export type SiteFacts = { version: SiteVersion | null; release: string | null }
+export type SiteFacts = { version: SiteVersion | null; release: string | null; stars?: number | null }
 
 export const SITE_FACTS_PATH = "src/generated/site.json"
 
@@ -32,4 +33,8 @@ export function readSiteFacts(): SiteFacts {
     throw new Error(`${SITE_FACTS_PATH} missing: run bun scripts/prebuild.ts`)
   }
   return JSON.parse(readFileSync(path, "utf8"))
+}
+
+export function starLabel(facts: SiteFacts): string | null {
+  return facts.stars === undefined || facts.stars === null ? null : formatStars(facts.stars)
 }
