@@ -15,12 +15,11 @@ import Ridge from "../components/site/Ridge.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
 import { getDocLinks } from "../lib/get-doc-links"
 import { panelImportPercent, panelTotals, readImportCorpus } from "../lib/import-corpus"
-import { INSTALL_COMMAND, RELEASE_NOTES_URL, readSiteFacts, releaseLabel } from "../lib/site-facts"
+import { INSTALL_COMMAND } from "../lib/site-facts"
 import { getStartedHref, MIGRATE_PATH } from "../lib/site-nav"
 
 const links = await getDocLinks()
 const getStarted = getStartedHref(links)
-const release = releaseLabel(readSiteFacts())
 const corpus = readImportCorpus()
 const panelPercent = panelImportPercent(corpus)
 const totals = panelTotals(corpus)
@@ -33,13 +32,6 @@ const totals = panelTotals(corpus)
   <section class="hero">
     <div class="ridge"><Ridge seed={7} height={620} rows={30} hot={19} hotX={0.9} /></div>
     <div class="wrap hero-t">
-      {
-        release && (
-          <a class="pill" href={RELEASE_NOTES_URL}>
-            <span class="tg">{release}</span>Observer, threads and agents that wake on their own<Glyph name="chev" size={14} />
-          </a>
-        )
-      }
       <h1 class="h1">The observability workspace<br class="br-d" /> for humans and agents.</h1>
       <div class="cta" style="margin-top: 14px">
         {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
@@ -65,7 +57,7 @@ const totals = panelTotals(corpus)
   </section>
 
   <Chapter id="ask">
-    <Fragment slot="title">Ask a question. <em>See the queries behind the answer.</em></Fragment>
+    <Fragment slot="title">Get the answer, <em>along with the queries, evidence and reasoning.</em></Fragment>
     <Fragment slot="body">Each claim links to the query that produced it.</Fragment>
     <AnswerVisual />
   </Chapter>
