@@ -1,6 +1,6 @@
-# SlashObserve site
+# /observe site
 
-This repo is the SlashObserve marketing site and docs, served from GitHub Pages at slashobserve.com.
+This repo is the /observe marketing site and docs, served from GitHub Pages at slashobserve.com.
 Docs content is written in the core repo `slashobserve/slashobserve` under `docs/` and synced in at build time.
 
 ## Commands
@@ -18,13 +18,14 @@ Docs content is written in the core repo `slashobserve/slashobserve` under `docs
 
 ## Layout
 
-- `src/pages/`: home, /vision (the essay), /migrate, 404, the /docs/ landing page (/build, /features, /observations, /dashboards, /agents and /signals redirect to / and /grafana to /migrate/ through `redirects` in `astro.config.ts`), `llms.txt` (the docs index, then one line for each page in `PRODUCT_LINKS`, titled from its social card), `llms-full.txt` and `robots.txt`, `og/[card].png.ts` for marketing social cards and `og/docs/[...slug].png.ts` for one card per docs page.
-- `src/components/site/`: header (with a `<details>` phone menu), footer, wordmark, `Glyph` (stroke icons from `src/lib/glyphs.ts`), `Mark` (the round Observer, agent and person mark), `Ridge` (the stacked time series backdrop with one lit line, drawn from `src/lib/ridge.ts`), `Chart`, the install command box with its Copy button (`CopyCommand`), the docs search, the pre-release tag and the site commit line.
-- `src/components/home/`: the hero app drawing, the numbered `Chapter` layout and one visual per chapter.
-- `src/components/migrate/` and `src/components/docs-landing/`: those pages' pieces.
+- `src/pages/`: home, /agents, /vision (the essay), /migrate, 404, the /docs/ landing page (/build, /features, /observations, /dashboards and /signals redirect to / and /grafana to /migrate/ through `redirects` in `astro.config.ts`), `llms.txt` (the docs index, then one line for each page in `PRODUCT_LINKS`, titled from its social card), `llms-full.txt` and `robots.txt`, `og/[card].png.ts` for marketing social cards and `og/docs/[...slug].png.ts` for one card per docs page.
+- `src/components/site/`: header (with a `<details>` phone menu), footer, wordmark, `Glyph` (stroke icons from `src/lib/glyphs.ts`), `Mark` (the round Observer, agent and person mark), `Ridge` (the stacked time series backdrop, each row in a chart series colour with three lit rows, drawn from `src/lib/ridge.ts`), `Chart`, `Marquee` (the store and agent logo rows), the install command box with its Copy button (`CopyCommand`), the docs search, the pre-release tag and the site commit line.
+- `src/components/home/`: the hero app drawing, the `Chapter` layout (heading, one line, drawing), one visual per chapter, the self-host tiles and the import card.
+- `src/components/agents/`: the Agent Studio hero drawing and the Agents page visuals.
+- `src/components/migrate/`: the drawn migration steps and the coverage groups.
 - `src/components/docs/` and `src/components/ui/`: the docs shell, sidebar, TOC and its "Edit this page" links, search, pager, the "Copy as Markdown" button (rendered hidden, shown by script only when the clipboard API exists; it copies `pageSection` from `src/lib/agent-text.ts`, the same text `llms-full.txt` holds per page) and the closing line that points agents to `/llms.txt` and `/llms-full.txt`.
 - `src/layouts/`: `MarketingLayout` (body class `sx`) and the docs layouts.
-- `src/lib/`: pure helpers.
+- `src/lib/`: pure helpers. `logos.ts` lists the agent logos (`@lobehub/icons-static-svg`, MIT) and store logos (`simple-icons`, CC0) and reads their SVGs at build time.
 - `src/lib/client/`: browser helpers for copy buttons, heading anchors, mounting and scroll lock.
 - `src/lib/og/`: the social card registry, colours and renderer (Satori and resvg, Inter, Inter Tight and JetBrains Mono from `@fontsource`).
 - `src/styles/tokens.css`: the only colour definitions. `src/styles/site.css`: every marketing style, in `@layer site`.
@@ -50,25 +51,32 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 - The footer shows only the site repo's short commit SHA, unlinked and without a label, read from git by the prebuild into `src/generated/site.json`; when git cannot be read the line is omitted.
 - The prebuild writes `public/install.sh` (git-ignored) from the core checkout's `install.sh`, else from core `main` on GitHub, and fails the build when neither gives a `#!/bin/sh` script; so the install command `curl -fsSL https://slashobserve.com/install.sh | sh` always works and pages show it unconditionally.
 - The only domain is slashobserve.com; the site never names the GitHub Pages host. No live demo link anywhere; the demo is `make demo`.
-- Grafana, Kibana, Elastic, Elasticsearch, OpenSearch and OpenSearch Dashboards appear only as the names of their products: no brand colours, no logos, not in our product name or paths; the one page title that names them is /migrate's heading "Coming from Grafana, Kibana or OpenSearch Dashboards?"; never "replace Grafana", "replace Kibana" or any "replace <product>". Kibana saved objects are not imported and the site says so. The footer carries the trademark line (Grafana Labs, Elasticsearch B.V., LF Projects, LLC) on every page, docs included.
+- The product is called /observe in all copy, titles and labels, never SlashObserve; the domain, the repo URL and `SLASHOBSERVE_*` keys keep their names.
+- Grafana, Kibana, Elastic, Elasticsearch, OpenSearch and OpenSearch Dashboards appear as the names of their products and never in our product name or paths; Grafana and Kibana never get a logo or brand colour; Prometheus, ClickHouse, Jaeger, Elasticsearch and OpenSearch logos appear only in the home stores marquee, in their `--logo-*` tokens; the one page title that names them is /migrate's heading "Coming from Grafana, Kibana or OpenSearch Dashboards?"; never "replace Grafana", "replace Kibana" or any "replace <product>". Kibana saved objects are not imported and the site says so. The footer carries the trademark line (Grafana Labs, Elasticsearch B.V., LF Projects, LLC) on every page, docs included.
 - No analytics, cookies or third-party requests. Text uses self-hosted Inter, Inter Tight and JetBrains Mono (`@fontsource-variable`), with the system stack as the fallback only; social cards render in the same fonts.
 - No pricing, enterprise or blog pages.
+- The header shows the GitHub star count the prebuild reads from the GitHub API into `src/generated/site.json` (`GITHUB_TOKEN` is used when set); when the API cannot be read the pill shows GitHub without a count.
+- Marketing pages show the product, not paragraphs: each section is a heading, at most one short line and a drawing; long text belongs on /vision and in the docs.
 
 ## Design rules
 
-- The design spec is the "December rebuild" page of the Website design canvas (boards SxHome, SxHomePhone, SxVision, SxDocs, SxFoundations; generator `plans/website/signal-gen/gen.py` in the project files). The copy in this repo is the source of truth for wording.
+- The design spec is the "December rebuild" page of the Website design canvas (boards SxHome, SxAgents, SxVision, SxMigrate, SxDocsHome, SxDocs, Sx404, each with a phone board, and SxFoundations; generator `plans/website/signal-gen/gen.py` in the project files). `src/styles/site.css` is the generator's CSS mapped onto the tokens; keep the two in step. The copy in this repo is the source of truth for wording.
+- Copy reads like a senior technical writer: literal, says what the product does and how, no metaphors or slogans.
 - Dark only: `<html data-theme="dark">` is set statically, there is no theme toggle and no light palette.
-- Colours only through the tokens in `src/styles/tokens.css`, never a raw hex in a component; each colour has one token name.
-- One accent, lime `--primary` (`--brand`, `--brand-text`): the main action, the wordmark slash, the Observer mark, the lit line, citations, focus rings and the docs accents. A unit test holds every text token to AA on every surface, button text to AA on the accent, and focus rings to 3:1.
+- Colours only through the tokens in `src/styles/tokens.css`, never a raw hex in a component; each colour has one token name. Third-party logo SVGs keep their own colours.
+- One accent, the product teal: `--primary` fills (main action, Observer mark, meters), `--brand` and `--brand-text` for text, the wordmark slash, citations and focus rings. A unit test holds every text token to AA on every surface, button text to AA on the accent, and focus rings to 3:1.
+- Chart series `--s1` to `--s8` colour the ridge rows and the charts inside product drawings.
 - Type: Inter Tight for display (`--font-display`), Inter for reading (`--font-sans`), JetBrains Mono for anything a machine prints (`--font-mono`), all self-hosted through `@fontsource-variable`.
-- Headings are a bold clause then a muted one in `<em>`; leads and bodies stay short, outcome first, with mechanics left to the docs.
+- Headings are a bold clause then a muted one in `<em>`. No numbered section markers (01, 02) and no uppercase eyebrow labels above titles; small labels inside product drawings and the footer column labels stay.
+- Product drawings sit directly on the page: no framed stage boxes or grid backgrounds behind them. On phones they show the web UI scaled down, never a phone layout of the product.
+- Known agents show their own logo (colour where the brand has one) without an outer circle; generic marks only for agents with no brand.
 - Shape: pill buttons and inputs, 14 to 24px radii for surfaces, 1px borders. The only shadow is the one under the hero app.
 - The ridge appears behind the hero, the page openings and the closing call to action, and nowhere else.
-- Motion: the hero's lit line draws once, live dots pulse, and `data-rise` blocks fade up when they enter the view (only when scripting is on); all of it is off under `prefers-reduced-motion`.
+- No visible scrollbars; the install command truncates with an ellipsis.
+- Motion: the hero's main lit line draws once, live dots pulse, the logo marquees scroll, and `data-rise` blocks fade up when they enter the view (only when scripting is on); all of it is off under `prefers-reduced-motion`.
 - People and agents are drawn with the one round mark (`site/Mark.astro`); person tints `--p1` to `--p4` appear only in marks.
-- Blue (`--s1`) appears only as a chart series colour in product drawings.
 - Never use gradient-filled text or buttons, backdrop blur, emoji, stock illustrations or coloured left-border callouts.
-- Phones: the site's phone rules apply at 900px and below; no horizontal page scroll at 390px; tables sit in scroll wrappers; terminal and code blocks scroll inside themselves; links and buttons outside the drawings are at least 44px tall; running copy is at least 12px.
+- Phones: the site's phone rules apply at 900px and below; no horizontal page scroll at 390px; links and buttons outside the drawings are at least 44px tall; running copy is at least 12px.
 - Tailwind utilities appear only in the docs components. The docs keep their own calm layout in the site's palette and fonts.
 
 ## Code rules
@@ -81,7 +89,7 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 
 ## Testing and gates
 
-- Unit tests with `bun test` for pure logic only: path mapping, link rewriting and front matter checks, docs dates, link checking, sidebar ordering and prev/next, generated reference pages, link resolution, table scroll, code figure, PromQL highlighting, inline code, disclosure, agent text, the ridge and series generators, the import stats and percentages, the site commit and install command, nav, token contrast, docs landing links and the social card registry and docs card mapping.
+- Unit tests with `bun test` for pure logic only: path mapping, link rewriting and front matter checks, docs dates, link checking, sidebar ordering and prev/next, generated reference pages, link resolution, table scroll, code figure, PromQL highlighting, inline code, disclosure, agent text, the ridge and series generators, the import stats and percentages, the site commit and install command, the star count, logo files and SVG cleanup, nav, token contrast, docs landing cards and the social card registry and docs card mapping.
 - No e2e or visual tests.
 - Before calling work done, run `bun run build`, `bun run check`, `bun run check:links` and `bun run test`.
 
@@ -93,4 +101,4 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 ## Product claims
 
 - Every sentence that says what the product does cites a core file that makes it true: CLI verbs and flags from `internal/cli`, agent step strings from `internal/agent/tools`, importer rules from `pkg/grafana`, labels in drawn screens from the real web strings.
-- The site describes the core ref `core-ref.txt` pins, a release tag (`v0.1.7` now) or, only between a needed docs change and the next release, a core `main` commit: every product claim is true at that ref (read it with `git -C <core> show <ref>:<path>`); a feature that exists only on a core branch waits until the pin moves, however the canvas words it.
+- The site describes the core ref `core-ref.txt` pins, a release tag (`v0.1.7` now; the December design draws v0.1.8, so it ships once core tags v0.1.8 and the pin moves) or, only between a needed docs change and the next release, a core `main` commit: every product claim is true at that ref (read it with `git -C <core> show <ref>:<path>`); a feature that exists only on a core branch waits until the pin moves, however the canvas words it.
