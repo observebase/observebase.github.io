@@ -81,9 +81,9 @@ describe("withoutMilestones", () => {
   test("drops the sentence that names a milestone", () => {
     expect(
       withoutMilestones(
-        "ObserveSpec v0: one SlashObserve dashboard. Absent fields mean the default. Frozen for milestone 1 (Ishan, 2026-10-18).",
+        "ObserveSpec v0: one Observebase dashboard. Absent fields mean the default. Frozen for milestone 1 (Ishan, 2026-10-18).",
       ),
-    ).toBe("ObserveSpec v0: one SlashObserve dashboard. Absent fields mean the default.")
+    ).toBe("ObserveSpec v0: one Observebase dashboard. Absent fields mean the default.")
   })
 })
 

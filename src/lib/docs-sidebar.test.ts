@@ -45,9 +45,9 @@ describe("orderPages", () => {
     const [first] = orderPages([
       page("get-started/install", "Run your own deployment"),
       page("get-started/quick-start", "Quick start"),
-      page("get-started/what-is-slashobserve", "What is SlashObserve"),
+      page("get-started/what-is-observebase", "What is Observebase"),
     ])
-    expect(titles(first!.pages)).toEqual(["What is SlashObserve", "Quick start", "Run your own deployment"])
+    expect(titles(first!.pages)).toEqual(["What is Observebase", "Quick start", "Run your own deployment"])
   })
 
   test("puts ask and comment right after chat in Use", () => {

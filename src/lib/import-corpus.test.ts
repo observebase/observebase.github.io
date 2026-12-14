@@ -12,7 +12,7 @@ function rejected(source: string, file: string): CorpusEntry {
 describe("cleanImportPercent", () => {
   test.each<[string, CorpusEntry[], number | null]>([
     ["is null with no entries", [], null],
-    ["is null with only the project's own dashboards", [dashboard("slashobserve", "demo.json")], null],
+    ["is null with only the project's own dashboards", [dashboard("observebase", "demo.json")], null],
     ["is 100 when every public dashboard imports clean", [dashboard("rfmoz", "a.json"), dashboard("dotdc", "b.json")], 100],
     ["does not count a dashboard that failed to parse", [dashboard("rfmoz", "a.json"), rejected("rfmoz", "b.json")], 50],
     ["does not count a dashboard with a partial panel", [dashboard("rfmoz", "a.json"), dashboard("rfmoz", "b.json", 1)], 50],
@@ -24,7 +24,7 @@ describe("cleanImportPercent", () => {
     ],
     [
       "leaves the project's own dashboards out of both counts",
-      [dashboard("rfmoz", "a.json"), dashboard("slashobserve", "x.json", 3), rejected("slashobserve", "y.json")],
+      [dashboard("rfmoz", "a.json"), dashboard("observebase", "x.json", 3), rejected("observebase", "y.json")],
       100,
     ],
   ])("%s", (_, entries, expected) => {
@@ -34,7 +34,7 @@ describe("cleanImportPercent", () => {
 
 describe("panelImportPercent", () => {
   test("is null without public panels", () => {
-    expect(panelImportPercent([dashboard("slashobserve", "demo.json")])).toBeNull()
+    expect(panelImportPercent([dashboard("observebase", "demo.json")])).toBeNull()
   })
 
   test("counts imported panels over all public panels, rounded down", () => {

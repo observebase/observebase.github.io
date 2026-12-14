@@ -3,7 +3,7 @@ import { chartAppVersion } from "./core-release"
 
 describe("chartAppVersion", () => {
   test("reads a quoted appVersion", () => {
-    expect(chartAppVersion('name: slashobserve\nversion: 0.1.4\nappVersion: "0.1.4"\n')).toBe("0.1.4")
+    expect(chartAppVersion('name: observebase\nversion: 0.1.4\nappVersion: "0.1.4"\n')).toBe("0.1.4")
   })
 
   test("reads an unquoted appVersion", () => {

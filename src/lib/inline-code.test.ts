@@ -3,9 +3,9 @@ import { inlineCodeSegments } from "./inline-code"
 
 describe("inlineCodeSegments", () => {
   test("splits a backtick pair into text, code and text", () => {
-    expect(inlineCodeSegments("Every `SLASHOBSERVE_*` variable")).toEqual([
+    expect(inlineCodeSegments("Every `OBSERVEBASE_*` variable")).toEqual([
       { code: false, text: "Every " },
-      { code: true, text: "SLASHOBSERVE_*" },
+      { code: true, text: "OBSERVEBASE_*" },
       { code: false, text: " variable" },
     ])
   })

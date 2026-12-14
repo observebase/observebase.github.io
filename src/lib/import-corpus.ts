@@ -14,7 +14,7 @@ export type CorpusEntry =
   | { source: string; file: string; inputError: string }
 
 export const CORPUS_PATH = "src/generated/import-corpus.json"
-export const OWN_SOURCE = "slashobserve"
+export const OWN_SOURCE = "observebase"
 
 function importsClean(entry: CorpusEntry): boolean {
   return !("inputError" in entry) && entry.partial === 0 && entry.placeholders === 0

@@ -15,7 +15,7 @@ const pinnedDocs = new Set(
     "get-started/install",
     "get-started/known-limitations",
     "get-started/quick-start",
-    "get-started/what-is-slashobserve",
+    "get-started/what-is-observebase",
     "operate/logging",
     "operate/outbound-access",
     "operate/production",

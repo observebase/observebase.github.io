@@ -33,7 +33,7 @@ import { siteVersion, type SiteVersion } from "./sync/site-version"
 import { readStars } from "./sync/stars"
 import { docDates } from "./sync/updated"
 
-const SCHEMA_ID = "https://slashobserve.com/schemas/observespec.v0.json"
+const SCHEMA_ID = "https://observebase.com/schemas/observespec.v0.json"
 
 function coreDir(): string {
   return path.resolve(process.env.OBSERVEBASE_CORE_DIR ?? "../observebase")

@@ -10,7 +10,7 @@ export const DOC_SECTIONS: readonly { dir: string; label: string }[] = [
 ]
 
 export const PAGE_ORDER: Record<string, readonly string[]> = {
-  "get-started": ["what-is-slashobserve", "quick-start", "install", "first-dashboard", "tutorial-investigate-a-fault", "known-limitations", "get-help"],
+  "get-started": ["what-is-observebase", "quick-start", "install", "first-dashboard", "tutorial-investigate-a-fault", "known-limitations", "get-help"],
   connect: ["prometheus", "clickhouse", "oidc", "llm-providers"],
   use: ["chat", "ask-and-comment", "review", "edit-panel", "import-grafana", "cli", "mcp"],
   teams: ["roles", "folders", "saved-prompts"],
