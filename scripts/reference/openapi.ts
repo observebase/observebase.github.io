@@ -46,7 +46,6 @@ const GROUP_TITLES = new Map([
   ["names", "Metric and label names"],
   ["revisions", "Revision requests"],
   ["suggestions", "Panel suggestions"],
-  ["observe", "Agent requests"],
   ["news", "News feeds"],
 ])
 

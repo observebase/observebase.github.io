@@ -21,7 +21,7 @@ export const DOCS_CARDS: readonly DocsCard[] = [
   },
   {
     title: "Reference",
-    body: "The observe CLI, HTTP API, MCP tools, ObserveSpec and every setting.",
+    body: "The observebase CLI, HTTP API, MCP tools, ObserveSpec and every setting.",
     candidates: ["docs/reference/api", "docs/reference/configuration"],
     more: "Open reference",
   },
