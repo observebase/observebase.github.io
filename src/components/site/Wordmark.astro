@@ -6,9 +6,7 @@ interface Props {
 const { size = 21 } = Astro.props
 ---
 
-<span class="wordmark" translate="no" style={`font-size: ${size}px`}
-  ><span class="slash">/</span>observe</span
->
+<span class="wordmark" translate="no" style={`font-size: ${size}px`}>ObserveBase</span>
 
 <style>
   .wordmark {
@@ -16,10 +14,5 @@ const { size = 21 } = Astro.props
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1;
-  }
-
-  .slash {
-    color: var(--brand-text);
-    margin-right: 0.02em;
   }
 </style>

@@ -41,7 +41,7 @@ export function llmsIndex(groups: OrderedGroup[], site: URL): string {
     "",
   ])
   return [
-    "# /observe",
+    "# ObserveBase",
     "",
     `> ${TAGLINE}`,
     "",
@@ -74,7 +74,7 @@ export function llmsFull(
     .flatMap((group) => group.pages)
     .flatMap((page) => ["", pageSection(page, bodies.get(page.id) ?? "", site)])
   return [
-    "# /observe",
+    "# ObserveBase",
     "",
     `> ${TAGLINE}`,
     "",
