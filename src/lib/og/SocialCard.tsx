@@ -62,12 +62,12 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
             <rect
               x="32"
               y="12"
-              width="15"
+              width="11"
               height="9"
               rx="4.5"
               fill={colors.markUpper}
             />
-            <circle cx="52.5" cy="16.5" r="3.5" fill={colors.markBase} />
+            <circle cx="51.5" cy="16.5" r="4.5" fill={colors.markBase} />
             <rect
               x="8"
               y="27"
