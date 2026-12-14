@@ -1,4 +1,4 @@
-export const CORE_REPO_URL = "https://github.com/slashobserve/slashobserve"
+export const CORE_REPO_URL = "https://github.com/observebase/observebase"
 export const CORE_EDIT_BRANCH = "main"
 export const DOCS_OUT = "src/content/docs"
 export const SCHEMA_SOURCE = "spec/schema/observespec.v0.json"

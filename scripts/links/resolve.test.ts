@@ -3,12 +3,12 @@ import { candidateFiles, resolveHref } from "./resolve"
 
 describe("resolveHref external", () => {
   test.each([
-    "mailto:hi@slashobserve.com",
+    "mailto:hi@observebase.com",
     "tel:+15550100",
     "javascript:void(0)",
     "data:image/png;base64,AAAA",
-    "https://github.com/slashobserve/slashobserve",
-    "http://slashobserve.com.evil.example/x/",
+    "https://github.com/observebase/observebase",
+    "http://observebase.com.evil.example/x/",
     "//cdn.example/lib.js",
   ])("classifies %s as external", (href) => {
     expect(resolveHref("index.html", href)).toEqual({ kind: "external" })
@@ -17,7 +17,7 @@ describe("resolveHref external", () => {
 
 describe("resolveHref internal", () => {
   const cases: [string, string, string, string | null][] = [
-    ["absolute site url", "https://slashobserve.com/docs/", "docs/index.html", null],
+    ["absolute site url", "https://observebase.com/docs/", "docs/index.html", null],
     ["root-relative with fragment", "/docs/self-hosting/#mcp", "docs/self-hosting/index.html", "mcp"],
     ["relative parent", "../x/", "docs/x/index.html", null],
     ["query stripped", "/docs/a/?tab=1", "docs/a/index.html", null],

@@ -17,8 +17,8 @@ const beliefs: [string, string][] = [
 ---
 
 <MarketingLayout
-  title="Vision | /observe"
-  description="Incidents are handled by teams, and agents are now part of those teams. Why /observe keeps questions, queries, people and agents in one shared record."
+  title="Vision | ObserveBase"
+  description="Incidents are handled by teams, and agents are now part of those teams. Why ObserveBase keeps questions, queries, people and agents in one shared record."
 >
   <section class="hero vis-hero">
     <div class="ridge vis-ridge"><Ridge seed={33} height={200} rows={10} hot={6} hotX={0.84} amp={0.5} /></div>
@@ -39,13 +39,13 @@ const beliefs: [string, string][] = [
         {beliefs.map(([title, body]) => <li><b>{title}</b><p>{body}</p></li>)}
       </ul>
       <h2 class="h3">Where we are.</h2>
-      <p>/observe is open source and pre-1.0. It reads Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, imports Grafana dashboards, and ships with Observer, an agent that links every claim to the query behind it. We release often and write down every change.</p>
+      <p>ObserveBase is open source and pre-1.0. It reads Prometheus, ClickHouse, Loki, Tempo, Jaeger, Elasticsearch and OpenSearch, imports Grafana dashboards, and ships with Observer, an agent that links every claim to the query behind it. We release often and write down every change.</p>
       <p>Try it, and tell us what breaks or what is missing. The issue tracker is open.</p>
       <div class="row vis-cta">
         {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
         <a class="btn" href={GITHUB_URL}><Glyph name="gh" />Star on GitHub</a>
       </div>
-      <p class="m3 vis-sign">The /observe team</p>
+      <p class="m3 vis-sign">The ObserveBase team</p>
     </div>
   </section>
 </MarketingLayout>

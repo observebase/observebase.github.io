@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content"
 import { orderPages, type DocsPageRef, type OrderedSection } from "./docs-sidebar"
 
-const EDIT_BASE = "https://github.com/slashobserve/slashobserve/edit/main/docs/"
+const EDIT_BASE = "https://github.com/observebase/observebase/edit/main/docs/"
 const CONTENT_ROOT = /^src\/content\/docs\//
 
 export function pageRefOf(entry: CollectionEntry<"docs">): DocsPageRef {

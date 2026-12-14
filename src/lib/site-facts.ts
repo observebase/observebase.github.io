@@ -7,9 +7,9 @@ export type SiteFacts = { version: SiteVersion | null; release: string | null; s
 
 export const SITE_FACTS_PATH = "src/generated/site.json"
 
-export const INSTALL_COMMAND = "curl -fsSL https://slashobserve.com/install.sh | sh"
+export const INSTALL_COMMAND = "curl -fsSL https://observebase.com/install.sh | sh"
 
-export const RELEASE_NOTES_URL = "https://github.com/slashobserve/slashobserve/releases"
+export const RELEASE_NOTES_URL = "https://github.com/observebase/observebase/releases"
 
 export function commitLine(facts: SiteFacts): string | null {
   return facts.version === null ? null : facts.version.sha

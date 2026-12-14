@@ -24,8 +24,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
       </svg>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div style={{ display: "flex", fontFamily: "Inter Tight", fontSize: 44, fontWeight: 600, letterSpacing: "-0.035em" }}>
-          <span style={{ color: colors.brand }}>/</span>
-          <span>observe</span>
+          <span>ObserveBase</span>
         </div>
         <div
           style={{
@@ -55,7 +54,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
       >
         {title}
       </div>
-      <div style={{ display: "flex", fontSize: 22, color: colors.mfg }}>slashobserve.com</div>
+      <div style={{ display: "flex", fontSize: 22, color: colors.mfg }}>observebase.com</div>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { posix } from "node:path"
 
-export const SITE_ORIGIN = "https://slashobserve.com"
+export const SITE_ORIGIN = "https://observebase.com"
 
 export type Resolved =
   | { kind: "external" }

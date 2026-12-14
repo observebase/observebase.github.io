@@ -1,7 +1,7 @@
-# /observe site
+# ObserveBase site
 
-This repo is the /observe marketing site and docs, served from GitHub Pages at slashobserve.com.
-Docs content is written in the core repo `slashobserve/slashobserve` under `docs/` and synced in at build time.
+This repo is the ObserveBase marketing site and docs, served from GitHub Pages at observebase.com.
+Docs content is written in the core repo `observebase/observebase` under `docs/` and synced in at build time.
 
 ## Commands
 
@@ -14,7 +14,7 @@ Docs content is written in the core repo `slashobserve/slashobserve` under `docs
 | Type check (`astro check`) | `bun run check` |
 | Internal link check over `dist/` | `bun run check:links` |
 | Unit tests (`bun test`) | `bun run test` |
-| Build in a worktree | `SLASHOBSERVE_CORE_DIR=<core checkout> bun run build` |
+| Build in a worktree | `OBSERVEBASE_CORE_DIR=<core checkout> bun run build` |
 
 ## Layout
 
@@ -36,7 +36,7 @@ Docs content is written in the core repo `slashobserve/slashobserve` under `docs
 
 ## Core repo
 
-The prebuild reads the core repo from `SLASHOBSERVE_CORE_DIR`, else `../slashobserve`, copies `docs/**/*.md` into `src/content/docs/` with relative `.md` links rewritten to site URLs, and dates each page from core's git history (skipped on a shallow clone).
+The prebuild reads the core repo from `OBSERVEBASE_CORE_DIR`, else `../observebase`, copies `docs/**/*.md` into `src/content/docs/` with relative `.md` links rewritten to site URLs, and dates each page from core's git history (skipped on a shallow clone).
 The prebuild also writes the ObserveSpec reference into `src/content/docs/reference/observespec/` from core's schema and `spec/examples/`, and the HTTP API reference into `src/content/docs/reference/api/` from core's `api/openapi.yaml` and `api/paths/`; those pages set `generatedFrom`, `navLabel` and `order`, which core pages must not set.
 Every core docs page has front matter with `title` and `description`, no body `#` heading, and relative `.md` links.
 CI checks out the ref in `core-ref.txt` into `.core/` with the `CORE_REPO_TOKEN` secret.
@@ -49,9 +49,9 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 - Importer numbers on /migrate come from `src/generated/import-corpus.json`, which the prebuild builds from the core goldens in `pkg/grafana/testdata/golden`, and from `src/generated/import-coverage.json`, which it builds from the core option catalogs and gap files in `pkg/grafana/testdata/conformance`.
 - Numbers on the home migration box and /migrate come from `src/generated/`; a number no generator fills is left out of the page, while numbers drawn inside a product screen are part of the drawing.
 - The footer shows only the site repo's short commit SHA, unlinked and without a label, read from git by the prebuild into `src/generated/site.json`; when git cannot be read the line is omitted.
-- The prebuild writes `public/install.sh` (git-ignored) from the core checkout's `install.sh`, else from core `main` on GitHub, and fails the build when neither gives a `#!/bin/sh` script; so the install command `curl -fsSL https://slashobserve.com/install.sh | sh` always works and pages show it unconditionally.
-- The only domain is slashobserve.com; the site never names the GitHub Pages host. No live demo link anywhere; the demo is `make demo`.
-- The product is called /observe in all copy, titles and labels, never SlashObserve; the domain, the repo URL and `SLASHOBSERVE_*` keys keep their names.
+- The prebuild writes `public/install.sh` (git-ignored) from the core checkout's `install.sh`, else from core `main` on GitHub, and fails the build when neither gives a `#!/bin/sh` script; so the install command `curl -fsSL https://observebase.com/install.sh | sh` always works and pages show it unconditionally.
+- The only domain is observebase.com; the site never names the GitHub Pages host. No live demo link anywhere; the demo is `make demo`.
+- The product is called ObserveBase in all copy, titles and labels, never SlashObserve or /observe. Core paths that still carry the old name (`SLASHOBSERVE_*` keys, the Helm chart path, the `what-is-slashobserve` docs slug, the schema `$id` on slashobserve.com) keep it until core renames them.
 - Grafana, Kibana, Elastic, Elasticsearch, OpenSearch and OpenSearch Dashboards appear as the names of their products and never in our product name or paths; Grafana and Kibana never get a logo or brand colour; Prometheus, ClickHouse, Jaeger, Elasticsearch and OpenSearch logos appear only in the home stores marquee, in their `--logo-*` tokens; the one page title that names them is /migrate's heading "Coming from Grafana, Kibana or OpenSearch Dashboards?"; never "replace Grafana", "replace Kibana" or any "replace <product>". Kibana saved objects are not imported and the site says so. The footer carries the trademark line (Grafana Labs, Elasticsearch B.V., LF Projects, LLC) on every page, docs included.
 - No analytics, cookies or third-party requests. Text uses self-hosted Inter, Inter Tight and JetBrains Mono (`@fontsource-variable`), with the system stack as the fallback only; social cards render in the same fonts.
 - No pricing, enterprise or blog pages.
@@ -64,7 +64,7 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 - Copy reads like a senior technical writer: literal, says what the product does and how, no metaphors or slogans.
 - Dark only: `<html data-theme="dark">` is set statically, there is no theme toggle and no light palette.
 - Colours only through the tokens in `src/styles/tokens.css`, never a raw hex in a component; each colour has one token name. Third-party logo SVGs keep their own colours.
-- One accent, the product teal: `--primary` fills (main action, Observer mark, meters), `--brand` and `--brand-text` for text, the wordmark slash, citations and focus rings. A unit test holds every text token to AA on every surface, button text to AA on the accent, and focus rings to 3:1.
+- One accent, the product teal: `--primary` fills (main action, Observer mark, meters), `--brand` and `--brand-text` for text, citations and focus rings. A unit test holds every text token to AA on every surface, button text to AA on the accent, and focus rings to 3:1.
 - Chart series `--s1` to `--s8` colour the ridge rows and the charts inside product drawings.
 - Type: Inter Tight for display (`--font-display`), Inter for reading (`--font-sans`), JetBrains Mono for anything a machine prints (`--font-mono`), all self-hosted through `@fontsource-variable`.
 - Headings are a bold clause then a muted one in `<em>`. No numbered section markers (01, 02) and no uppercase eyebrow labels above titles; small labels inside product drawings and the footer column labels stay.

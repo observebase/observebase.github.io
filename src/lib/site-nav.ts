@@ -2,7 +2,7 @@ import type { DocLinks } from "./doc-links"
 
 export type NavItem = { label: string; href: string }
 
-export const GITHUB_URL = "https://github.com/slashobserve/slashobserve"
+export const GITHUB_URL = "https://github.com/observebase/observebase"
 export const RELEASES_URL = `${GITHUB_URL}/releases`
 export const MIGRATE_PATH = "/migrate/"
 export const VISION_PATH = "/vision/"

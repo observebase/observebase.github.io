@@ -1,7 +1,7 @@
-# SlashObserve site
+# ObserveBase site
 
-The marketing pages and `/docs` for https://slashobserve.com.
-The docs content comes from `docs/` on `main` in the core repo, https://github.com/slashobserve/slashobserve, so edit docs there, not here.
+The marketing pages and `/docs` for https://observebase.com.
+The docs content comes from `docs/` on `main` in the core repo, https://github.com/observebase/observebase, so edit docs there, not here.
 
 ## Requirements
 
@@ -13,11 +13,11 @@ The docs content comes from `docs/` on `main` in the core repo, https://github.c
 
 ```sh
 bun install
-export SLASHOBSERVE_CORE_DIR=/path/to/slashobserve
+export OBSERVEBASE_CORE_DIR=/path/to/observebase
 bun run dev
 ```
 
-The prebuild reads the core repo from `SLASHOBSERVE_CORE_DIR`, or from `../slashobserve` when the variable is unset.
+The prebuild reads the core repo from `OBSERVEBASE_CORE_DIR`, or from `../observebase` when the variable is unset.
 `bun run dev` and `bun run build` both run it first.
 
 ```sh

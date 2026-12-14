@@ -8,7 +8,7 @@ import { codeFigure } from "./src/lib/shiki/code-figure"
 import { promql } from "./src/lib/shiki/promql"
 
 export default defineConfig({
-  site: "https://slashobserve.com",
+  site: "https://observebase.com",
   trailingSlash: "always",
   redirects: {
     "/build": "/",
