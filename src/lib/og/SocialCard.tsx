@@ -24,7 +24,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
       </svg>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div style={{ display: "flex", fontFamily: "Inter Tight", fontSize: 44, fontWeight: 600, letterSpacing: "-0.035em" }}>
-          <span>ObserveBase</span>
+          <span>Observebase</span>
         </div>
         <div
           style={{

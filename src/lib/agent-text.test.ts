@@ -65,7 +65,7 @@ describe("llmsIndex", () => {
   test("lists one block per section in sidebar order with markdown links", () => {
     expect(llmsIndex(groups, SITE)).toBe(
       [
-        "# ObserveBase",
+        "# Observebase",
         "",
         "> Metrics, logs and traces on your own data, for humans and agents.",
         "",
@@ -88,7 +88,7 @@ describe("llmsFull", () => {
   test("concatenates every page in sidebar order under the index header", () => {
     expect(llmsFull(groups, bodies, SITE)).toBe(
       [
-        "# ObserveBase",
+        "# Observebase",
         "",
         "> Metrics, logs and traces on your own data, for humans and agents.",
         "",

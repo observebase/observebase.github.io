@@ -1,4 +1,4 @@
-# ObserveBase site
+# Observebase site
 
 The marketing pages and `/docs` for https://observebase.com.
 The docs content comes from `docs/` on `main` in the core repo, https://github.com/observebase/observebase, so edit docs there, not here.

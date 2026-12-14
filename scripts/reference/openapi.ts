@@ -358,10 +358,10 @@ export function apiPages(files: ReadonlyMap<string, unknown>, coreSha: string): 
         title: "HTTP API",
         navLabel: "Overview",
         order: 0,
-        description: "Base URL, authentication, errors and every endpoint of the ObserveBase HTTP API.",
+        description: "Base URL, authentication, errors and every endpoint of the Observebase HTTP API.",
       },
       [
-        `Every path is relative to ${code(serverUrl)} on your ObserveBase server, and every request and response body is JSON unless an endpoint says otherwise.`,
+        `Every path is relative to ${code(serverUrl)} on your Observebase server, and every request and response body is JSON unless an endpoint says otherwise.`,
         ...authenticationBlocks(root),
         ...errorsBlocks(root, operations),
         ...endpointsBlocks(groups),

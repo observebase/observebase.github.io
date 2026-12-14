@@ -18,7 +18,7 @@ const current = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "pa
 
 <header class="nav">
   <div class="wrap">
-    <a class="home" href="/" aria-label="ObserveBase home"><Wordmark size={21} /></a>
+    <a class="home" href="/" aria-label="Observebase home"><Wordmark size={21} /></a>
     <nav class="links" aria-label="Main">
       {items.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
     </nav>
