@@ -8,7 +8,7 @@ describe("cardColors", () => {
     expect(colors.bg).toBe("#0b0c0e")
     expect(colors.canvas).toBe("#0f1012")
     expect(colors.brand).toBe("#5fd6d0")
-    expect(Object.keys(colors).sort()).toEqual(["bg", "border", "brand", "canvas", "fg", "mfg"])
+    expect(Object.keys(colors).sort()).toEqual(["bg", "border", "brand", "canvas", "fg", "markBase", "markMiddle", "markUpper", "mfg"])
   })
 
   test("names the missing token", () => {
