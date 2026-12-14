@@ -12,7 +12,6 @@ interface Props {
 const { kind, text = "", logo, size = 28 } = Astro.props
 const cls = { observer: "ob", agent: "ag", logo: "lg", p1: "p1", p2: "p2", p3: "p3", p4: "p4" }[kind]
 const sizeClass = size === 28 ? "" : `s${size}`
-const label = kind === "observer" ? "/" : text
 const glyphSize = size >= 48 ? 24 : size === 28 ? 14 : 12
 ---
 
@@ -21,7 +20,7 @@ const glyphSize = size >= 48 ? 24 : size === 28 ? 14 : 12
     <span class:list={["mk", cls, sizeClass]} aria-hidden="true" set:html={agentLogoSvg(logo)} />
   ) : (
     <span class:list={["mk", cls, sizeClass]} aria-hidden="true">
-      {kind === "agent" && text === "" ? <Glyph name="bot" size={glyphSize} stroke={2} /> : label}
+      {kind === "observer" ? <span class="dot" /> : kind === "agent" && text === "" ? <Glyph name="bot" size={glyphSize} stroke={2} /> : text}
     </span>
   )
 }
