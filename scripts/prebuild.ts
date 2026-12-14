@@ -36,7 +36,7 @@ import { docDates } from "./sync/updated"
 const SCHEMA_ID = "https://slashobserve.com/schemas/observespec.v0.json"
 
 function coreDir(): string {
-  return path.resolve(process.env.SLASHOBSERVE_CORE_DIR ?? "../slashobserve")
+  return path.resolve(process.env.OBSERVEBASE_CORE_DIR ?? "../observebase")
 }
 
 function requireCore(core: string): void {
@@ -51,7 +51,7 @@ function requireCore(core: string): void {
   ].filter((entry) => !existsSync(path.join(core, entry)))
   if (missing.length === 0) return
   throw new Error(
-    `core repo not found at ${core} (missing ${missing.join(", ")}): set SLASHOBSERVE_CORE_DIR to a checkout of slashobserve/slashobserve, or clone it next to this repo as ../slashobserve`,
+    `core repo not found at ${core} (missing ${missing.join(", ")}): set OBSERVEBASE_CORE_DIR to a checkout of observebase/observebase, or clone it next to this repo as ../observebase`,
   )
 }
 

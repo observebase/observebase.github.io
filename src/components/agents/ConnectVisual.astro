@@ -15,7 +15,7 @@ const short = (id: AgentLogoId) => (id === "copilot" ? "Copilot" : AGENT_LOGOS[i
         <div class="clients">
           {clients.map((id) => <div class="col client"><Mark kind="logo" logo={id} /><span>{short(id)}</span></div>)}
         </div>
-        <div class="code" style="font-size: 12px" set:html={"<b>claude mcp add</b> --transport http \\\n  slashobserve https://observe.acme.dev/mcp"} />
+        <div class="code" style="font-size: 12px" set:html={"<b>claude mcp add</b> --transport http \\\n  observebase https://observebase.acme.dev/mcp"} />
       </div>
     </div>
     <div class="msg"><Mark kind="logo" logo="claude-code" /><div><div class="who"><b>Claude Code</b><span class="mono" style="font-size: 11.5px">via MCP · for Mei</span></div>Added a p95 panel to <span class="ent"><Glyph name="grid" size={13} />Checkout overview</span>.</div></div>

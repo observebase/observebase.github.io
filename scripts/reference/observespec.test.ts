@@ -171,7 +171,7 @@ describe("observespecPages", () => {
     const page = find("panels/timeseries.md")
     expect(page).toContain('"id": "child"')
     expect(page).not.toContain("from_b")
-    expect(page).toContain("[`spec/examples/a.json`](https://github.com/slashobserve/slashobserve/blob/main/spec/examples/a.json)")
+    expect(page).toContain("[`spec/examples/a.json`](https://github.com/observebase/observebase/blob/main/spec/examples/a.json)")
   })
 
   test("takes a variable example from the files that have one", () => {
@@ -190,7 +190,7 @@ describe("observespecPages", () => {
   test("ends every page with the footer carrying the commit", () => {
     for (const page of pages) {
       expect(page.markdown.trimEnd().split("\n").at(-1)).toBe(
-        "Generated from [`spec/schema/observespec.v0.json`](https://github.com/slashobserve/slashobserve/blob/abc1234/spec/schema/observespec.v0.json) at `abc1234`. [Report a problem](https://github.com/slashobserve/slashobserve/issues/new).",
+        "Generated from [`spec/schema/observespec.v0.json`](https://github.com/observebase/observebase/blob/abc1234/spec/schema/observespec.v0.json) at `abc1234`. [Report a problem](https://github.com/observebase/observebase/issues/new).",
       )
     }
   })

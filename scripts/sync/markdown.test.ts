@@ -31,12 +31,12 @@ describe("rewriteLinks", () => {
     [
       "see [x](../../deploy/compose/compose.yaml)",
       "connect/prometheus.md",
-      "see [x](https://github.com/slashobserve/slashobserve/blob/main/deploy/compose/compose.yaml)",
+      "see [x](https://github.com/observebase/observebase/blob/main/deploy/compose/compose.yaml)",
     ],
     [
       "see [x](../../deploy/README.md#run)",
       "connect/prometheus.md",
-      "see [x](https://github.com/slashobserve/slashobserve/blob/main/deploy/README.md#run)",
+      "see [x](https://github.com/observebase/observebase/blob/main/deploy/README.md#run)",
     ],
     ["![flow](img/flow.png)", "get-started/quick-start.md", "![flow](img/flow.png)"],
     ["[a](x.md) and [b](y.md)", "connect/z.md", "[a](/docs/connect/x/) and [b](/docs/connect/y/)"],

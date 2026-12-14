@@ -1,5 +1,5 @@
 {
-  "name": "slashobserve-site",
+  "name": "observebase-site",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.2",

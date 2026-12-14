@@ -19,7 +19,7 @@ jobs:
         run: echo "ref=$(tr -d '[:space:]' < core-ref.txt)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: slashobserve/slashobserve
+          repository: observebase/observebase
           ref: ${{ steps.core.outputs.ref }}
           token: ${{ secrets.CORE_REPO_TOKEN }}
           path: .core
@@ -36,7 +36,7 @@ jobs:
       - run: bun run test
       - run: bun run build
         env:
-          SLASHOBSERVE_CORE_DIR: .core
+          OBSERVEBASE_CORE_DIR: .core
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: bun run check
       - run: bun run check:links

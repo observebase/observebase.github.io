@@ -1,4 +1,4 @@
-export const STARS_API_URL = "https://api.github.com/repos/slashobserve/slashobserve"
+export const STARS_API_URL = "https://api.github.com/repos/observebase/observebase"
 
 export function starsFrom(body: unknown): number | null {
   if (typeof body !== "object" || body === null) return null

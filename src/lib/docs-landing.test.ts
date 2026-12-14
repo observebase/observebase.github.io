@@ -45,11 +45,11 @@ function group(title: string, links: { label: string; candidates: string[] }[]) 
 describe("resolveGroups", () => {
   test("passes an external candidate through unchanged", () => {
     const groups = resolveGroups(
-      [group("Reference", [{ label: "Release notes", candidates: ["https://github.com/slashobserve/slashobserve/releases"] }])],
+      [group("Reference", [{ label: "Release notes", candidates: ["https://github.com/observebase/observebase/releases"] }])],
       new Set(),
     )
     expect(groups).toEqual([
-      { title: "Reference", links: [{ label: "Release notes", href: "https://github.com/slashobserve/slashobserve/releases" }] },
+      { title: "Reference", links: [{ label: "Release notes", href: "https://github.com/observebase/observebase/releases" }] },
     ])
   })
 
