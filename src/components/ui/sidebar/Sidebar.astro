@@ -62,7 +62,7 @@ const labelId = (label: string, index: number) =>
     font-size: 13px;
     line-height: 20px;
     font-weight: 600;
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   [data-nb-sidebar] :global(li > a) {
@@ -81,22 +81,22 @@ const labelId = (label: string, index: number) =>
   }
 
   [data-nb-sidebar] :global(li > a) {
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-nb-sidebar] :global(li > a:hover) {
-    color: var(--fg);
+    color: var(--foreground);
     background: color-mix(in oklab, var(--muted) 55%, transparent);
   }
 
   [data-nb-sidebar] :global(li > a[aria-current="page"]) {
-    color: var(--fg);
+    color: var(--foreground);
     font-weight: 500;
     background: var(--muted);
   }
 
   [data-nb-sidebar] :global(li > a:focus-visible) {
-    outline: 2px solid var(--brand);
+    outline: 2px solid var(--ring);
     outline-offset: -2px;
   }
 
@@ -111,7 +111,7 @@ const labelId = (label: string, index: number) =>
     border-radius: 6px;
     font-size: 14px;
     line-height: 20px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
     cursor: pointer;
     list-style: none;
     transition:
@@ -124,23 +124,23 @@ const labelId = (label: string, index: number) =>
   }
 
   [data-nb-sidebar] :global(.subgroup-summary:hover) {
-    color: var(--fg);
+    color: var(--foreground);
     background: color-mix(in oklab, var(--muted) 55%, transparent);
   }
 
   [data-nb-sidebar] :global(.subgroup-summary.current) {
-    color: var(--fg);
+    color: var(--foreground);
     font-weight: 500;
   }
 
   [data-nb-sidebar] :global(.subgroup-summary:focus-visible) {
-    outline: 2px solid var(--brand);
+    outline: 2px solid var(--ring);
     outline-offset: -2px;
   }
 
   [data-nb-sidebar] :global(.chevron) {
     flex: none;
-    color: var(--mfg);
+    color: var(--muted-foreground);
     transition: transform 120ms;
   }
 

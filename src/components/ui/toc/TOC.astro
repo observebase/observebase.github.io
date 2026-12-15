@@ -13,7 +13,7 @@ const INDENT_PX = 12;
 
 {headings.length > 0 && (
   <div data-slot="toc" data-nb-toc class={cn("toc-container", className)} {...attrs}>
-    <h2 class="mb-3 text-[13px] leading-5 font-semibold text-[var(--fg)]">On this page</h2>
+    <h2 class="mb-3 text-[13px] leading-5 font-semibold text-[var(--foreground)]">On this page</h2>
     <nav aria-label="Table of contents" class="relative">
       <svg
         data-nb-toc-rail
@@ -58,7 +58,7 @@ const INDENT_PX = 12;
                 href={`#${h.slug}`}
                 data-nb-toc-link
                 data-nb-slug={h.slug}
-                class="grid grid-cols-1 border-s-2 border-border py-1 ps-[14px] text-[13px] leading-5 text-[var(--mfg)] no-underline transition-colors duration-[120ms] hover:text-[var(--fg)] aria-[current=true]:font-medium aria-[current=true]:text-[var(--fg)] motion-reduce:transition-none"
+                class="grid grid-cols-1 border-s-2 border-border py-1 ps-[14px] text-[13px] leading-5 text-[var(--muted-foreground)] no-underline transition-colors duration-[120ms] hover:text-[var(--foreground)] aria-[current=true]:font-medium aria-[current=true]:text-[var(--foreground)] motion-reduce:transition-none"
                 style={`margin-inline-start: calc(${indent * INDENT_PX}px - 2px);`}
               >
                 <span class="col-start-1 row-start-1 [overflow-wrap:anywhere]">{h.text}</span>

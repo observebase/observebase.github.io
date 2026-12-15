@@ -1,0 +1,14 @@
+<script is:inline>
+  (() => {
+    const apply = () => {
+      let stored = null
+      try {
+        stored = localStorage.getItem("theme")
+      } catch {}
+      const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+      document.documentElement.classList.toggle("dark", dark)
+    }
+    apply()
+    document.addEventListener("astro:after-swap", apply)
+  })()
+</script>

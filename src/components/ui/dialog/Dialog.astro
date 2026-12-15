@@ -18,7 +18,7 @@ const { class: className, "data-slot": slot = "dialog", ...attrs } = Astro.props
 
 <style>
   .dialog::backdrop {
-    background: color-mix(in oklab, var(--ink-bg) 40%, transparent);
+    background: var(--shade);
   }
 
   @media (prefers-reduced-motion: no-preference) {

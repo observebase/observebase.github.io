@@ -30,7 +30,7 @@ const stats = [
       <div class="page-t">
         <h1 class="h1 h1-page">Coming from Grafana, Kibana or OpenSearch Dashboards?</h1>
         <p class="lead">Import your dashboards and query your indices in place. Nothing is written back.</p>
-        <div class="cta" style="justify-content: flex-start">
+        <div class="cta">
           {links.importGuide && <a class="btn pri" href={links.importGuide}>Read the import guide</a>}
           {links.elasticsearch && <a class="btn" href={links.elasticsearch}>Connect Elasticsearch</a>}
         </div>
@@ -45,7 +45,7 @@ const stats = [
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" style="padding-top: 72px">
     <div class="wrap">
       <div class="sec-h"><h2 class="h2">How migration works. <em>No data is moved.</em></h2></div>
       <MigrationSteps />
@@ -60,10 +60,10 @@ const stats = [
   </section>
 
   <section class="end">
-    <div class="ridge"><Ridge seed={45} height={420} rows={18} hot={14} hotX={0.3} amp={0.8} /></div>
+    <div class="ridge"><Ridge seed={45} height={420} rows={16} hot={11} hotX={0.3} amp={0.8} /></div>
     <div class="wrap end-in">
-      <h2 class="h1 h1-end">Bring your dashboards<br />now.</h2>
-      <div class="cta">
+      <h2 class="h1">Bring your dashboards<br />now.</h2>
+      <div class="cta" style="justify-content: center">
         {links.importGuide && <a class="btn pri" href={links.importGuide}>Import guide</a>}
         {links.switchFromGrafana && <a class="btn" href={links.switchFromGrafana}>Switching from Grafana</a>}
       </div>

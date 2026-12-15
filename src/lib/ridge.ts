@@ -71,38 +71,3 @@ export function ridgeLines({ seed, width, height, rows, hot, hotX, amp = 1, poin
   }
   return lines
 }
-
-export type SeriesOptions = {
-  seed: number
-  count: number
-  base: number
-  noise: number
-  width: number
-  height: number
-  max: number
-  spike?: { from: number; to: number; peak: number; after: number }
-}
-
-export function seriesValues({ seed, count, base, noise, spike }: Omit<SeriesOptions, "width" | "height" | "max">): number[] {
-  const rnd = random(seed)
-  const values: number[] = []
-  for (let i = 0; i < count; i++) {
-    let v = base + (rnd() - 0.5) * noise
-    if (spike) {
-      const t = i / (count - 1)
-      if (t >= spike.from && t <= spike.to) {
-        v += spike.peak * Math.sin(((t - spike.from) / (spike.to - spike.from)) * Math.PI) ** 0.6
-      } else if (t > spike.to) {
-        v += spike.after
-      }
-    }
-    values.push(v)
-  }
-  return values
-}
-
-export function seriesPath(options: SeriesOptions): string {
-  const values = seriesValues(options)
-  const { width, height, max } = options
-  return pathFrom(values.map((v, i) => [(width * i) / (values.length - 1), height - (v / max) * height]))
-}

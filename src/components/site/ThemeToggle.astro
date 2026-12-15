@@ -1,0 +1,47 @@
+---
+import Glyph from "./Glyph.astro"
+
+interface Props {
+  class?: string
+}
+
+const { class: className = "ib" } = Astro.props
+---
+
+<button type="button" class:list={[className, "theme-toggle"]} aria-label="Switch between light and dark theme" data-theme-toggle>
+  <span class="when-light"><Glyph name="moon" size={16} /></span>
+  <span class="when-dark"><Glyph name="sun" size={16} /></span>
+</button>
+
+<script>
+  const bind = () => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
+      if (button.dataset.bound) continue
+      button.dataset.bound = "1"
+      button.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark")
+        try {
+          localStorage.setItem("theme", dark ? "dark" : "light")
+        } catch {}
+      })
+    }
+  }
+  bind()
+  document.addEventListener("astro:page-load", bind)
+</script>
+
+<style>
+  .when-light,
+  .when-dark {
+    display: inline-flex;
+  }
+
+  .when-dark,
+  :global(.dark) .when-light {
+    display: none;
+  }
+
+  :global(.dark) .when-dark {
+    display: inline-flex;
+  }
+</style>

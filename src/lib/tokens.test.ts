@@ -1,42 +1,53 @@
 import { describe, expect, test } from "bun:test"
-import { parseTokens, readTokensCss } from "./tokens"
+import { parseTokens, readThemes, readTokensCss } from "./tokens"
 
 describe("parseTokens", () => {
   const fixture = `
 :root {
   --a: #111111;
-  --font: "Inter", sans-serif;
+  --font: "Geist", sans-serif;
 }
-.other { --b: #222222; }
+.dark { --a: #222222; }
 `
 
   test("reads the declarations of the :root block", () => {
-    expect(parseTokens(fixture)).toEqual({ "--a": "#111111", "--font": '"Inter", sans-serif' })
+    expect(parseTokens(fixture)).toEqual({ "--a": "#111111", "--font": '"Geist", sans-serif' })
   })
 
-  test("throws without a :root block", () => {
+  test("reads another block by its selector", () => {
+    expect(parseTokens(fixture, ".dark")).toEqual({ "--a": "#222222" })
+  })
+
+  test("throws without the block", () => {
     expect(() => parseTokens(".x { --a: #000000; }")).toThrow("tokens.css: no :root block")
   })
 })
 
 describe("tokens.css", () => {
-  const tokens = parseTokens(readTokensCss())
+  const { light, dark } = readThemes()
 
-  test("the site is dark only", () => {
-    expect(tokens["color-scheme"]).toBeUndefined()
-    expect(readTokensCss()).toContain("color-scheme: dark")
-    expect(readTokensCss()).not.toContain("data-theme")
+  test("defines a light palette on :root and a dark one on .dark", () => {
+    const css = readTokensCss()
+    expect(css).toContain("color-scheme: light")
+    expect(css).toContain("color-scheme: dark")
+    expect(css).not.toContain("data-theme")
   })
 
-  test("the card, muted and accent container tokens have no alias names", () => {
-    for (const alias of ["--surface", "--muted-bg", "--sel", "--brand-muted", "--raise"]) {
-      expect(tokens).not.toHaveProperty(alias)
+  test("the dark palette overrides every colour the light one defines", () => {
+    const darkOnly = parseTokens(readTokensCss(), ".dark")
+    const colours = Object.keys(light).filter((name) => /^(#|rgba?\()/.test(light[name]) && !name.startsWith("--logo-"))
+    for (const name of colours) expect(darkOnly).toHaveProperty(name)
+    expect(Object.keys(dark).length).toBe(Object.keys(light).length)
+  })
+
+  test("the old site token names are gone", () => {
+    for (const alias of ["--bg", "--fg", "--mfg", "--sfg", "--brand", "--brand-text", "--pfg", "--accent-container"]) {
+      expect(light).not.toHaveProperty(alias)
     }
   })
 
-  test("the font stacks start with the self-hosted variable fonts", () => {
-    expect(tokens["--font-sans"]).toStartWith('"Inter Variable"')
-    expect(tokens["--font-display"]).toStartWith('"Inter Tight Variable"')
-    expect(tokens["--font-mono"]).toStartWith('"JetBrains Mono Variable"')
+  test("the font stacks start with the self-hosted Geist variable fonts", () => {
+    expect(light["--font-sans"]).toStartWith('"Geist Variable"')
+    expect(light["--font-mono"]).toStartWith('"Geist Mono Variable"')
   })
 })

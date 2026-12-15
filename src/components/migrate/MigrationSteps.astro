@@ -1,6 +1,6 @@
 ---
 import Glyph from "../site/Glyph.astro"
-import Mark from "../site/Mark.astro"
+import Tile from "../home/Tile.astro"
 
 const indices: [string, string][] = [
   ["logs-checkout-*", "elasticsearch"],
@@ -14,36 +14,27 @@ const queue: [string, string, boolean][] = [
 ]
 ---
 
-<div class="steps2" data-rise>
-  <div class="tile">
-    <div class="art">
-      <span class="field"><Glyph name="link" size={13} />https://grafana.acme.dev</span>
-      <div class="row" style="gap: 8px; font-size: 13px"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><span>98 dashboards in 12 folders</span></div>
-      <div class="row" style="gap: 8px; font-size: 13px"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><span>41 variables, 63 links</span></div>
-      <span class="chip fill" style="align-self: flex-start; margin-top: 4px">Import all</span>
-    </div>
-    <div class="cap"><b>Connect a Grafana</b><p>Folders, variables and links come with it.</p></div>
-  </div>
-  <div class="tile">
-    <div class="art">
-      {
-        indices.map(([index, store]) => (
-          <div class="row" style="gap: 8px; font-size: 13px"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><span class="mono">{index}</span><span class="sp tag">{store}</span></div>
-        ))
-      }
-      <div class="code" style="font-size: 11.5px; padding: 10px 12px; margin-top: 4px"><i>KQL</i>  status &gt;= 500 and service : "payment"</div>
-    </div>
-    <div class="cap"><b>Connect your indices</b><p>No reindexing. Kibana saved objects are not imported.</p></div>
-  </div>
-  <div class="tile">
-    <div class="art">
-      {
-        queue.map(([panel, state, failed]) => (
-          <div class="row" style="gap: 8px; font-size: 13px"><span class:list={["tag", { red: failed }]}>{state}</span><span class="ell">{panel}</span></div>
-        ))
-      }
-      <span class="chip acc" style="align-self: flex-start; margin-top: 4px"><Mark kind="observer" size={20} />Ask Observer to fix</span>
-    </div>
-    <div class="cap"><b>Fix the rest</b><p>Panels that did not convert wait in a repair queue.</p></div>
-  </div>
+<div class="tiles" data-rise>
+  <Tile caption="Connect a Grafana" note="Folders, variables and links come with it.">
+    <span class="term row" style="padding: 8px 12px"><Glyph name="link" size={13} />https://grafana.acme.dev</span>
+    <div class="row" style="font-size: 13px"><span class="st ok" style="padding: 0 4px"><Glyph name="check" size={12} stroke={2.4} /></span><span>98 dashboards in 12 folders</span></div>
+    <div class="row" style="font-size: 13px"><span class="st ok" style="padding: 0 4px"><Glyph name="check" size={12} stroke={2.4} /></span><span>41 variables, 63 links</span></div>
+    <span class="btn s pri" style="align-self: flex-start">Import all</span>
+  </Tile>
+  <Tile caption="Connect your indices" note="No reindexing. Kibana saved objects are not imported.">
+    {
+      indices.map(([index, store]) => (
+        <div class="row" style="font-size: 13px"><span class="st ok" style="padding: 0 4px"><Glyph name="check" size={12} stroke={2.4} /></span><span class="mono">{index}</span><span class="sp st idle">{store}</span></div>
+      ))
+    }
+    <div class="term" style="padding: 8px 12px"><i>KQL</i>  status &gt;= 500 and service : "payment"</div>
+  </Tile>
+  <Tile caption="Fix the rest" note="Panels that did not convert wait in a repair queue.">
+    {
+      queue.map(([panel, state, failed]) => (
+        <div class="row" style="font-size: 13px"><span class:list={["st", failed ? "warn" : "idle"]}>{state}</span><span>{panel}</span></div>
+      ))
+    }
+    <span class="chip chip-on" style="align-self: flex-start">Ask Observer to fix</span>
+  </Tile>
 </div>

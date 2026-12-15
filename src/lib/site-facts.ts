@@ -15,16 +15,8 @@ export function commitLine(facts: SiteFacts): string | null {
   return facts.version === null ? null : facts.version.sha
 }
 
-export function isBeforeOneDotZero(release: string): boolean {
-  return release.startsWith("0.")
-}
-
 export function releaseLabel(facts: SiteFacts): string | null {
   return facts.release === null ? null : `v${facts.release}`
-}
-
-export function showsPreReleaseNotice(facts: SiteFacts): boolean {
-  return facts.release === null || isBeforeOneDotZero(facts.release)
 }
 
 export function readSiteFacts(): SiteFacts {

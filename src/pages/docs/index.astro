@@ -46,7 +46,7 @@ const icons: Record<string, GlyphName> = { "Quick start": "play", "Connect your 
       {
         also && (
           <nav class="dmore" aria-label="More topics">
-            <span class="m3">Also:</span>
+            <span class="m">Also:</span>
             {also.links.map((link) => <a href={link.href}>{link.label}</a>)}
           </nav>
         )
@@ -62,7 +62,7 @@ const icons: Record<string, GlyphName> = { "Quick start": "play", "Connect your 
 
   .dmore a:hover,
   .dcard h2 a:hover {
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   @media (max-width: 900px) {

@@ -52,7 +52,7 @@ const lead = description ? inlineCodeSegments(description) : []
     margin: 0;
     font-size: 13px;
     line-height: 16px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   .docs-intro h1 {
@@ -61,7 +61,7 @@ const lead = description ? inlineCodeSegments(description) : []
     line-height: 38px;
     font-weight: 600;
     letter-spacing: -0.015em;
-    color: var(--fg);
+    color: var(--foreground);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -71,17 +71,17 @@ const lead = description ? inlineCodeSegments(description) : []
     margin: 12px 0 0;
     font-size: 18px;
     line-height: 28px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
     text-wrap: pretty;
   }
 
   .docs-intro .lead code {
     padding: 0.2em 0.4em;
     border-radius: 5px;
-    background: color-mix(in oklab, var(--fg) 6%, transparent);
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
     font-family: var(--font-mono);
     font-size: 0.875em;
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   @media (min-width: 48rem) {

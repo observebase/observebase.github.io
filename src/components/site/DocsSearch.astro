@@ -57,7 +57,7 @@ const { placeholder, fromPath = false, shortcut = false } = Astro.props
     display: flex;
     align-items: center;
     gap: 8px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border);
     border-radius: 999px;
     padding: 10px 18px;
     min-height: 48px;
@@ -66,12 +66,12 @@ const { placeholder, fromPath = false, shortcut = false } = Astro.props
   }
 
   .field:focus-within {
-    outline: 2px solid var(--brand);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
   .field svg {
-    color: var(--mfg);
+    color: var(--muted-foreground);
     flex: none;
   }
 
@@ -84,7 +84,7 @@ const { placeholder, fromPath = false, shortcut = false } = Astro.props
     outline: 0;
     background: transparent;
     font: inherit;
-    color: var(--fg);
+    color: var(--foreground);
     flex: 1;
     min-width: 0;
   }

@@ -38,7 +38,7 @@ const project = footerColumns(links).find((column) => column.title === "Project"
     border-top: 1px solid var(--border);
     font-size: 13px;
     line-height: 20px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   .brand {
@@ -46,11 +46,11 @@ const project = footerColumns(links).find((column) => column.title === "Project"
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   .brand span {
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   .project {
@@ -61,17 +61,17 @@ const project = footerColumns(links).find((column) => column.title === "Project"
   }
 
   a {
-    color: var(--mfg);
+    color: var(--muted-foreground);
     text-decoration: none;
     transition: color 120ms;
   }
 
   a:hover {
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   a:focus-visible {
-    outline: 2px solid var(--brand);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 </style>
