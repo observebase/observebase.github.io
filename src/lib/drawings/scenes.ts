@@ -62,7 +62,7 @@ export function hero(): string {
     `<div class="tx">load-generator has the most failed spans in the last 15 minutes, 38, followed by frontend with 18.${ci(1, true)} ` +
     `kafka has the most ERROR-level log lines in the last 15 minutes, 168.${ci(2)}</div>` +
     `<div class="evs">${ev(1, "Failed spans by service (last 15m)", true)}${ev(2, "ERROR log lines by service (last 15m)")}</div>` +
-    etable("Failed spans by service (last 15m)", ["ServiceName", "errors"], [["load-generator", 40], ["frontend", 18], ["product-catalog", 16], ["frontend-proxy", 13]]) +
+    etable("Failed spans by service (last 15m)", ["ServiceName", "errors"], [["load-generator", 38], ["frontend", 18], ["product-catalog", 16], ["frontend-proxy", 13]]) +
     afoot("Answered in 16 s · 2 queries") +
     acts()
   const feed = '<div class="day">Today</div>' + ask("Which service has the most errors in the last 15 minutes?", "13:38") + msg(observer(), "Observer", answer, "13:38")
