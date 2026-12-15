@@ -5,12 +5,12 @@ import type { GlyphName } from "../../lib/glyphs"
 const groups: { title: string; cls: string; icon: GlyphName; items: string[] }[] = [
   {
     title: "Maps",
-    cls: "maps",
+    cls: "ok",
     icon: "check",
     items: ["Time series", "Stat", "Gauge", "Bar gauge", "Table", "Text", "Logs", "Traces", "Variables", "Transforms", "Rows", "Units and thresholds", "Overrides", "Legends"],
   },
-  { title: "Changes", cls: "chg", icon: "branch", items: ["Elasticsearch panels", "OpenSearch panels", "Nested folders", "Tags", "Plugin panels"] },
-  { title: "Waits", cls: "", icon: "clock", items: ["Annotations", "Alert rules", "Other datasources"] },
+  { title: "Changes", cls: "warn", icon: "branch", items: ["Elasticsearch panels", "OpenSearch panels", "Nested folders", "Tags", "Plugin panels"] },
+  { title: "Waits", cls: "idle", icon: "clock", items: ["Annotations", "Alert rules", "Other datasources"] },
 ]
 ---
 

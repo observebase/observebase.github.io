@@ -17,11 +17,17 @@ function parseDeclarations(body: string): Tokens {
   return tokens
 }
 
-export function parseTokens(css: string): Tokens {
+export function parseTokens(css: string, selector = ":root"): Tokens {
   for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    if (rawSelector.replace(/\s+/g, " ").trim() === ":root") return parseDeclarations(body)
+    if (rawSelector.replace(/\s+/g, " ").trim() === selector) return parseDeclarations(body)
   }
-  throw new Error("tokens.css: no :root block")
+  throw new Error(`tokens.css: no ${selector} block`)
+}
+
+export function readThemes(): { light: Tokens; dark: Tokens } {
+  const css = readTokensCss()
+  const light = parseTokens(css)
+  return { light, dark: { ...light, ...parseTokens(css, ".dark") } }
 }
 
 export function readTokensCss(): string {

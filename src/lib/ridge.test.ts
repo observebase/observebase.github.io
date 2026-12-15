@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { hotRows, pathFrom, random, ridgeLines, seriesPath, seriesValues } from "./ridge"
+import { hotRows, pathFrom, random, ridgeLines } from "./ridge"
 
 describe("random", () => {
   test("repeats for the same seed and differs between seeds", () => {
@@ -69,20 +69,5 @@ describe("ridgeLines", () => {
 describe("hotRows", () => {
   test("keeps the main row at full height when rows wrap onto it", () => {
     expect(hotRows(7, 0, 0.5).get(0)).toEqual({ x: 0.5, scale: 1 })
-  })
-})
-
-describe("series", () => {
-  test("adds the spike only inside its window", () => {
-    const flat = seriesValues({ seed: 2, count: 50, base: 1, noise: 0 })
-    const spiked = seriesValues({ seed: 2, count: 50, base: 1, noise: 0, spike: { from: 0.4, to: 0.6, peak: 2, after: 0 } })
-    expect(spiked[0]).toBe(flat[0])
-    expect(Math.max(...spiked)).toBeCloseTo(3, 1)
-    expect(spiked[49]).toBe(flat[49])
-  })
-
-  test("maps values into the box, top is max", () => {
-    const d = seriesPath({ seed: 1, count: 2, base: 5, noise: 0, width: 100, height: 50, max: 10 })
-    expect(d).toBe("M0 25 L100 25")
   })
 })

@@ -1,0 +1,10 @@
+---
+interface Props {
+  html: string
+  height: number
+}
+
+const { html, height } = Astro.props
+---
+
+<div class="shot"><div class="shot-in" style={`--h: ${height}px`} set:html={html} /></div>

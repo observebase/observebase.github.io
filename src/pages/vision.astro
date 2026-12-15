@@ -23,7 +23,7 @@ const beliefs: [string, string][] = [
   <section class="hero vis-hero">
     <div class="ridge vis-ridge"><Ridge seed={33} height={200} rows={10} hot={6} hotX={0.84} amp={0.5} /></div>
     <div class="narrow vis-top vis-head">
-      <h1 class="h1 h1-page">Incidents are handled by teams. <span class="m3">Agents are now part of those teams.</span></h1>
+      <h1 class="h1 h1-page">Incidents are handled by teams. <em>Agents are now part of those teams.</em></h1>
     </div>
   </section>
   <section class="vis vis-sec">
@@ -43,9 +43,9 @@ const beliefs: [string, string][] = [
       <p>Try it, and tell us what breaks or what is missing. The issue tracker is open.</p>
       <div class="row vis-cta">
         {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
-        <a class="btn" href={GITHUB_URL}><Glyph name="gh" />Star on GitHub</a>
+        <a class="btn" href={GITHUB_URL}><Glyph name="gh" size={15} />Star on GitHub</a>
       </div>
-      <p class="m3 vis-sign">The Observebase team</p>
+      <p class="m vis-sign">The Observebase team</p>
     </div>
   </section>
 </MarketingLayout>
@@ -78,22 +78,22 @@ const beliefs: [string, string][] = [
     gap: 22px;
     font-size: 19px;
     line-height: 1.65;
-    color: var(--sfg);
+    color: var(--muted-foreground);
     padding-top: 40px;
     padding-bottom: 140px;
   }
 
   .vis-body .h3 {
     margin-top: 32px;
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   .vis-lead {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 30px;
     line-height: 1.3;
     letter-spacing: -0.025em;
-    color: var(--fg);
+    color: var(--foreground);
     font-weight: 500;
   }
 
@@ -111,11 +111,11 @@ const beliefs: [string, string][] = [
 
   .beliefs b {
     display: block;
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.015em;
-    color: var(--fg);
+    color: var(--foreground);
     margin-bottom: 6px;
   }
 

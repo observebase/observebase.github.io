@@ -21,7 +21,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
         padding: "72px 80px",
         backgroundColor: colors.bg,
         color: colors.fg,
-        fontFamily: "Inter",
+        fontFamily: "Geist",
       }}
     >
       <svg
@@ -44,7 +44,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            fontFamily: "Inter Tight",
+            fontFamily: "Geist",
             fontSize: 44,
             fontWeight: 600,
             letterSpacing: "-0.035em",
@@ -98,7 +98,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
         <div
           style={{
             display: "flex",
-            fontFamily: "JetBrains Mono",
+            fontFamily: "Geist Mono",
             fontSize: 18,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
@@ -111,7 +111,7 @@ export function SocialCardImage({ section, title, colors, trace }: Props) {
       <div
         style={{
           display: "flex",
-          fontFamily: "Inter Tight",
+          fontFamily: "Geist",
           fontSize: 76,
           fontWeight: 600,
           letterSpacing: "-0.045em",

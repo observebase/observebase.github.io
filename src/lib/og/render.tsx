@@ -3,7 +3,7 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { Resvg, initWasm } from "@resvg/resvg-wasm"
 import satori from "satori"
-import { parseTokens, readTokensCss } from "../tokens"
+import { readThemes } from "../tokens"
 import { CARD_HEIGHT, CARD_WIDTH } from "./cards"
 import { cardColors } from "./colors"
 import { SocialCardImage } from "./SocialCard"
@@ -12,9 +12,9 @@ import { ridgeLines } from "../ridge"
 const resolve = createRequire(path.join(process.cwd(), "package.json")).resolve
 
 const fontFiles = [
-  { name: "Inter", file: "@fontsource/inter/files/inter-latin-400-normal.woff", weight: 400 },
-  { name: "Inter Tight", file: "@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff", weight: 600 },
-  { name: "JetBrains Mono", file: "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff", weight: 400 },
+  { name: "Geist", file: "@fontsource/geist/files/geist-latin-400-normal.woff", weight: 400 },
+  { name: "Geist", file: "@fontsource/geist/files/geist-latin-600-normal.woff", weight: 600 },
+  { name: "Geist Mono", file: "@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff", weight: 400 },
 ] as const
 
 let fonts: Promise<Parameters<typeof satori>[1]["fonts"]> | undefined
@@ -46,7 +46,7 @@ function cardTrace(title: string): string {
 
 export async function renderCard(card: { section: string; title: string }): Promise<Uint8Array<ArrayBuffer>> {
   const [cardFonts] = await Promise.all([loadFonts(), loadWasm()])
-  const colors = cardColors(parseTokens(readTokensCss()))
+  const colors = cardColors(readThemes().dark)
   const svg = await satori(<SocialCardImage section={card.section} title={card.title} colors={colors} trace={cardTrace(card.title)} />, {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,

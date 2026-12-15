@@ -21,7 +21,7 @@ const NBSP = " ";
       data-nb-mobile-toc
       aria-label="On this page"
       class={cn(
-        "relative flex h-11 items-center gap-3 rounded-md [-webkit-tap-highlight-color:transparent] has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-0 has-[select:focus-visible]:outline-[var(--brand)]",
+        "relative flex h-11 items-center gap-3 rounded-md [-webkit-tap-highlight-color:transparent] has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-0 has-[select:focus-visible]:outline-[var(--ring)]",
         className,
       )}
       {...attrs}
@@ -33,7 +33,7 @@ const NBSP = " ";
         stroke="currentColor"
         stroke-width="1.5"
         stroke-linecap="round"
-        class="pointer-events-none h-4 w-4 flex-none text-[var(--mfg)]"
+        class="pointer-events-none h-4 w-4 flex-none text-[var(--muted-foreground)]"
       >
         <path d="M2.5 4h11M2.5 8h11M2.5 12h7" />
       </svg>
@@ -41,14 +41,14 @@ const NBSP = " ";
         data-nb-mobile-toc-label
         data-muted
         aria-hidden="true"
-        class="pointer-events-none min-w-0 flex-1 truncate text-sm leading-5 font-medium text-[var(--fg)] data-[muted]:text-[var(--mfg)]"
+        class="pointer-events-none min-w-0 flex-1 truncate text-sm leading-5 font-medium text-[var(--foreground)] data-[muted]:text-[var(--muted-foreground)]"
       >
         On this page
       </span>
       <Icon
         name="caret-down"
         aria-hidden="true"
-        class="pointer-events-none h-4 w-4 flex-none text-[var(--mfg)]"
+        class="pointer-events-none h-4 w-4 flex-none text-[var(--muted-foreground)]"
       />
       <select
         data-nb-mobile-toc-select

@@ -3,6 +3,7 @@ import type { DocLinks } from "../../lib/doc-links"
 import { getStartedHref, GITHUB_URL, headerNav, isCurrentPage } from "../../lib/site-nav"
 import { readSiteFacts, starLabel } from "../../lib/site-facts"
 import Glyph from "./Glyph.astro"
+import ThemeToggle from "./ThemeToggle.astro"
 import Wordmark from "./Wordmark.astro"
 
 interface Props {
@@ -18,12 +19,13 @@ const current = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "pa
 
 <header class="nav">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Observebase home"><Wordmark size={21} /></a>
+    <a class="home" href="/" aria-label="Observebase home"><Wordmark size={19} /></a>
     <nav class="links" aria-label="Main">
       {items.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
     </nav>
     <div class="nav-r">
-      <a class="gh ghs" href={GITHUB_URL} aria-label={stars ? `GitHub, ${stars} stars` : "GitHub"}><Glyph name="gh" size={16} /><span>GitHub</span>{stars && <span class="stars"><Glyph name="star" size={13} />{stars}</span>}</a>
+      <ThemeToggle />
+      <a class="gh" href={GITHUB_URL} aria-label={stars ? `GitHub, ${stars} stars` : "GitHub"}><Glyph name="gh" size={15} /><span>GitHub</span>{stars && <span class="stars"><Glyph name="star" size={12} />{stars}</span>}</a>
       {getStarted && <a class="btn s pri" href={getStarted}>Get started</a>}
       <details class="menu-d">
         <summary class="menu" aria-label="Menu"><Glyph name="menu" size={22} /></summary>
@@ -50,6 +52,11 @@ const current = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "pa
   .menu-d summary {
     list-style: none;
     cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--muted-foreground);
   }
 
   .menu-d summary::-webkit-details-marker {
@@ -60,13 +67,13 @@ const current = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "pa
     position: absolute;
     left: 12px;
     right: 12px;
-    top: 64px;
+    top: 60px;
     z-index: 20;
     display: flex;
     flex-direction: column;
     padding: 8px;
-    border: 1px solid var(--border-strong);
-    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
     background: var(--card);
   }
 
@@ -75,8 +82,8 @@ const current = (href: string) => (isCurrentPage(href, Astro.url.pathname) ? "pa
     align-items: center;
     min-height: 48px;
     padding: 0 14px;
-    border-radius: 12px;
-    color: var(--fg);
+    border-radius: var(--radius-control);
+    color: var(--foreground);
     font-size: 16px;
   }
 

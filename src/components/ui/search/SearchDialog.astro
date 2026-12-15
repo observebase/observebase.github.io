@@ -55,7 +55,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     flex: none;
     width: 18px;
     height: 18px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-search-dialog] .search-input {
@@ -68,11 +68,11 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     font: inherit;
     font-size: 16px;
     line-height: 24px;
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   [data-search-dialog] .search-input::placeholder {
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-search-dialog] .search-input:focus {
@@ -88,12 +88,12 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     padding: 0 5px;
     border: 1px solid var(--border);
     border-radius: 4px;
-    background: var(--bg);
+    background: var(--background);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
     line-height: 1;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-search-dialog] .search-esc {
@@ -103,8 +103,8 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
   }
 
   [data-search-dialog] .search-esc:hover {
-    border-color: var(--border-strong);
-    color: var(--fg);
+    border-color: var(--border);
+    color: var(--foreground);
   }
 
   [data-search-dialog] .search-cancel {
@@ -115,7 +115,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     background: transparent;
     font: inherit;
     font-size: 15px;
-    color: var(--fg);
+    color: var(--foreground);
     cursor: pointer;
   }
 
@@ -132,7 +132,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     text-align: center;
     font-size: 14px;
     line-height: 20px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-search-dialog] .search-footer {
@@ -157,7 +157,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     margin: 0 0 2px;
     font-size: 12px;
     line-height: 16px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-search-dialog] .search-title {
@@ -166,7 +166,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     font-size: 15px;
     font-weight: 500;
     line-height: 22px;
-    color: var(--fg);
+    color: var(--foreground);
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -185,13 +185,13 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     overflow: hidden;
     font-size: 13px;
     line-height: 20px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
   }
 
   [data-search-dialog] .search-snippet mark {
     background: transparent;
     font-weight: 600;
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   [data-search-dialog] .search-subs {
@@ -205,7 +205,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
     border-left: 1px solid var(--border);
     font-size: 13px;
     line-height: 20px;
-    color: var(--mfg);
+    color: var(--muted-foreground);
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -215,11 +215,11 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
   [data-search-dialog] .search-sub::before {
     content: "#";
     margin-right: 6px;
-    color: var(--border-strong);
+    color: var(--border);
   }
 
   [data-search-dialog] .search-sub:hover {
-    color: var(--fg);
+    color: var(--foreground);
   }
 
   @media (min-width: 48rem) {
@@ -242,7 +242,7 @@ import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
       padding: 0 16px;
       border-top: 1px solid var(--border);
       font-size: 12px;
-      color: var(--mfg);
+      color: var(--muted-foreground);
     }
     [data-search-dialog] .search-footer span {
       display: inline-flex;

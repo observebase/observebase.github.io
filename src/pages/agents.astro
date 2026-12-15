@@ -1,14 +1,10 @@
 ---
-import ConnectVisual from "../components/agents/ConnectVisual.astro"
-import ControlVisual from "../components/agents/ControlVisual.astro"
-import NewAgentVisual from "../components/agents/NewAgentVisual.astro"
-import ObserverVisual from "../components/agents/ObserverVisual.astro"
-import StudioApp from "../components/agents/StudioApp.astro"
 import Chapter from "../components/home/Chapter.astro"
-import WatcherVisual from "../components/home/WatcherVisual.astro"
 import CopyCommand from "../components/site/CopyCommand.astro"
 import Ridge from "../components/site/Ridge.astro"
+import Shot from "../components/site/Shot.astro"
 import MarketingLayout from "../layouts/MarketingLayout.astro"
+import { connect, modelPicker, newAgent, observerPage, setup, studioList } from "../lib/drawings/scenes"
 import { getDocLinks } from "../lib/get-doc-links"
 import { INSTALL_COMMAND } from "../lib/site-facts"
 import { getStartedHref } from "../lib/site-nav"
@@ -23,58 +19,48 @@ const agentDocs = links.agents
   description="Observer is built in. Create custom agents by describing them, connect MCP clients and A2A agents, and see each run, query and cost."
 >
   <section class="hero">
-    <div class="ridge"><Ridge seed={61} height={620} rows={30} hot={17} hotX={0.12} /></div>
+    <div class="ridge"><Ridge seed={61} height={560} rows={28} hot={16} hotX={0.12} /></div>
     <div class="wrap hero-t">
       <h1 class="h1">Agents you can<br /><em>inspect and control.</em></h1>
-      <div class="cta">
+      <p class="lead">Observer is built in. Create custom agents by describing them, connect MCP clients and A2A agents, and see each run, query and cost.</p>
+      <div class="cta" style="justify-content: center">
         {getStarted && <a class="btn pri" href={getStarted}>Get started</a>}
         {agentDocs && <a class="btn" href={agentDocs}>Read the agent docs</a>}
       </div>
     </div>
-    <div class="wrap"><div class="hero-shot"><StudioApp /></div></div>
+    <div class="wrap"><div class="hero-shot"><Shot html={studioList()} height={760} /></div></div>
   </section>
 
-  <Chapter id="observer">
-    <Fragment slot="title">Observer.<br /><em>The built-in agent.</em></Fragment>
+  <Chapter id="observer" drawing={modelPicker()} height={640}>
+    <Fragment slot="title">Observer. <em>The built-in agent.</em></Fragment>
     <Fragment slot="body">Shared by the whole workspace. Pick the model and effort per question.</Fragment>
-    <ObserverVisual />
   </Chapter>
 
-  <section class="sec" style="padding-top: 160px">
-    <div class="wrap">
-      <div class="studio-h"><h2 class="h1" style="font-size: 64px">Agent Studio. <em>Manage every agent in one place.</em></h2></div>
-    </div>
-  </section>
-
-  <Chapter id="create" flip>
+  <Chapter id="create" drawing={newAgent()} height={760}>
     <Fragment slot="title">Create an agent <em>by describing it.</em></Fragment>
     <Fragment slot="body">Observer drafts the triggers, access and limits, then tests the triggers on past data.</Fragment>
-    <NewAgentVisual />
   </Chapter>
 
-  <Chapter id="runs">
-    <Fragment slot="title">Every run is <em>recorded.</em></Fragment>
-    <Fragment slot="body">Each agent has a chat the team can read and reply in.</Fragment>
-    <WatcherVisual />
+  <Chapter id="runs" drawing={observerPage()} height={680}>
+    <Fragment slot="title">Every run <em>is recorded.</em></Fragment>
+    <Fragment slot="body">Each run lists who started it, what it cost and how it ended.</Fragment>
   </Chapter>
 
-  <Chapter id="connect" flip>
+  <Chapter id="connect" drawing={connect()} height={760}>
     <Fragment slot="title">Connect <em>external agents.</em></Fragment>
-    <Fragment slot="body">MCP clients and A2A agents work with their own identity.</Fragment>
-    <ConnectVisual />
+    <Fragment slot="body">MCP clients and A2A agents work with their own identity, and you approve each one.</Fragment>
   </Chapter>
 
-  <Chapter id="control">
+  <Chapter id="control" drawing={setup()} height={680}>
     <Fragment slot="title">Limits <em>and controls.</em></Fragment>
     <Fragment slot="body">Spend limits, pause, and a version for every change.</Fragment>
-    <ControlVisual />
   </Chapter>
 
   <section class="end">
-    <div class="ridge"><Ridge seed={62} height={420} rows={18} hot={14} hotX={0.7} amp={0.9} /></div>
+    <div class="ridge"><Ridge seed={62} height={420} rows={16} hot={11} hotX={0.7} amp={0.9} /></div>
     <div class="wrap end-in">
-      <h2 class="h1 h1-end">Give production<br />a team.</h2>
-      <div class="cta">
+      <h2 class="h1">Give production<br />a team.</h2>
+      <div class="cta" style="justify-content: center">
         <CopyCommand command={INSTALL_COMMAND} />
         {agentDocs && <a class="btn" href={agentDocs}>Agent docs</a>}
       </div>

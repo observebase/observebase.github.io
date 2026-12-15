@@ -16,7 +16,7 @@ const links = await getDocLinks()
         <h1 class="h1 h1-page">No data for this page.</h1>
         <p class="lead">The link may be out of date, or the page may have moved. Search the docs or go to one of these pages.</p>
         <DocsSearch placeholder="Search docs" fromPath />
-        <div class="cta" style="justify-content: flex-start">
+        <div class="cta">
           <a class="btn pri" href="/">Home</a>
           {links.quickStart && <a class="btn" href={links.quickStart}>Quick start</a>}
           {links.reference && <a class="btn" href={links.reference}>Reference</a>}
@@ -28,7 +28,7 @@ const links = await getDocLinks()
 
 <style>
   .nf {
-    min-height: calc(100svh - 68px);
+    min-height: calc(100svh - 64px);
     padding-bottom: 96px;
   }
 </style>

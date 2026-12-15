@@ -50,14 +50,14 @@ import Icon from "@/components/ui/icon/Icon.astro";
       background: var(--muted);
       font: inherit;
       font-size: 14px;
-      color: var(--mfg);
+      color: var(--muted-foreground);
       cursor: pointer;
       transition: border-color 120ms, color 120ms;
     }
 
     .search-trigger:hover {
-      border-color: var(--border-strong);
-      color: var(--fg);
+      border-color: var(--border);
+      color: var(--foreground);
     }
 
     .search-trigger :global(.search-trigger-icon) {
@@ -84,11 +84,11 @@ import Icon from "@/components/ui/icon/Icon.astro";
       padding: 0 5px;
       border: 1px solid var(--border);
       border-radius: 4px;
-      background: var(--bg);
+      background: var(--background);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 500;
-      color: var(--mfg);
+      color: var(--muted-foreground);
     }
 
     @media (prefers-reduced-motion: reduce) {

@@ -1,20 +1,21 @@
 ---
+import Shot from "../site/Shot.astro"
+
 interface Props {
   id: string
-  flip?: boolean
+  drawing: string
+  height: number
 }
 
-const { id, flip = false } = Astro.props
+const { id, drawing, height } = Astro.props
 ---
 
 <section class="sec" id={id}>
   <div class="wrap">
-    <div class:list={["chap", { flip }]}>
-      <div class="chap-t">
-        <h2 class="h2"><slot name="title" /></h2>
-        <p class="body"><slot name="body" /></p>
-      </div>
-      <div data-rise><div class="shot"><div class="shot-in"><slot /></div></div></div>
+    <div class="sec-h">
+      <h2 class="h2"><slot name="title" /></h2>
+      <p class="body"><slot name="body" /></p>
     </div>
+    <div data-rise><Shot html={drawing} height={height} /></div>
   </div>
 </section>
