@@ -55,7 +55,7 @@
 .sx .sec{padding:128px 0 0;position:relative}
 .sx .sec-h{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:40px}
 .sx .sec-h .body{max-width:420px;justify-self:end;font-size:17px}
-.sx .shot{position:relative}
+.sx .shot{position:relative;--fade-x:linear-gradient(#000,#000);--fade-y:linear-gradient(#000,#000)}
 .sx .shot-in{--w:1440;width:calc(var(--w) * 1px);height:var(--h,900px);overflow:hidden;zoom:var(--z,.8111)}
 
 .sx .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -418,7 +418,7 @@
 .sx .hero-t{align-items:flex-start;text-align:left;gap:20px}
 .sx .hero-t .lead{text-align:left}
 .sx .hero-shot{margin-top:40px}
-.sx .shot-in{--w:1192;zoom:var(--z,.3003)}
+.sx .shot-in{--w:1192;zoom:var(--z,.6174)}
 .sx .shot-in .app-side,.sx .shot-in .rail{display:none}
 .sx .strip{padding:56px 0 0}
 .sx .sec{padding:88px 0 0}
@@ -548,4 +548,29 @@
 @media (prefers-reduced-motion:reduce){.sx .mq-t{animation:none}}
 @keyframes sx-draw{to{stroke-dashoffset:0}}
 @keyframes sx-pulse{50%{box-shadow:0 0 0 7px transparent}}
+}
+
+@media (min-width:1200px){
+.sx .chap>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}
+.sx .chap.flip>.wrap{grid-template-columns:auto minmax(0,1fr)}
+.sx .chap .sec-h{display:block;margin:0;max-width:440px}
+.sx .chap.flip .sec-h{order:2;justify-self:end}
+.sx .chap .sec-h .body{max-width:none;margin-top:18px}
+.sx .shot.wide{overflow:hidden;border-radius:14px;width:calc(var(--d-w) * var(--d-z) * 1px);height:calc(var(--d-h) * var(--d-z) * 1px);-webkit-mask-image:var(--fade-x),var(--fade-y);mask-image:var(--fade-x),var(--fade-y);-webkit-mask-composite:source-in;mask-composite:intersect}
+.sx .shot.wide .shot-in{zoom:var(--d-z);transform:translate(calc(var(--d-x) * -1px),calc(var(--d-y) * -1px))}
+.sx .shot.wide[data-wide-fade~="r"]{--fade-x:linear-gradient(to right,#000 84%,transparent)}
+.sx .shot.wide[data-wide-fade~="l"]{--fade-x:linear-gradient(to left,#000 84%,transparent)}
+.sx .shot.wide[data-wide-fade~="b"]{--fade-y:linear-gradient(to bottom,#000 84%,transparent)}
+.sx .shot.wide[data-wide-fade~="t"]{--fade-y:linear-gradient(to top,#000 88%,transparent)}
+}
+
+@media (max-width:640px){
+.sx .shot{--p-z:var(--z,calc(358 / var(--p-w)));overflow:hidden;border-radius:14px;height:calc(var(--p-h) * var(--p-z) * 1px);-webkit-mask-image:var(--fade-x),var(--fade-y);mask-image:var(--fade-x),var(--fade-y);-webkit-mask-composite:source-in;mask-composite:intersect}
+.sx .shot-in{--w:var(--p-w);width:1440px;zoom:var(--p-z);transform:translate(calc(var(--p-x) * -1px),calc(var(--p-y) * -1px))}
+.sx .shot-in .app-side,.sx .shot-in .rail{display:flex}
+.sx .hero-shot .app{box-shadow:none}
+.sx .shot[data-phone-fade~="r"]{--fade-x:linear-gradient(to right,#000 84%,transparent)}
+.sx .shot[data-phone-fade~="l"]{--fade-x:linear-gradient(to left,#000 84%,transparent)}
+.sx .shot[data-phone-fade~="b"]{--fade-y:linear-gradient(to bottom,#000 84%,transparent)}
+.sx .shot[data-phone-fade~="t"]{--fade-y:linear-gradient(to top,#000 88%,transparent)}
 }

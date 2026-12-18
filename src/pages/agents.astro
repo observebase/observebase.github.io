@@ -28,30 +28,30 @@ const agentDocs = links.agents
         {agentDocs && <a class="btn" href={agentDocs}>Read the agent docs</a>}
       </div>
     </div>
-    <div class="wrap"><div class="hero-shot"><Shot html={studioList()} height={760} /></div></div>
+    <div class="wrap"><div class="hero-shot"><Shot html={studioList()} scene="studioList" /></div></div>
   </section>
 
-  <Chapter id="observer" drawing={modelPicker()} height={640}>
+  <Chapter id="observer" drawing={modelPicker()} scene="modelPicker">
     <Fragment slot="title">Observer. <em>The built-in agent.</em></Fragment>
     <Fragment slot="body">Shared by the whole workspace. Pick the model and effort per question.</Fragment>
   </Chapter>
 
-  <Chapter id="create" drawing={newAgent()} height={760}>
+  <Chapter id="create" drawing={newAgent()} scene="newAgent" flip>
     <Fragment slot="title">Create an agent <em>by describing it.</em></Fragment>
     <Fragment slot="body">Observer drafts the triggers, access and limits, then tests the triggers on past data.</Fragment>
   </Chapter>
 
-  <Chapter id="runs" drawing={observerPage()} height={680}>
+  <Chapter id="runs" drawing={observerPage()} scene="observerPage">
     <Fragment slot="title">Every run <em>is recorded.</em></Fragment>
     <Fragment slot="body">Each run lists who started it, what it cost and how it ended.</Fragment>
   </Chapter>
 
-  <Chapter id="connect" drawing={connect()} height={760}>
+  <Chapter id="connect" drawing={connect()} scene="connect" flip>
     <Fragment slot="title">Connect <em>external agents.</em></Fragment>
     <Fragment slot="body">MCP clients and A2A agents work with their own identity, and you approve each one.</Fragment>
   </Chapter>
 
-  <Chapter id="control" drawing={setup()} height={680}>
+  <Chapter id="control" drawing={setup()} scene="setup">
     <Fragment slot="title">Limits <em>and controls.</em></Fragment>
     <Fragment slot="body">Spend limits, pause, and a version for every change.</Fragment>
   </Chapter>

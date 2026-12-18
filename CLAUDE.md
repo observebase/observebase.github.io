@@ -19,8 +19,8 @@ Docs content is written in the core repo `observebase/observebase` under `docs/`
 ## Layout
 
 - `src/pages/`: home, /agents, /vision (the essay), /migrate, 404, the /docs/ landing page (/build, /features, /observations, /dashboards and /signals redirect to / and /grafana to /migrate/ through `redirects` in `astro.config.ts`), `llms.txt` (the docs index, then one line for each page in `PRODUCT_LINKS`, titled from its social card), `llms-full.txt` and `robots.txt`, `og/[card].png.ts` for marketing social cards and `og/docs/[...slug].png.ts` for one card per docs page.
-- `src/components/site/`: header (with a `<details>` phone menu and the theme toggle), footer, wordmark, `ThemeScript` (sets the `dark` class before paint from the stored choice, else the system setting) and `ThemeToggle`, `Glyph` (stroke icons from `src/lib/glyphs.ts`), `Mark` (the round Observer, agent and person mark), `Ridge` (the stacked time series backdrop, each row in a chart series colour with three lit rows, drawn from `src/lib/ridge.ts`), `Shot` (a product drawing at the product's 1440px width, scaled to its column by `src/lib/client/fit-shots.ts`), `Marquee` (the store and agent logo rows), the install command box with its Copy button (`CopyCommand`), the docs search and the site commit line.
-- `src/components/home/`: the `Chapter` layout (heading, one line, drawing), the self-host tiles and their `Tile`.
+- `src/components/site/`: header (with a `<details>` phone menu and the theme toggle), footer, wordmark, `ThemeScript` (sets the `dark` class before paint from the stored choice, else the system setting) and `ThemeToggle`, `Glyph` (stroke icons from `src/lib/glyphs.ts`), `Mark` (the round Observer, agent and person mark), `Ridge` (the stacked time series backdrop, each row in a chart series colour with three lit rows, drawn from `src/lib/ridge.ts`), `Shot` (a product drawing at the product's 1440px width, shown whole or through its window from `src/lib/drawings/windows.ts`, and scaled to its column by `src/lib/client/fit-shots.ts`), `Marquee` (the store and agent logo rows), the install command box with its Copy button (`CopyCommand`), the docs search and the site commit line.
+- `src/components/home/`: the `Chapter` layout (heading, one line, drawing; from 1200px the heading sits beside the drawing's window, and `flip` swaps the sides), the self-host tiles and their `Tile`.
 - `src/lib/drawings/`: the product screens drawn on Home and /agents, as HTML strings: `ui.ts` holds the product shell (sidebar, rail, top bar, composer, chat bubbles) and `scenes.ts` one function per screen, copied from the running demo stack.
 - `src/components/migrate/`: the drawn migration steps and the coverage groups.
 - `src/components/docs/` and `src/components/ui/`: the docs shell, sidebar, TOC and its "Edit this page" links, search, pager, the "Copy as Markdown" button (rendered hidden, shown by script only when the clipboard API exists; it copies `pageSection` from `src/lib/agent-text.ts`, the same text `llms-full.txt` holds per page) and the closing line that points agents to `/llms.txt` and `/llms-full.txt`.
@@ -60,7 +60,7 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 
 ## Design rules
 
-- The design spec is the "Product look: light and dark" page of the Website design canvas (boards PlHome, PlAgents, PlMigrate, PlVision, PlDocsHome, PlDocs, PlNotFound and PlFoundations, each in light and dark and on a phone). `src/styles/site.css` is that design's CSS mapped onto the tokens; keep the two in step. The copy in this repo is the source of truth for wording.
+- The design spec is the "Product look: light and dark" page of the Website design canvas (boards PlHome, PlAgents, PlMigrate, PlVision, PlDocsHome, PlDocs, PlNotFound and PlFoundations, each in light and dark and on a phone). Its "Product screens in a window: phone and desktop" page is the spec for how Home and /agents frame their drawings. `src/styles/site.css` is that design's CSS mapped onto the tokens; keep the two in step. The copy in this repo is the source of truth for wording.
 - Copy reads like a senior technical writer: literal, says what the product does and how, no metaphors or slogans.
 - Light and dark, as in the product: the page follows the visitor's system setting until they pick a theme with the header toggle, which is remembered. Both palettes are the product's; every page, docs included, works in both.
 - Colours only through the tokens in `src/styles/tokens.css`, never a raw hex in a component; each colour has one token name. Third-party logo SVGs keep their own colours.
@@ -68,7 +68,11 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 - Chart series `--series-1` to `--series-8` colour the ridge rows and the charts inside product drawings.
 - Type: Geist for display and reading (`--font-sans`), Geist Mono for anything a machine prints (`--font-mono`), self-hosted through `@fontsource-variable`.
 - Headings are a bold clause then a muted one in `<em>`. No numbered section markers (01, 02) and no uppercase eyebrow labels above titles; small labels inside product drawings and the footer column labels stay.
-- Product drawings sit directly on the page: no framed stage boxes or grid backgrounds behind them. They copy the running demo stack (`make demo`), drawn at the product's 1440px width in the page's theme; on phones they show the web UI scaled down without its sidebar, never a phone layout of the product. Every person in a drawing is Ishan.
+- Product drawings sit directly on the page: no framed stage boxes or grid backgrounds behind them. They copy the running demo stack (`make demo`), drawn at the product's 1440px width in the page's theme, never a phone layout of the product.
+  A drawing is shown whole only as a page's first drawing and from 641px to 1199px (without its sidebar at 900px and below).
+  Elsewhere its frame is a window onto the part the heading is about: `src/lib/drawings/windows.ts` gives each drawing a `phone` region (640px and below, fitted to the column) and a `wide` region with its zoom (1200px and up), and an edge the screen continues past fades out.
+  A new drawing needs both regions, placed by looking at the page at 390px and 1440px.
+  Every person in a drawing is Ishan.
 - Known agents show their own logo (colour where the brand has one) without an outer circle; generic marks only for agents with no brand.
 - Shape: the product's radii, `--radius-control` (10px) for buttons and inputs, `--radius-card` (16px) for surfaces, `--radius-chip` (6px) for chips, and 1px borders. The only shadow is `--hero-shadow`, under the hero app and the model menu drawn in it.
 - The ridge appears behind the hero, the page openings and the closing call to action, and nowhere else.
@@ -89,7 +93,7 @@ Never hand-write docs pages in this repo; a docs change is a change to the core 
 
 ## Testing and gates
 
-- Unit tests with `bun test` for pure logic only: path mapping, link rewriting and front matter checks, docs dates, link checking, sidebar ordering and prev/next, generated reference pages, link resolution, table scroll, code figure, PromQL highlighting, inline code, disclosure, agent text, the ridge generator, the drawing series and scenes, the shot zoom, the import stats and percentages, the site commit and install command, the star count, logo files and SVG cleanup, nav, token contrast, docs landing cards and the social card registry and docs card mapping.
+- Unit tests with `bun test` for pure logic only: path mapping, link rewriting and front matter checks, docs dates, link checking, sidebar ordering and prev/next, generated reference pages, link resolution, table scroll, code figure, PromQL highlighting, inline code, disclosure, agent text, the ridge generator, the drawing series and scenes, the shot zoom and windows, the import stats and percentages, the site commit and install command, the star count, logo files and SVG cleanup, nav, token contrast, docs landing cards and the social card registry and docs card mapping.
 - No e2e or visual tests.
 - Before calling work done, run `bun run build`, `bun run check`, `bun run check:links` and `bun run test`.
 

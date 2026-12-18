@@ -1,10 +1,16 @@
 ---
+import { drawingHeights, windows } from "../../lib/drawings/windows"
+import { fadeEdges, type ShotWindow, windowStyle } from "../../lib/shot-window"
+
 interface Props {
   html: string
-  height: number
+  scene: keyof typeof windows
 }
 
-const { html, height } = Astro.props
+const { html, scene } = Astro.props
+const win: ShotWindow = windows[scene]
 ---
 
-<div class="shot"><div class="shot-in" style={`--h: ${height}px`} set:html={html} /></div>
+<div class:list={["shot", { wide: win.wide }]} style={windowStyle(win)} data-phone-fade={fadeEdges(win.phone)} data-wide-fade={fadeEdges(win.wide)}>
+  <div class="shot-in" style={`--h: ${drawingHeights[scene]}px`} set:html={html} />
+</div>

@@ -33,7 +33,7 @@ const totals = panelTotals(corpus)
         <CopyCommand command={INSTALL_COMMAND} />
       </div>
     </div>
-    <div class="wrap"><div class="hero-shot"><Shot html={hero()} height={900} /></div></div>
+    <div class="wrap"><div class="hero-shot"><Shot html={hero()} scene="hero" /></div></div>
   </section>
 
   <section class="strip">
@@ -51,32 +51,32 @@ const totals = panelTotals(corpus)
     </div>
   </section>
 
-  <Chapter id="ask" drawing={answer()} height={780}>
+  <Chapter id="ask" drawing={answer()} scene="answer">
     <Fragment slot="title">Get the answer, <em>with the query behind each claim.</em></Fragment>
     <Fragment slot="body">Each number in an answer opens its chart and the query that produced it.</Fragment>
   </Chapter>
 
-  <Chapter id="threads" drawing={investigation()} height={900}>
+  <Chapter id="threads" drawing={investigation()} scene="investigation" flip>
     <Fragment slot="title">Investigations <em>show their work.</em></Fragment>
     <Fragment slot="body">Each step, tool call and query is recorded as the run works, with its model and cost. Stop it at any step.</Fragment>
   </Chapter>
 
-  <Chapter id="keep" drawing={observation()} height={760}>
+  <Chapter id="keep" drawing={observation()} scene="observation">
     <Fragment slot="title">Keep findings <em>as observations.</em></Fragment>
     <Fragment slot="body">One shared page per problem. People and agents add blocks and discuss it beside the page.</Fragment>
   </Chapter>
 
-  <Chapter id="dashboards" drawing={dashboard()} height={820}>
+  <Chapter id="dashboards" drawing={dashboard()} scene="dashboard" flip>
     <Fragment slot="title">Change dashboards <em>by asking.</em></Fragment>
     <Fragment slot="body">Observer drafts a new version. Nothing changes until you merge it.</Fragment>
   </Chapter>
 
-  <Chapter id="signals" drawing={logs()} height={860}>
+  <Chapter id="signals" drawing={logs()} scene="logs">
     <Fragment slot="title">Logs, traces and metrics, <em>searched or asked.</em></Fragment>
     <Fragment slot="body">Write LogQL, SQL, KQL, TraceQL or PromQL, or open a chat about the results on screen.</Fragment>
   </Chapter>
 
-  <Chapter id="watch" drawing={agentRuns()} height={860}>
+  <Chapter id="watch" drawing={agentRuns()} scene="agentRuns" flip>
     <Fragment slot="title">Custom agents <em>wake on triggers.</em></Fragment>
     <Fragment slot="body">A rule, a deploy or a schedule starts a run. Each run lands in the agent's chat, where the team can reply.</Fragment>
   </Chapter>

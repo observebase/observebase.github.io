@@ -1,21 +1,23 @@
 ---
+import type { windows } from "../../lib/drawings/windows"
 import Shot from "../site/Shot.astro"
 
 interface Props {
   id: string
   drawing: string
-  height: number
+  scene: keyof typeof windows
+  flip?: boolean
 }
 
-const { id, drawing, height } = Astro.props
+const { id, drawing, scene, flip = false } = Astro.props
 ---
 
-<section class="sec" id={id}>
+<section class:list={["sec", "chap", { flip }]} id={id}>
   <div class="wrap">
     <div class="sec-h">
       <h2 class="h2"><slot name="title" /></h2>
       <p class="body"><slot name="body" /></p>
     </div>
-    <div data-rise><Shot html={drawing} height={height} /></div>
+    <div data-rise><Shot html={drawing} scene={scene} /></div>
   </div>
 </section>
