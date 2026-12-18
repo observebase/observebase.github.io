@@ -1,6 +1,6 @@
 import type { GlyphName } from "../glyphs"
 import { random } from "../ridge"
-import { agent, app, ask, bell, composer, ic, logo, msg, observer, person, rail, series, sidebar, topbar, type Spike } from "./ui"
+import { agent, app, ask, bell, composer, ic, logo, observer, person, rail, reply, series, sidebar, topbar, type Spike } from "./ui"
 
 const ME = person("IS", 1)
 
@@ -13,9 +13,9 @@ function afoot(text: string, pager = ""): string {
   return `<div class="afoot"><span>${ic("check", 12, 2)}${text}${ic("right", 12)}</span>${p}</div>`
 }
 
-function acts(): string {
-  const glyphs: GlyphName[] = ["smile", "comment", "bookmark", "refresh", "more"]
-  return '<div class="acts">' + glyphs.map((g) => `<span>${ic(g, 16)}</span>`).join("") + "</div>"
+function acts(time: string): string {
+  const glyphs: GlyphName[] = ["copy", "bookmark", "refresh", "smile", "comment", "link"]
+  return '<div class="acts">' + glyphs.map((g) => `<span>${ic(g, 16)}</span>`).join("") + `<small>${time}</small></div>`
 }
 
 function etable(title: string, cols: string[], rows: (string | number)[][]): string {
@@ -64,8 +64,8 @@ export function hero(): string {
     `<div class="evs">${ev(1, "Failed spans by service (last 15m)", true)}${ev(2, "ERROR log lines by service (last 15m)")}</div>` +
     etable("Failed spans by service (last 15m)", ["ServiceName", "errors"], [["load-generator", 38], ["frontend", 18], ["product-catalog", 16], ["frontend-proxy", 13]]) +
     afoot("Answered in 16 s · 2 queries") +
-    acts()
-  const feed = '<div class="day">Today</div>' + ask("Which service has the most errors in the last 15 minutes?", "13:38") + msg(observer(), "Observer", answer, "13:38")
+    acts("13:38")
+  const feed = '<div class="day">Today</div>' + ask("Which service has the most errors in the last 15 minutes?") + reply(answer)
   const steps: Step[] = [
     ["nodes", "Ran a query on ch: 10 rows", "query_instant · 10 rows · evidence 1", 0.1],
     ["search", "Checked what already exists and found nothing like it", "find_existing", 0.3],
@@ -90,8 +90,8 @@ export function answer(): string {
     `<div class="evs">${ev(1, "p95 span duration by service (ClickHouse)", true)}</div>` +
     etable("p95 span duration by service (ClickHouse)", ["ServiceName", "p95 ms", "spans"], rows) +
     afoot("Answered in 16 s · 1 query", "2 of 2") +
-    acts()
-  const feed = '<div class="day">Today</div>' + ask(P95_QUESTION, "14:59") + msg(observer(), "Observer", body, "14:59")
+    acts("14:59")
+  const feed = '<div class="day">Today</div>' + ask(P95_QUESTION) + reply(body)
   return app(sidebar("Home"), chatMain(P95_TITLE, feed))
 }
 
@@ -124,7 +124,7 @@ export function investigation(): string {
     "<li>ClickHouse and Loki: both were not read.</li></ul></div>" +
     `<div class="evs">${ev(1, "Slow flagd ResolveBoolean spans over 1s (Tempo)")}</div>` +
     afoot("Answered in 3 min 27 s · 1 query", "2 of 2")
-  const feed = ask("Which flagd routes are slowest right now?", "03:34") + msg(observer(), "Observer", body, "03:38")
+  const feed = ask("Which flagd routes are slowest right now?") + reply(body)
   return app(sidebar("Home"), chatMain("Which flagd routes are slowest right now?", feed), dock)
 }
 
@@ -153,7 +153,7 @@ export function observation(): string {
     '<div class="blk"><h4>Next steps</h4><div class="col" style="gap: 6px; font-size: 13px">' +
     "<span>Read the Jaeger slow paths again once the read stops timing out</span><span>Compare with flagd sync stream reconnects</span></div></div>" +
     "</div></aside>"
-  const comp = composer({ where: "", ph: "Comment, or ask Observer about this observation", model: "", audience: "Everyone here" })
+  const comp = composer({ ph: "Write a comment", model: "", audience: "Everyone here" })
   const main = topbar(["Observations"], "flagd ResolveBoolean is slow", bell()) + `<div class="feed"><div class="col">${discussion}</div>${comp}</div>`
   return app(sidebar("Observations"), main, doc)
 }
@@ -215,14 +215,14 @@ export function dashboard(): string {
     '<span class="m" style="font-size: 13px">Adds Payment errors by card type under Are orders flowing?</span>' +
     `<div class="row" style="gap: 8px"><span class="gb o">${ic("eye", 14)}Preview</span><span class="gb p">${ic("merge", 14)}Merge</span></div></div>`
   const feed =
-    ask("Add a panel for payment errors by card type under orders.", "18:41") +
-    msg(observer(), "Observer", '<div class="tx">I drafted version 2 with one new panel. It reads payment errors by card type from prom.</div>' + proposal, "18:41")
+    ask("Add a panel for payment errors by card type under orders.") +
+    reply('<div class="tx">I drafted version 2 with one new panel. It reads payment errors by card type from prom.</div>' + proposal)
   const side =
     '<aside class="dock w4">' +
     `<div class="rh" style="align-items: center"><span style="flex: 1"><span class="tabs"><span class="on">Chat</span><span>Discussion</span><span>Activity</span></span></span><span class="gb ic">${ic("x", 16)}</span></div>` +
     `<div class="row lbl" style="padding: 0 16px 8px; justify-content: space-between"><span class="row" style="gap: 4px">${ic("lock", 11)}Only you</span><span class="row" style="gap: 4px">${ic("plus", 12)}New chat</span></div>` +
     `<div class="feed" style="padding: 0 16px"><div class="col">${feed}</div>` +
-    composer({ where: "In this chat", ph: "Ask about this dashboard", chip: "Astronomy Shop overview", focus: true, kind: "", model: "" }) +
+    composer({ ph: "Ask about Astronomy Shop overview, or describe a change", chip: "Dashboard: Astronomy Shop overview", focus: true, model: "" }) +
     "</div></aside>"
   return app(rail("Dashboards"), head + `<div style="padding: 0 24px; overflow: hidden; flex: 1">${grid}</div>`, side)
 }
@@ -306,16 +306,33 @@ function agentPage(name: string, line: string, stats: [number, number, string, s
 }
 
 export function agentRuns(): string {
-  const work: Work[] = [
-    ["Woke on: Error rate of checkout above 2% · at 6.1%", "4 min ago", "rule trigger", "$0.04", "Done"],
-    ["Woke on: A deploy is recorded in checkout", "2 h ago", "deploy trigger", "$0.02", "Done"],
-    ["Why did checkout 5xx jump at 13:40?", "3 h ago", "by Ishan", "$0.03", "Done"],
-    ["Woke on: Error rate of checkout above 2% · at 3.4%", "Yesterday", "rule trigger", "$0.05", "Done"],
-    ["Woke on: A deploy is recorded in checkout", "Yesterday", "deploy trigger", "$0.01", "Done"],
-    ["Woke on: Error rate of checkout above 2% · at 2.2%", "2 days ago", "rule trigger", "&lt;$0.01", "Failed"],
-    ["Woke on: A deploy is recorded in checkout", "3 days ago", "deploy trigger", "$0.02", "Done"],
-  ]
-  return agentPage("Checkout watcher", "Ishan's custom agent · Rule and deploy triggers · anthropic claude-sonnet-5-5", [14, 1, "$0.31", "Spend limit $40 a month", "2 s"], work, agent(24))
+  const rule = "Error rate of checkout > 2% for 5 minutes"
+  const wake = (kind: string, glyph: GlyphName, on: string, note: string, title: string, tail: string) =>
+    `<div class="msg">${agent(24)}<div class="b"><div class="who"><b>Checkout watcher</b><span>${kind}</span></div>` +
+    `<p class="tx row" style="gap: 6px; flex-wrap: wrap">Woke on <span class="tag acc">${ic(glyph, 12)}${on}</span>${note}</p>` +
+    `<div class="row" style="gap: 8px; margin-top: 8px; font-size: 13px">${ok()}<b class="ell">${title}</b><span class="lbl" style="white-space: nowrap">${tail}</span>${ic("right", 12)}</div></div></div>`
+  const feed =
+    '<div class="day">Today</div>' +
+    wake("Event trigger", "zap", "Annotation added", '"Deploy checkout v3.2.0"', "Checkout v3.2.0 deploy check: no break", "Finding · last 3 h ago") +
+    wake("Rule trigger", "gauge", rule, "", "Checkout 5xx follows payment timeouts", "Finding · 1 reply · last 2 h ago") +
+    wake("Rule trigger", "gauge", rule, "", "Checkout 5xx again follows payment timeouts", "Finding · last 4 min ago")
+  const entry = (when: string, title: string, again = "") =>
+    `<div class="row lbl" style="justify-content: space-between">${when}<span>Open run</span></div>` +
+    `<div class="card row" style="padding: 10px 12px; gap: 8px; font-size: 13px">${observer(22)}<b style="white-space: nowrap">Observer finished</b><span class="m ell" style="flex: 1">${title}</span><u style="white-space: nowrap">View the run</u></div>` +
+    (again ? `<span class="row" style="gap: 6px; font-size: 12px; color: var(--on-primary-container)">${ic("refresh", 12)}${again}</span>` : "")
+  const dock =
+    '<aside class="dock">' +
+    `<div class="rh bb" style="align-items: center">${ic("file", 15)}<span style="flex: 1; min-width: 0"><b>Checkout watcher</b></span><span class="lbl">Observation</span><span class="gb ic">${ic("ext", 15)}</span><span class="gb ic">${ic("x", 16)}</span></div>` +
+    '<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">' +
+    entry("Today, 13:44 · Finding", "Checkout 5xx again follows payment timeouts", "3rd time this week, like Today 11:52 and Tue 10:12") +
+    entry("Today, 11:52 · Finding", "Checkout 5xx follows payment timeouts", "2nd time this week, like Tue 10:12") +
+    entry("Today, 10:40 · Finding, no incident", "Checkout v3.2.0 deploy check: no break") +
+    "</div></aside>"
+  const head =
+    `<div class="top"><span class="gb ic">${ic("left", 16)}</span><b class="ell">Checkout watcher</b><i class="dot"></i>` +
+    `<span class="sp row" style="gap: 8px; flex: none"><span class="gb o">${ic("filter", 14)}Setup</span><span class="gb ic o">${ic("pause", 14)}</span><span class="gb p">${ic("play", 14)}Run now</span><span class="gb ic">${ic("more", 16)}</span>${bell()}</span></div>`
+  const comp = composer({ ph: "Ask Checkout watcher, or write to everyone here", model: "", to: `${agent(20)}Checkout watcher`, pick: false, audience: "Everyone here" })
+  return app(sidebar("Agent Studio"), head + `<div class="feed"><div class="col">${feed}</div>${comp}</div>`, dock)
 }
 
 export function observerPage(): string {
@@ -332,22 +349,31 @@ export function observerPage(): string {
   return agentPage("Observer", "Runs for anyone who asks · anthropic claude-haiku-5-5", [30, 8, "at least $0.28", "3 runs without usage", "0 s"], work, observer(24))
 }
 
-function studio(text = "", dock = ""): string {
-  const tries: [GlyphName, string][] = [
-    ["gauge", "Watch checkout errors and find what they follow"],
-    ["cal", "Check cart health every night at 02:00"],
-    ["zap", "Look at every deploy to payment and tell me if it broke something"],
+function studio(dock = ""): string {
+  type Row = [mark: string, name: string, kind: string, line: string, owner: string, last: string, spend: string, used: number]
+  const rows: Row[] = [
+    [observer(28), "Observer", "Built in", "Answers chats, comments and mentions", "Workspace", "Done<small>2 min ago</small>", "No cap", 0],
+    [agent(28), "Checkout watcher", "Custom", "Error rate of checkout &gt; 2% for 5 minutes", `${person("IS", 1, 20)}Ishan`, "Done<small>4 min ago</small>", "<b>$12.40</b> of $40", 31],
+    [agent(28), "Cart service health (nightly)", "Custom", "Every day", `${person("IS", 1, 20)}Ishan`, "Done<small>11 h ago</small>", "<b>$0.42</b> of $20", 2],
+    [logo("claude-code", 22), "Claude Code", "MCP", "Connected through MCP", `${person("IS", 1, 20)}Ishan`, "Done<small>1 h ago</small>", "No cap", 0],
   ]
-  const tr = tries.map(([g, t]) => `<div class="row" style="gap: 12px; height: 44px; font-size: 14px; font-weight: 500"><span class="m" style="display: inline-flex">${ic(g, 15)}</span>${t}</div>`).join("")
+  const cols = "grid-template-columns: 40px minmax(0, 3fr) minmax(0, 1fr) 110px 120px 150px 60px"
+  const tr = rows
+    .map(
+      ([m, name, kind, line, owner, last, spend, used]) =>
+        `<div class="arow" style="${cols}"><span>${m}</span><span style="min-width: 0"><span class="row" style="gap: 8px"><b class="ell">${name}</b><span class="tag">${kind}</span></span><small class="ell">${line}</small></span>` +
+        `<span class="row m" style="gap: 6px">${owner}</span><span class="row" style="gap: 6px"><i class="dot"></i>Active</span><span class="two">${last}</span>` +
+        `<span class="two">${used ? `<span>${spend}</span><div class="meter"><i style="width: ${used}%"></i></div>` : `<span class="m">${spend}</span>`}</span>` +
+        `<span class="row m" style="gap: 10px; justify-content: flex-end">${kind === "Custom" ? ic("play", 15) : ""}${ic("more", 16)}</span></div>`,
+    )
+    .join("")
+  const pick = (t: string) => `<span class="gb o" style="width: 140px; justify-content: space-between">${t}${ic("down", 13)}</span>`
   const body =
-    '<div class="feed"><div class="col" style="justify-content: flex-start; padding-top: 48px">' +
-    '<b style="font-size: 30px; letter-spacing: -.02em">What should your first agent watch?</b>' +
-    `<b style="font-size: 13px; margin: 26px 0 6px">Try one</b>${tr}` +
-    `<b style="font-size: 13px; margin: 26px 0 8px">Agents</b><div class="row" style="gap: 10px; font-size: 15px; font-weight: 500">${observer(24)}Observer<span class="tag">Built in</span>` +
-    `<span class="sp row" style="gap: 6px; font-size: 13px">${ok()}Active</span></div></div>` +
-    composer({ where: "", ph: "Describe the agent you want", kind: "", model: "", text, focus: text !== "" }) +
-    "</div>"
-  const head = topbar([], "Agent Studio", `<span class="gb">${ic("plug", 15)}Connect an agent</span>${bell()}`)
+    '<div style="padding: 4px 24px 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden">' +
+    `<div class="row" style="gap: 8px"><span class="gb o m" style="flex: 1; font-weight: 400">${ic("search", 14)}Search agents</span>${pick("Kind: all")}${pick("Owner: anyone")}${pick("State: all")}<span class="gb">${ic("pause", 14)}Pause all</span></div>` +
+    `<div class="card" style="overflow: hidden"><div class="arow h" style="${cols}"><span></span><span>Agent</span><span>Owner</span><span>State</span><span>Last run</span><span>This month</span><span></span></div>${tr}</div>` +
+    '<span class="lbl" style="font-weight: 500">1-4 of 4 agents</span></div>'
+  const head = topbar([], "Agent Studio", `<span class="gb o">${ic("plug", 15)}Connect an agent</span><span class="gb p">${ic("plus", 15)}New agent</span>${bell()}`)
   return app(sidebar("Agent Studio"), head + body, dock)
 }
 
@@ -356,7 +382,26 @@ export function studioList(): string {
 }
 
 export function newAgent(): string {
-  return studio("Watch checkout errors. When the 5xx rate goes above 2% for 5 minutes, or right after a deploy, find which dependency it follows and tell the checkout team.")
+  const text = "Watch checkout errors. When the 5xx rate goes above 2% for 5 minutes, or right after a deploy, find which dependency it follows and tell the checkout team."
+  const tries: [GlyphName, string][] = [
+    ["gauge", "Watch checkout errors and find what they follow"],
+    ["cal", "Check cart health every night at 02:00"],
+    ["zap", "Look at every deploy to payment and tell me if it broke something"],
+  ]
+  const tr = tries.map(([g, t]) => `<div class="row" style="gap: 12px; height: 44px; font-size: 14px; font-weight: 500"><span class="m" style="display: inline-flex">${ic(g, 15)}</span>${t}</div>`).join("")
+  const body =
+    '<div class="feed"><div class="col" style="justify-content: flex-start; padding-top: 32px">' +
+    '<b style="font-size: 28px; letter-spacing: -.02em">What should it watch?</b>' +
+    `<b style="font-size: 13px; margin: 26px 0 6px">Try one</b>${tr}</div>` +
+    composer({ ph: "Describe the agent you want", model: "", text, focus: true, pick: false, audience: "Only you" }) +
+    "</div>"
+  const unset = ["Instructions", "Reads", "Tools", "Tell", "Model", "Budget"].map((k) => `<div class="row" style="gap: 0; font-size: 13px"><span class="lbl" style="width: 96px; font-size: 13px">${k}</span><span class="m">Not set</span></div>`).join("")
+  const dock =
+    '<aside class="dock">' +
+    '<div class="rh bb" style="align-items: center"><span style="flex: 1"><b>New agent</b></span><span class="gb p" style="opacity: .55">Save agent</span></div>' +
+    `<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">${unset}` +
+    '<b style="font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border)">Wakes on</b><span class="m" style="font-size: 13px">No triggers yet</span></div></aside>'
+  return app(sidebar("Agent Studio"), topbar(["Agent Studio"], "New agent", bell()) + body, dock)
 }
 
 export function modelPicker(): string {
@@ -383,14 +428,11 @@ export function modelPicker(): string {
     '<div style="font-size: 12px; margin-top: 6px">Balanced speed and depth.</div></div></div>'
   const feed =
     '<div class="day">Today</div>' +
-    ask(P95_QUESTION, "14:59") +
-    msg(
-      observer(),
-      "Observer",
+    ask(P95_QUESTION) +
+    reply(
       `<div class="tx">load-generator has the slowest p95 latency in the window, at about 2,639 ms over 1,558 spans.${ci(1)} The next slowest real service is payment, at about 1,700 ms, from only 65 spans.</div>` +
         `<div class="evs">${ev(1, "p95 span duration by service (ClickHouse)")}</div>` +
         afoot("Answered in 16 s · 1 query"),
-      "14:59",
     )
   return app(sidebar("Home"), chatMain(P95_TITLE, feed) + menu)
 }
@@ -404,7 +446,7 @@ export function connect(): string {
     `<b style="font-size: 13px" class="row">${logo("claude-code", 18)}Claude Code</b>` +
     `<div class="code" style="font-size: 12.5px; display: flex; gap: 8px"><span style="flex: 1">claude mcp add --transport http observebase<br>http://localhost:8080/mcp</span>${ic("copy", 14)}</div>` +
     `<span class="row lbl" style="gap: 6px">${ic("refresh", 13)}Waiting for Claude Code to connect</span></div></aside>`
-  return studio("", panel)
+  return studio(panel)
 }
 
 export function setup(): string {

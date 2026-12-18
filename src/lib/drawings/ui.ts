@@ -95,6 +95,7 @@ export function sidebar(active = "Home", sub?: string): string {
     ni("API keys", "key") +
     ni("Users", "users") +
     ni("Audit", "audit") +
+    ni("Trash", "trash") +
     ni("Settings", "gear") +
     `<div class="me">${person("IS", 1, 26)}<span class="tx2">Ishan<small>Signed in with Dex</small></span><span class="m">${ic("panel", 16)}</span></div>` +
     "</nav>"
@@ -103,7 +104,7 @@ export function sidebar(active = "Home", sub?: string): string {
 
 export function rail(active = "Dashboards"): string {
   const items: [GlyphName, string][] = [["search", ""], ["home", "Home"], ["obs", "Observations"], ["grid", "Dashboards"], ["logs", "Logs"], ["traces", "Traces"], ["metrics", "Metrics"], ["bot", "Agent Studio"]]
-  const low: GlyphName[] = ["db", "key", "users", "audit", "gear"]
+  const low: GlyphName[] = ["db", "key", "users", "audit", "trash", "gear"]
   return (
     `<nav class="rail" aria-hidden="true"><span class="fg">${mark(22)}</span>` +
     items.map(([g, n]) => `<span class="${n === active ? "on" : ""}">${ic(g, 16)}</span>`).join("") +
@@ -122,28 +123,26 @@ export function bell(): string {
   return `<span class="gb ic">${ic("bell", 16)}</span>`
 }
 
-export type ComposerOptions = { where?: string; model?: string; ph?: string; kind?: string; focus?: boolean; chip?: string; text?: string; audience?: string }
+export type ComposerOptions = { model?: string; ph?: string; focus?: boolean; chip?: string; text?: string; audience?: string; to?: string; pick?: boolean }
 
 export function composer(options: ComposerOptions = {}): string {
   const {
-    where = "In this chat",
     model = "Haiku 5.5 · Medium",
     ph = "Ask about your services, or describe what you need",
-    kind = "Ask",
     focus = false,
     chip = "",
     text = "",
-    audience = "Only you",
+    audience = "",
+    to = `${observer(20)}Observer`,
+    pick = true,
   } = options
   const c = chip ? `<span class="chipx">${chip}${ic("x", 11, 2)}</span>` : ""
   const body = text ? `<div class="ph fg">${text}</div>` : `<div class="ph">${ph}</div>`
-  const wh = where ? `<span>·</span><span class="row" style="gap: 4px">${ic("msg", 12)}${where}</span>` : ""
+  const au = audience ? `<span>·</span><span class="row" style="gap: 4px">${ic(audience === "Only you" ? "lock" : "users", 12)}${audience}</span>` : ""
   const md = model ? `<span class="mdl">${model}${ic("down", 12)}</span>` : '<span class="mdl"></span>'
-  const kd = kind ? `<span class="kind">${kind}${ic("down", 12, 2)}</span>` : ""
   return (
     `<div class="comp${focus ? " focus" : ""}${model ? "" : " nc"}">${c}${body}<div class="f">` +
-    `${kd}<span class="rsp">${observer(20)}Observer${ic("down", 12)}</span>` +
-    `<span>·</span><span class="row" style="gap: 4px">${ic("lock", 12)}${audience}</span>${wh}` +
+    `<span class="rsp">${to}${pick ? ic("down", 12) : ""}</span>${au}` +
     `${md}<span class="send">${ic("up", 16, 2.2)}</span></div></div>`
   )
 }
@@ -153,8 +152,12 @@ export function msg(avatar: string, name: string, body: string, time = ""): stri
   return `<div class="msg">${avatar}<div class="b"><div class="who"><b>${name}</b>${t}</div>${body}</div></div>`
 }
 
-export function ask(text: string, time: string): string {
-  return `<div class="ubub"><span>${text}</span><small>${time}</small></div>`
+export function ask(text: string): string {
+  return `<div class="ubub"><span>${text}</span></div>`
+}
+
+export function reply(body: string): string {
+  return `<div class="ans">${body}</div>`
 }
 
 export function app(side: string, main: string, dock = ""): string {
