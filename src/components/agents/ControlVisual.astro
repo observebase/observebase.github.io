@@ -2,9 +2,10 @@
 import Glyph from "../site/Glyph.astro"
 
 const rows: [string, string, boolean][] = [
-  ["Built-in agents", "Observer and custom agents. Off leaves MCP and A2A agents only.", true],
-  ["Checkout watcher", "$31 of $40 this month", true],
-  ["Payments SRE agent", "Paused by Arjun, yesterday", false],
+  ["Built-in agent", "Observer and custom agents", true],
+  ["Who may answer a private chat", "Connected agents", true],
+  ["", "Service accounts that take runs", false],
+  ["", "A2A agents", false],
 ]
 ---
 
@@ -15,16 +16,16 @@ const rows: [string, string, boolean][] = [
       {
         rows.map(([title, detail, on]) => (
           <div class="ln" style="padding: 14px 16px">
-            <div class="col" style="gap: 2px; min-width: 0"><b style="font-weight: 500">{title}</b><span class="m3" style="font-size: 12.5px">{detail}</span></div>
+            <div class="col" style="gap: 2px; min-width: 0">{title && <b style="font-weight: 600; font-size: 12.5px">{title}</b>}<span>{detail}</span></div>
             <span class:list={["sp", "sw", { off: !on }]}></span>
           </div>
         ))
       }
     </div>
     <div class="card">
-      <div class="card-h"><Glyph name="history" size={15} /><b style="font-weight: 500">History</b><span class="sp tag">v4</span></div>
-      <div class="diff" style="border-top: 0"><span class="a">+ trigger  deploy to checkout</span><br /><span class="c">~ limit    per month $30 → $40</span></div>
-      <div class="ln"><span class="m3" style="font-size: 12.5px">Changed by Priya through Observer · 11 Dec</span></div>
+      <div class="card-h"><Glyph name="history" size={15} /><b style="font-weight: 500">History</b><span class="sp m2" style="font-size: 13px">Version 4</span><span class="tag acc">Current</span></div>
+      <div class="diff" style="border-top: 0"><span class="a">+ Wakes on: Annotation added</span><br /><span class="c">~ Budget: $30.00 to $40.00 a month</span></div>
+      <div class="ln"><span class="m3" style="font-size: 12.5px">Ishan · asked Observer · 11 Dec</span></div>
     </div>
   </div>
 </div>

@@ -3,14 +3,14 @@ import Glyph from "../site/Glyph.astro"
 import Mark from "../site/Mark.astro"
 
 const indices: [string, string][] = [
-  ["logs-checkout-*", "elasticsearch"],
-  ["logs-payment-*", "elasticsearch"],
-  ["audit-*", "opensearch"],
+  ["logs-checkout-*", "Elasticsearch"],
+  ["logs-payment-*", "Elasticsearch"],
+  ["audit-*", "OpenSearch"],
 ]
 const queue: [string, string, boolean][] = [
-  ["Worldmap", "placeholder", false],
-  ["Error budget", "query failed", true],
-  ["Queue depth", "query failed", true],
+  ["Checkout overview", "1 placeholder", false],
+  ["Error budget", "2 unverified", true],
+  ["Queue depth", "1 unverified", true],
 ]
 ---
 
@@ -18,9 +18,8 @@ const queue: [string, string, boolean][] = [
   <div class="tile">
     <div class="art">
       <span class="field"><Glyph name="link" size={13} />https://grafana.acme.dev</span>
-      <div class="row" style="gap: 8px; font-size: 13px"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><span>98 dashboards in 12 folders</span></div>
-      <div class="row" style="gap: 8px; font-size: 13px"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><span>41 variables, 63 links</span></div>
-      <span class="chip fill" style="align-self: flex-start; margin-top: 4px">Import all</span>
+      <div class="row" style="gap: 8px; font-size: 13px"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><span>All folders (98 dashboards)</span></div>
+      <span class="chip fill" style="align-self: flex-start; margin-top: 4px">Start import</span>
     </div>
     <div class="cap"><b>Connect a Grafana</b><p>Folders, variables and links come with it.</p></div>
   </div>
@@ -42,7 +41,7 @@ const queue: [string, string, boolean][] = [
           <div class="row" style="gap: 8px; font-size: 13px"><span class:list={["tag", { red: failed }]}>{state}</span><span class="ell">{panel}</span></div>
         ))
       }
-      <span class="chip acc" style="align-self: flex-start; margin-top: 4px"><Mark kind="observer" size={20} />Ask Observer to fix</span>
+      <span class="chip acc" style="align-self: flex-start; margin-top: 4px"><Mark kind="observer" size={20} />Repair with the agent</span>
     </div>
     <div class="cap"><b>Fix the rest</b><p>Panels that did not convert wait in a repair queue.</p></div>
   </div>

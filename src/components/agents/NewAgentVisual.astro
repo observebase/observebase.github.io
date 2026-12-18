@@ -10,21 +10,22 @@ const backtest = seriesPath({ seed: 31, count: 40, base: 0.2, noise: 0.1, width:
 <div class="card">
   <div class="split">
     <div class="col talk">
-      <div class="msg"><Mark kind="p1" text="PR" /><div><div class="who"><b>Priya</b></div>Watch checkout after every payment deploy and tell me if 5xx moves.</div></div>
-      <div class="msg"><Mark kind="observer" /><div><div class="who"><b>Observer</b><span class="mono" style="font-size: 11.5px">drafting</span></div>Here is a draft. I backtested the triggers on the last 7 days: they would have woken it 4 times.</div></div>
-      <div class="composer"><div class="m3" style="font-size: 14px">Change anything about the draft</div><div class="row" style="margin-top: 12px"><span class="sp send"><Glyph name="up" stroke={2.2} /></span></div></div>
+      <div class="msg"><Mark kind="p1" text="IS" /><div><div class="who"><b>Ishan</b></div>Watch checkout after every payment deploy and tell me if 5xx moves.</div></div>
+      <div class="msg"><Mark kind="observer" /><div><div class="who"><b>Observer</b></div>Here is a draft. In the last 7 days it would have woken 4 times, for about $6.40.</div></div>
+      <div class="composer"><div class="m3" style="font-size: 14px">Ask for a change</div><div class="row" style="margin-top: 12px"><span class="sp send"><Glyph name="up" stroke={2.2} /></span></div></div>
     </div>
     <div class="col draft">
-      <div class="row draft-h"><b style="font-weight: 600">Checkout watcher</b><span class="sp chip fill" style="height: 26px">Save agent</span></div>
+      <div class="row draft-h"><b style="font-weight: 600">Checkout watcher</b><span class="sp chip" style="height: 26px">Discard</span><span class="chip fill" style="height: 26px">Save agent</span></div>
       <div class="col part">
-        <span class="eyebrow" style="font-size: 10.5px">Wakes on</span>
-        <span class="row"><Glyph name="bolt" size={14} />Deploy to payment</span>
-        <span class="row"><Glyph name="pulse" size={14} />checkout 5xx above 2%, 5 min</span>
+        <b style="font-weight: 600">Wakes on</b>
+        <span class="row"><Glyph name="bolt" size={14} />Annotation added</span>
+        <span class="row"><Glyph name="pulse" size={14} />Error rate of checkout &gt; 2% for 5 minutes</span>
         <div style="margin-top: 4px"><Chart label="Backtest of the trigger over 7 days" width={260} height={46} grid={2} threshold={20} lines={[{ d: backtest, tone: "s2" }]} /></div>
-        <span class="mono m3" style="font-size: 11px">backtest, 7 days: 4 wakes</span>
+        <span class="m3" style="font-size: 12px">Last 7 days</span>
       </div>
-      <div class="col part"><span class="eyebrow" style="font-size: 10.5px">Reads</span><span>prometheus, loki, jaeger</span></div>
-      <div class="col part last"><span class="eyebrow" style="font-size: 10.5px">Limits</span><span>$2 a run · $40 a month</span><span class="m3">Tells Priya, Arjun</span></div>
+      <div class="col part"><b style="font-weight: 600">Reads</b><span class="row" style="gap: 6px"><span class="tag">prometheus</span><span class="tag">loki</span><span class="tag">jaeger</span></span></div>
+      <div class="col part"><b style="font-weight: 600">Tell</b><span class="row"><span class="tag">Ishan</span></span></div>
+      <div class="col part last"><b style="font-weight: 600">Budget</b><span>$2.00 a run, $40.00 a month</span></div>
     </div>
   </div>
 </div>

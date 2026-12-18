@@ -63,6 +63,8 @@
 .sx .side .lbl{font-size:11.5px;color:var(--mfg);padding:14px 10px 6px;font-family:var(--font-mono);letter-spacing:.03em}
 .sx .side .sub{padding-left:30px;color:var(--mfg)}
 .sx .chat{padding:26px 34px 0;display:flex;flex-direction:column;gap:22px;position:relative}
+.sx .bub{align-self:flex-end;max-width:80%;background:var(--muted);border-radius:14px;padding:8px 14px;font-size:14.5px;line-height:1.55}
+.sx .ans{font-size:14.5px;line-height:1.55}
 .sx .msg{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:14.5px;line-height:1.55}
 .sx .who{font-size:13.5px;color:var(--mfg);display:flex;gap:8px;align-items:baseline;margin-bottom:2px}
 .sx .who b{color:var(--fg);font-weight:600}
@@ -100,7 +102,7 @@
 .sx .seg span{height:24px;padding:0 10px;border-radius:6px;display:inline-flex;align-items:center;color:var(--mfg)}
 .sx .seg span.on{background:var(--muted);color:var(--fg)}
 .sx .step{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;font-size:13px;line-height:1.45}
-.sx .step .d{color:var(--mfg);font-size:12px;font-family:var(--font-mono)}
+.sx .step .d{color:var(--mfg);font-size:12px;font-family:var(--font-mono);white-space:nowrap}
 .sx .tick{color:var(--brand-text);display:inline-flex;margin-top:2px}
 
 .sx .strip{padding:96px 0 0;position:relative;z-index:2}
@@ -212,12 +214,16 @@
 .sx .ghs .stars{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;background:var(--muted);font-family:var(--font-mono);font-size:12.5px;color:var(--sfg)}
 .sx .ghs .stars svg{color:var(--warn)}
 .sx .tbl{width:100%;font-size:13.5px}
-.sx .tr2{display:grid;grid-template-columns:minmax(0,3.2fr) 70px minmax(0,1fr) 92px 130px 20px;gap:16px;align-items:center;padding:0 18px;height:52px;border-top:1px solid var(--border);color:var(--sfg)}
+.sx .tr2{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr) 84px 92px 130px 20px;gap:16px;align-items:center;padding:0 18px;height:52px;border-top:1px solid var(--border);color:var(--sfg)}
 .sx .tr2.h{height:38px;border-top:0;font-size:12px;color:var(--mfg)}
 .sx .tr2 b{color:var(--fg);font-weight:500}
 .sx .tr2 .tag{white-space:nowrap}
 .sx .meter{height:6px;border-radius:99px;background:var(--muted);overflow:hidden;flex:1}
 .sx .meter i{display:block;height:100%;background:var(--primary)}
+.sx .state{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sfg);white-space:nowrap}
+.sx .state i{width:7px;height:7px;border-radius:50%;background:var(--primary);flex:none}
+.sx .state.off i{background:var(--mfg)}
+.sx .k3{width:64px;flex:none;font-size:12.5px}
 .sx .sw{width:36px;height:20px;border-radius:99px;background:var(--primary);position:relative;flex:none}
 .sx .sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--pfg)}
 .sx .sw.off{background:var(--muted)}.sx .sw.off::after{right:auto;left:2px;background:var(--mfg)}
@@ -293,7 +299,7 @@
 .sx .hero-shot{margin-top:44px;width:820px;max-width:none;zoom:.4268}
 .sx .hero-shot .app-body{grid-template-columns:200px minmax(0,1fr) !important}
 .sx .hero-shot .pane{display:none}
-.sx .hero-shot .tr2{grid-template-columns:minmax(0,3fr) 64px minmax(0,1fr) 120px !important}
+.sx .hero-shot .tr2{grid-template-columns:minmax(0,3fr) minmax(0,1fr) 76px 120px !important}
 .sx .hero-shot .tr2 > :nth-child(4),.sx .hero-shot .tr2 > :nth-child(6){display:none}
 .sx .shot-in{width:640px;zoom:.546}
 .sx .chk{gap:4px 12px}

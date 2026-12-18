@@ -10,7 +10,7 @@ const rows: [string, string][] = [
 ---
 
 <div class="card imp">
-  <div class="card-h"><Glyph name="import" size={15} /><b style="font-weight: 500">Import from Grafana</b><span class="sp tag acc">4 of 4</span></div>
+  <div class="card-h"><Glyph name="import" size={15} /><b style="font-weight: 500">Import from Grafana</b></div>
   {
     rows.map(([name, panels]) => (
       <div class="ln">
@@ -20,5 +20,4 @@ const rows: [string, string][] = [
       </div>
     ))
   }
-  <div class="ln" style="background: var(--canvas)"><span class="m3" style="font-size: 12.5px">Old dashboard URLs redirect here</span></div>
 </div>

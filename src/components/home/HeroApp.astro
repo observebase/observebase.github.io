@@ -11,88 +11,65 @@ const threshold = 130 - (0.66 / 1.2) * 130
 
 <div class="app">
   <div class="app-top">
-    <span class="hide">Chats</span><span class="hide">/</span><b>Checkout incident, 9 Dec</b>
-    <span class="lock"><Glyph name="lock" size={11} />Team</span>
-    <span class="sp row hide" style="gap: 18px"><Glyph name="history" size={15} /><Glyph name="bell" size={15} /></span>
+    <span class="hide">Chats</span><span class="hide">/</span><b>Is checkout p99 back under 800 ms?</b>
+    <span class="sp row hide" style="gap: 14px"><span class="row" style="gap: 6px; color: var(--fg)"><Glyph name="history" size={15} />History</span><span class="lock"><Glyph name="lock" size={11} />Private</span><Glyph name="bell" size={15} /></span>
   </div>
   <div class="app-body">
     <div class="side">
-      <span class="it"><Glyph name="home" />Home</span>
-      <span class="it on"><Glyph name="chat" />Chats</span>
-      <span class="it sub">Checkout incident</span>
-      <span class="it sub">Weekly capacity</span>
+      <span class="it on"><Glyph name="home" />Home</span>
       <span class="it"><Glyph name="doc" />Observations</span>
       <span class="it"><Glyph name="grid" />Dashboards</span>
       <span class="it"><Glyph name="logs" />Logs</span>
       <span class="it"><Glyph name="trace" />Traces</span>
-      <span class="lbl">AGENTS</span>
-      <span class="it"><Mark kind="observer" size={20} />Observer</span>
-      <span class="it"><Mark kind="agent" size={20} />Checkout watcher</span>
-      <span class="it"><Mark kind="logo" logo="claude-code" size={20} />Claude Code</span>
+      <span class="it"><Glyph name="pulse" />Metrics</span>
+      <span class="it"><Glyph name="bot" />Agent Studio</span>
+      <span class="lbl">Workspace</span>
+      <span class="it"><Glyph name="server" />Datasources</span>
+      <span class="it"><Glyph name="key" />API keys</span>
+      <span class="it"><Glyph name="users" />Users</span>
+      <span class="it"><Glyph name="shield" />Audit</span>
     </div>
     <div class="chat">
-      <div class="msg">
-        <Mark kind="p1" text="PR" />
-        <div><div class="who"><b>Priya</b>13:51</div>Is <span class="ent"><Glyph name="pulse" size={13} />checkout</span> p99 back under 800 ms?</div>
-      </div>
-      <div class="msg">
-        <Mark kind="observer" />
-        <div>
-          <div class="who"><b>Observer</b><span class="mono" style="font-size: 11.5px">ask · 9 s</span></div>
-          Yes. p99 has been under 800 ms since 13:46 and is 612 ms now<span class="cite">1</span>. It peaked at 2.4 s at 13:43, during the payment deploy<span class="cite">2</span>.
-          <div class="ev">
-            <div class="ev-h"><span class="cite" style="margin: 0">1</span>checkout p99 and p50, last 30 min<span class="sp mono m3" style="font-size: 11px">prometheus · prod</span></div>
-            <div style="padding: 8px 14px 10px">
-              <Chart label="checkout p99 rising to 2.4 s during the deploy, then back under 800 ms" height={130} threshold={threshold} band={[0.28, 0.55]} lines={[{ d: p50, tone: "s7" }, { d: p99, tone: "s1" }]} />
-              <div class="axis"><span>13:25</span><span>13:35</span><span>13:45</span><span>13:55</span></div>
-            </div>
-          </div>
-          <div class="chk">
-            <span class="y"><Glyph name="check" size={13} stroke={2.4} />Checked Prometheus prod</span>
-            <span class="y"><Glyph name="check" size={13} stroke={2.4} />Checked deploy events</span>
-            <span><Glyph name="x" size={13} stroke={2.2} />Not checked Loki, Jaeger</span>
-          </div>
-          <div class="acts">
-            <span class="chip"><Glyph name="thread" size={14} />Continue in a thread</span>
-            <span class="chip"><Glyph name="doc" size={14} />Save as observation</span>
+      <div class="bub">Is <span class="ent"><Glyph name="pulse" size={13} />checkout</span> p99 back under 800 ms?</div>
+      <div class="ans">
+        Yes. p99 has been under 800 ms since 13:46 and is 612 ms now<span class="cite">1</span>. It peaked at 2.4 s at 13:43, during the payment deploy<span class="cite">2</span>.
+        <div class="ev">
+          <div class="ev-h"><span class="cite" style="margin: 0">1</span>checkout p99 and p50, last 30 min<span class="sp mono m3" style="font-size: 11px">prometheus · prod</span></div>
+          <div style="padding: 8px 14px 10px">
+            <Chart label="checkout p99 rising to 2.4 s during the deploy, then back under 800 ms" height={130} threshold={threshold} band={[0.28, 0.55]} lines={[{ d: p50, tone: "s7" }, { d: p99, tone: "s1" }]} />
+            <div class="axis"><span>13:25</span><span>13:35</span><span>13:45</span><span>13:55</span></div>
           </div>
         </div>
+        <div class="chk"><span class="y"><Glyph name="check" size={13} stroke={2.4} />Answered in 9 s · 2 queries<Glyph name="chev" size={12} /></span></div>
+        <div class="chk" style="margin-top: 8px; gap: 14px"><Glyph name="doc" size={14} /><Glyph name="thread" size={14} /><Glyph name="link" size={14} /><span>13:51</span></div>
       </div>
-      <div class="msg">
-        <Mark kind="p3" text="AR" />
-        <div>
-          <div class="who"><b>Arjun</b>13:53</div>Why did it spike? Look at the deploys.
-          <div class="digest"><div class="k"><span class="live"></span>investigation · step 4 of about 8</div><div class="t">Reading payment traces from 13:38 to 13:50</div></div>
-        </div>
-      </div>
-      <div style="height: 120px"></div>
+      <div class="bub">Why did it spike? Look at the deploys.</div>
+      <div class="ans"><div class="chk" style="margin-top: 0"><span class="y"><span class="live"></span>Listed 3 annotations</span></div></div>
+      <div style="height: 110px"></div>
       <div class="dock">
         <div class="ph">Ask about your services, or describe what you need</div>
         <div class="f">
-          <span class="chip" style="height: 26px"><Mark kind="observer" size={20} />To: Observer<Glyph name="down" size={12} /></span>
-          <span>In this chat</span>
-          <span class="sp mono hide" style="font-size: 11.5px">claude-sonnet-5-5</span><span class="sp"></span>
+          <span class="row" style="gap: 6px; color: var(--sfg)"><Mark kind="observer" size={20} />Observer<Glyph name="down" size={12} /></span>
+          <span class="sp hide row" style="gap: 4px">Sonnet 5.5 · Medium<Glyph name="down" size={12} /></span>
           <span class="send"><Glyph name="up" stroke={2.2} /></span>
         </div>
       </div>
     </div>
     <div class="pane">
-      <div class="pane-h"><b style="font-weight: 600">Evidence</b><span class="sp seg"><span class="on">Steps</span><span>Sources</span></span></div>
+      <div class="pane-h"><b style="font-weight: 600">Run</b><span class="sp row m3" style="gap: 12px"><span class="chip" style="height: 26px">Re-run</span><Glyph name="x" size={14} /></span></div>
+      <div class="m3" style="font-size: 12.5px; margin-top: -8px">Ask by Observer, 13:51 to 13:51</div>
+      <div class="seg" style="align-self: flex-start"><span class="on">Trace 4</span><span>Evidence 2</span></div>
+      <div class="chk" style="margin-top: 0; font-size: 12px"><span class="y"><Glyph name="check" size={13} stroke={2.4} />Done</span><span>9 s</span><span>4 steps</span><span>$0.01</span><span>Sonnet 5.5, Medium</span></div>
       {
         [
-          ["Found checkout services", "list_services · 0.4 s"],
-          ["Ran p99 by route, 30 min", "query_range · prometheus"],
-          ["Read deploy annotations", "list_annotations · 3 found"],
-          ["Compared before and after 13:40", "query_range · 2 series"],
-        ].map(([title, detail]) => (
-          <div class="step"><span class="tick"><Glyph name="check" size={14} stroke={2.4} /></span><div><div>{title}</div><div class="d">{detail}</div></div></div>
+          ["Listed services on 2 sources", "", "0.4 s"],
+          ["Ran a query on prom: 2 series", "2 series, 360 points", "1.2 s"],
+          ["Listed 3 annotations", "", "0.2 s"],
+          ["Ran a query on prom: 1 series", "1 series, 180 points", "0.9 s"],
+        ].map(([title, detail, took]) => (
+          <div class="step"><span class="m3"><Glyph name="chev" size={14} /></span><div class="row" style="align-items: flex-start"><div><div>{title}</div>{detail && <div class="d">{detail}</div>}</div><span class="sp d">{took}</span></div></div>
         ))
       }
-      <div style="border-top: 1px solid var(--border); margin: 4px 0"></div>
-      <div class="pane-h m3" style="font-size: 12.5px">People here</div>
-      <div class="row"><Mark kind="p1" text="PR" size={22} /><span>Priya</span><span class="sp m3" style="font-size: 12px">asked</span></div>
-      <div class="row"><Mark kind="p3" text="AR" size={22} /><span>Arjun</span><span class="sp m3" style="font-size: 12px">reading</span></div>
-      <div class="row"><Mark kind="p2" text="MC" size={22} /><span>Mei</span><span class="sp m3" style="font-size: 12px">on call</span></div>
     </div>
   </div>
 </div>
